@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>耗材智能运营工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-mark">J</div>
+      <div class="brand-copy">
+        <strong>耗材智能运营</strong>
+        <span>Inventory cockpit</span>
+      </div>
+      <nav class="main-nav" aria-label="主导航">
+        <div class="nav-group"><div class="nav-group-title">工作台</div><button class="nav-item active" data-view="overview"><span class="nav-icon">01</span>运营驾驶舱</button></div>
+        <div class="nav-group"><div class="nav-group-title">业务运营</div><button class="nav-item" data-view="push"><span class="nav-icon">02</span>下月需求计划</button><button class="nav-item" data-view="allocation"><span class="nav-icon">03</span>库存分配执行</button><button class="nav-item" data-view="delivery"><span class="nav-icon">04</span>送货清单</button><button class="nav-item" data-view="flow"><span class="nav-icon">05</span>耗材流转追踪</button><button class="nav-item" data-view="replenishment"><span class="nav-icon">06</span>公司采购计划</button></div>
+        <div class="nav-group"><div class="nav-group-title">分析与主数据</div><button class="nav-item" data-view="trends"><span class="nav-icon">07</span>耗材趋势分析</button><button class="nav-item" data-view="config"><span class="nav-icon">08</span>医院与科室</button><button class="nav-item" data-view="rules"><span class="nav-icon">09</span>规则与参数</button></div>
+        <div class="nav-group"><div class="nav-group-title">系统管理</div><button class="nav-item" data-view="system"><span class="nav-icon">10</span>数据接口与任务</button></div>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-dot"><i></i><span>数据源连接正常</span></div>
+        <small>只读接入 · MD2025</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">景润耗材运营中心 / 工作台</div>
+          <h1 id="page-title">今日总览</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="snapshot">数据快照：2026-10-31</span>
+          <button class="ghost-button" id="refresh-btn">↻ 刷新建议</button>
+          <div class="avatar">管</div>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="task-banner">
+          <div class="task-icon">✓</div>
+          <div>
+            <strong>本月自动任务运行正常</strong>
+            <p>出入库同步已完成；每月 20 日前将自动汇总前三个月用量，并生成订货建议。</p>
+          </div>
+          <div class="banner-meta"><span>下一次</span><b>2026-11-20 08:30</b></div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-label">有效耗材</div><div class="kpi-value">45</div><div class="kpi-foot">当前账套 · 全部未停用</div></article>
+          <article class="kpi-card"><div class="kpi-label">批次库存</div><div class="kpi-value">115</div><div class="kpi-foot">可用批次与异常批次合计</div></article>
+          <article class="kpi-card warn"><div class="kpi-label">≤ 30 天近效期</div><div class="kpi-value">6 <em>批</em></div><div class="kpi-foot">14 件需要优先消化</div></article>
+          <article class="kpi-card accent"><div class="kpi-label">建议订货量</div><div class="kpi-value" id="kpi-order">7,609 <em>件</em></div><div class="kpi-foot">22 个商品进入订货队列</div></article>
+        </div>
+
+        <div class="content-grid overview-grid">
+          <article class="panel allocation-panel">
+            <div class="panel-head"><div><h2>近效期处置队列</h2><p>按剩余效期升序，再按医院历史消耗习惯分配</p></div><button class="text-button" data-jump="allocation">查看全部 →</button></div>
+            <div class="mini-table">
+              <div class="table-row table-head"><span>批次</span><span>商品</span><span>剩余效期</span><span>动作</span></div>
+              <div class="table-row"><span class="mono">29404</span><span>肌红蛋白测试卡</span><span><b class="risk-text">30 天</b></span><span><span class="pill urgent">紧急分配</span></span></div>
+              <div class="table-row"><span class="mono">413986</span><span>电极测试卡 ABL80</span><span><b class="risk-text">56 天</b></span><span><span class="pill caution">优先消化</span></span></div>
+              <div class="table-row"><span class="mono">414023</span><span>电极测试卡 ABL80</span><span><b class="risk-text">59 天</b></span><span><span class="pill caution">优先消化</span></span></div>
+              <div class="table-row"><span class="mono">29639</span><span>肌红蛋白测试卡</span><span><b class="neutral-text">61 天</b></span><span><span class="pill normal">可正常分配</span></span></div>
+            </div>
+          </article>
+
+          <article class="panel order-panel">
+            <div class="panel-head"><div><h2>订货建议概览</h2><p>日均消耗 × (提前期 7 + 覆盖 30 + 安全库存 15)</p></div><button class="text-button" data-jump="replenishment">进入订货 →</button></div>
+            <div class="order-summary">
+              <div class="order-total"><strong id="order-total">7,609</strong><span>件建议订货</span></div>
+              <div class="order-total secondary"><strong>0</strong><span>件有效在途</span></div>
+            </div>
+            <div class="bar-list">
+              <div class="bar-line"><span>一次性使用心电电极</span><div class="bar"><i style="width:100%"></i></div><b>7,348</b></div>
+              <div class="bar-line"><span>血气质控/定标液</span><div class="bar"><i style="width:22%"></i></div><b>64</b></div>
+              <div class="bar-line"><span>ABL90 测试卡 300</span><div class="bar"><i style="width:16%"></i></div><b>46</b></div>
+              <div class="bar-line"><span>SC90 测试卡</span><div class="bar"><i style="width:13%"></i></div><b>38</b></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="content-grid lower-grid">
+          <article class="panel schedule-panel">
+            <div class="panel-head"><div><h2>自动任务日程</h2><p>只在异常或需要补录时打扰人工</p></div><span class="status-badge success">已启用</span></div>
+            <div class="timeline">
+              <div class="timeline-item done"><span class="timeline-dot"></span><div><b>每日 06:30 · 同步出入库</b><p>从 SQL Server 只读抽取商品、批次、销售与订单流水</p></div><small>已完成</small></div>
+              <div class="timeline-item next"><span class="timeline-dot"></span><div><b>每月 01 日 · 更新效期预警</b><p>刷新近效期分层与医院消耗画像</p></div><small>下一次 12-01</small></div>
+              <div class="timeline-item next"><span class="timeline-dot"></span><div><b>每月 20 日 08:30 · 生成订货建议</b><p>自动汇总 7–9 月销量，推送建议清单</p></div><small>下一次 11-20</small></div>
+            </div>
+          </article>
+          <article class="panel quality-panel">
+            <div class="panel-head"><div><h2>数据可信度</h2><p>建议生成前自动检查</p></div><span class="status-badge warning">2 项关注</span></div>
+            <div class="quality-list">
+              <div class="quality-row"><span class="quality-icon ok">✓</span><div><b>库存与流水勾稽</b><small>期初 1,366 + 流水 16,272.10 = 期末 17,638.10</small></div><strong>通过</strong></div>
+              <div class="quality-row"><span class="quality-icon ok">✓</span><div><b>时间覆盖</b><small>2025-05 至 2026-11，连续 19 个月</small></div><strong>通过</strong></div>
+              <div class="quality-row"><span class="quality-icon warn">!</span><div><b>批次级命中率</b><small>63.83%，批号销量须保留 RAW / FIFO 来源标识</small></div><strong>关注</strong></div>
+              <div class="quality-row"><span class="quality-icon warn">!</span><div><b>厂家最新效期</b><small>尚未录入，效期压减暂不生效</small></div><strong>补录</strong></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-allocation">
+        <div class="view-intro"><div><div class="eyebrow">业务运营 / 库存执行</div><h2>库存分配执行</h2><p>这是需求审核后的执行环节：系统使用现有库存和批号，按医院、科室规则生成下月具体分配数量；这里不重新预测需求。</p></div><div class="page-actions"><span class="task-state" id="allocation-task-state">待生成 11 月分配</span><button class="secondary-button" id="add-allocation">新增分配明细</button><button class="primary-button" id="run-allocation">生成库存分配任务</button></div></div>
+        <div class="task-scope-bar"><div class="filter-group"><label>医院</label><select id="allocation-hospital"><option value="all">全部医院</option><option value="中国人民解放军空军第九八六医院">九八六医院</option><option value="陕西省森林工业职工医院">森林工业职工医院</option><option value="陕西景润智疗科技有限公司">景润智疗</option></select></div><div class="filter-group"><label>科室</label><select id="allocation-department"><option value="all">全部科室</option><option value="检验科">检验科</option><option value="急诊科">急诊科</option><option value="重症医学科">重症医学科</option><option value="技术服务部">技术服务部</option></select></div><div class="filter-group"><label>任务状态</label><select id="allocation-status"><option value="all">全部状态</option><option value="待审核">待审核</option><option value="已确认">已确认</option></select></div><div class="filter-group"><label>排序</label><select id="allocation-sort"><option value="risk-desc">风险科室优先</option><option value="qty-desc">建议量从高到低</option><option value="name-asc">医院 / 科室名称</option></select></div><div class="search-field"><span>⌕</span><input id="allocation-search" placeholder="搜索医院或科室" /></div></div>
+        <div class="task-summary"><div><span>任务范围</span><b id="allocation-scope-summary">全部医院 / 全部科室</b></div><div><span>科室任务</span><b id="allocation-dept-count">0</b></div><div><span>待审核 / 需处理</span><b class="danger-number" id="allocation-warning-count">0</b></div><div><span>待生成送货单</span><b id="allocation-delivery-count">0</b></div></div>
+        <article class="panel full-panel"><div class="table-wrap"><table id="allocation-table"><thead><tr><th>任务状态</th><th>医院 / 科室</th><th>分配月份</th><th>预计送货</th><th>需求耗材</th><th>建议分配量</th><th>风险摘要</th><th>规则状态</th><th>操作</th></tr></thead><tbody></tbody></table></div></article>
+        <article class="panel full-panel exception-panel"><div class="panel-head"><div><h2>异常待处理池</h2><p>无法满足效期、同批次或库存条件的耗材，不与正常科室任务混排。</p></div><span class="status-badge warning" id="allocation-exception-count">0 条</span></div><div class="table-wrap"><table id="allocation-exception-table"><thead><tr><th>耗材 / 批号</th><th>原计划科室</th><th>数量</th><th>异常原因</th><th>推荐处理</th><th>操作</th></tr></thead><tbody></tbody></table></div></article>
+        <div class="rule-callout"><span class="callout-icon">2</span><div><b>库存分配执行口径</b><p>上一步“下月需求计划”审核通过后，才进入本页匹配库存批号。这里关注的是分给哪家医院、哪个科室、哪个批号、多少件，以及异常如何处理。</p></div><button class="text-button" data-jump="push">返回需求计划 →</button></div>
+      </section>
+
+      <section class="view" id="view-push">
+        <div class="view-intro"><div><div class="eyebrow">业务运营 / 需求预测</div><h2>下月需求计划</h2><p>这是需求预测和库管复核环节：根据各医院、各科室前三个月用量及趋势，生成下月需要什么耗材、需要多少的计划；这里不指定库存批号，也不直接生成送货单。</p></div><div class="page-actions"><span class="task-state" id="push-task-state">待生成 11 月需求计划</span><button class="primary-button" id="generate-push">生成下月需求计划</button></div></div>
+        <div class="task-scope-bar"><div class="filter-group"><label>医院</label><select id="push-hospital"><option value="all">全部医院</option><option value="中国人民解放军空军第九八六医院">九八六医院</option><option value="陕西省森林工业职工医院">森林工业职工医院</option><option value="陕西景润智疗科技有限公司">景润智疗</option></select></div><div class="filter-group"><label>科室</label><select id="push-department"><option value="all">全部科室</option><option value="检验科">检验科</option><option value="重症医学科">重症医学科</option><option value="技术服务部">技术服务部</option></select></div><div class="filter-group"><label>审核状态</label><select id="push-status"><option value="all">全部状态</option><option value="待库管审核">待库管审核</option><option value="已审核">已审核</option><option value="需调整">需调整</option></select></div><div class="search-field"><span>⌕</span><input id="push-search" placeholder="搜索耗材、医院或科室" /></div></div>
+        <div class="task-summary"><div><span>科室推送任务</span><b id="push-target-count">0</b></div><div><span>建议耗材品类</span><b id="push-product-count">0</b></div><div><span>待库管审核</span><b id="push-pending-count">0</b></div><div><span>需要调整</span><b class="danger-number" id="push-review-count">0</b></div></div>
+        <article class="panel full-panel"><div class="table-wrap"><table id="push-table"><thead><tr><th>审核状态</th><th>医院 / 科室</th><th>建议耗材</th><th>预计下月需求</th><th>近效期 / 规则风险</th><th>任务依据</th><th>操作</th></tr></thead><tbody></tbody></table></div></article>
+        <div class="rule-callout"><span class="callout-icon">1</span><div><b>需求计划审核口径</b><p>本页只回答“下个月医院和科室需要什么、需要多少”。复核完成后，系统才把已审核需求交给“库存分配执行”去匹配现有批号。</p></div><button class="text-button" data-jump="allocation">进入库存分配 →</button></div>
+      </section>
+
+      <section class="view" id="view-delivery">
+        <div class="view-intro"><div><div class="eyebrow">业务运营 / 配送执行</div><h2>送货清单</h2><p>承接已确认的库存分配任务，生成按医院、科室拆分的送货单，并跟踪从待配送到送货完成的执行状态。</p></div><div class="page-actions"><span class="task-state" id="delivery-task-state">待生成送货单</span><button class="secondary-button" id="add-delivery">新增送货单</button><button class="primary-button" id="create-delivery">生成送货清单</button></div></div>
+        <div class="filter-bar"><div class="filter-group"><label>送货状态</label><select id="delivery-status"><option value="all">全部状态</option><option value="待配送">待配送</option><option value="送货中">送货中</option><option value="送货完成">送货完成</option><option value="异常">异常</option></select></div><div class="filter-group"><label>医院</label><select id="delivery-hospital"><option value="all">全部医院</option><option value="中国人民解放军空军第九八六医院">九八六医院</option><option value="陕西省森林工业职工医院">森林工业职工医院</option><option value="陕西景润智疗科技有限公司">景润智疗</option></select></div><div class="search-field"><span>⌕</span><input id="delivery-search" placeholder="搜索医院、科室、耗材" /></div><span class="filter-note">生成后可逐单更新状态 · 可打印或导出</span></div>
+        <div class="task-summary delivery-summary"><div><span>送货单</span><b id="delivery-total-count">0</b></div><div><span>待配送</span><b id="delivery-pending-count">0</b></div><div><span>送货中</span><b id="delivery-transit-count">0</b></div><div><span>送货完成</span><b id="delivery-completed-count">0</b></div><div><span>异常</span><b class="danger-number" id="delivery-exception-count">0</b></div></div>
+        <article class="panel full-panel"><div class="table-wrap"><table id="delivery-table"><thead><tr><th>送货状态</th><th>送货单号</th><th>医院 / 科室</th><th>计划送货日</th><th>耗材品类</th><th>批次明细</th><th>异常</th><th>操作</th></tr></thead><tbody></tbody></table></div></article>
+      </section>
+
+      <section class="view" id="view-flow">
+        <div class="view-intro"><div><div class="eyebrow">业务运营 / 批次生命周期</div><h2>耗材流转追踪</h2><p>一条记录对应一个耗材批次，回答四个问题：从哪里来、现在在哪里、下一步做什么、最终送到哪家医院和哪个科室。</p></div><span class="status-badge neutral large">一批一链路</span></div>
+        <div class="flow-steps"><span class="flow-step active">① 来源判定</span><i>→</i><span class="flow-step">② 当前库位</span><i>→</i><span class="flow-step">③ 分配去向</span><i>→</i><span class="flow-step">④ 送达结果</span></div>
+        <div class="task-scope-bar"><div class="filter-group"><label>来源类型</label><select id="flow-source"><option value="all">全部来源</option><option value="仓库自留">库房自留</option><option value="医院退回">医院退回</option></select></div><div class="filter-group"><label>流转状态</label><select id="flow-status"><option value="all">全部状态</option><option value="待复核">退回待复核</option><option value="已分配">已分配</option><option value="送货中">送货中</option><option value="已送达">已送达</option><option value="异常">异常</option></select></div><div class="filter-group"><label>最终去向</label><select id="flow-destination"><option value="all">全部医院</option><option value="中国人民解放军空军第九八六医院">九八六医院</option><option value="陕西省森林工业职工医院">森林工业职工医院</option><option value="陕西景润智疗科技有限公司">景润智疗</option><option value="待分配">待分配</option></select></div><div class="search-field"><span>⌕</span><input id="flow-search" placeholder="搜索耗材、批号或医院" /></div></div>
+        <div class="task-summary flow-summary"><div><span>批次记录</span><b id="flow-count">0</b></div><div><span>库房自留</span><b id="flow-reserved-count">0</b></div><div><span>医院退回</span><b id="flow-return-count">0</b></div><div><span>待复核</span><b id="flow-review-count">0</b></div><div><span>异常</span><b class="danger-number" id="flow-risk-count">0</b></div></div>
+        <article class="panel full-panel"><div class="table-wrap"><table id="flow-table"><thead><tr><th>批次 / 耗材</th><th>来源与时间</th><th>当前库位</th><th>当前状态</th><th>原医院 / 科室</th><th>最终医院 / 科室</th><th>数量</th><th>下一步动作</th><th>追踪记录</th></tr></thead><tbody></tbody></table></div></article>
+        <div class="rule-callout warning-callout"><span class="callout-icon">!</span><div><b>流转处理口径</b><p>医院退回的批次必须先进入退回区并完成复核，确认效期、包装和可用性后，才能重新分配；未确认的批次不得直接进入送货清单。</p></div></div>
+      </section>
+
+      <section class="view" id="view-trends">
+        <div class="view-intro"><div><div class="eyebrow">分析与决策 / 用量趋势</div><h2>耗材趋势分析</h2><p>按耗材观察当前三个月平均、去年同期三个月平均、上月变化和上季度变化，辅助库管审核近期耗材和公司采购计划。</p></div><div class="page-actions"><span class="task-state">当前比较周期：2026 年 7–9 月</span><button class="primary-button" id="refresh-trends">刷新趋势分析</button></div></div>
+        <div class="task-scope-bar"><div class="filter-group"><label>选择耗材</label><select id="trend-product"><option value="all">全部耗材</option></select></div><div class="filter-group"><label>趋势筛选</label><select id="trend-direction"><option value="all">全部趋势</option><option value="up">增长</option><option value="down">下降</option><option value="flat">基本稳定</option></select></div><div class="search-field"><span>⌕</span><input id="trend-search" placeholder="搜索耗材编码或名称" /></div></div>
+        <div class="task-summary trend-summary"><div><span>当前 3 月平均</span><b id="trend-current-avg">—</b></div><div><span>去年同期同比</span><b id="trend-yoy-value">—</b></div><div><span>上月环比</span><b id="trend-mom-value">—</b></div><div><span>上季度环比</span><b id="trend-qoq-value">—</b></div></div>
+        <div class="content-grid trend-visual-grid"><article class="panel"><div class="panel-head"><div><h2>三组周期平均值对比</h2><p>当前三个月平均 vs 去年同期三个月平均 vs 上季度三个月平均</p></div></div><div id="trend-bars" class="trend-bars"></div></article><article class="panel"><div class="panel-head"><div><h2>最近三个月用量</h2><p>用于判断需求是否正在加速或回落</p></div></div><div id="monthly-bars" class="monthly-bars"></div></article></div>
+        <article class="panel full-panel"><div class="table-wrap"><table id="trend-table"><thead><tr><th>耗材</th><th>当前 3 月总量</th><th>当前 3 月均量</th><th>去年同期 3 月均量</th><th>同比</th><th>上月环比</th><th>上季度环比</th><th>预估下月用量</th><th>库存覆盖</th><th>退回率</th><th>同批次满足率</th><th>库管关注点</th></tr></thead><tbody></tbody></table></div></article>
+        <div class="rule-callout warning-callout"><span class="callout-icon">!</span><div><b>预估口径</b><p>Mock 版本按当前 3 月均量、去年同期 3 月均量、上季度均量和最近一个月变化共同生成预估值；正式上线时应固化公司认可的权重，并保留实际值与预估值的偏差。</p></div></div>
+      </section>
+
+      <section class="view" id="view-replenishment">
+        <div class="view-intro"><div><div class="eyebrow">业务运营 / 上游采购</div><h2>公司采购计划</h2><p>每月 20 日前汇总下游医院与科室的耗材需求，形成我公司向上游公司订货的总量。这里不选择厂家批次和厂家有效期，只做采购数量决策。</p></div><div class="page-actions"><span class="task-state">当前为 11 月采购草案</span><button class="secondary-button" id="add-purchase-plan">新增采购计划</button><button class="secondary-button" id="export-purchase-plan">导出 Excel</button><button class="primary-button" id="run-replenishment">生成采购计划</button></div></div>
+        <div class="parameter-strip"><div><label>采购提前期（天）</label><input id="lead-days" type="number" value="7" min="0" /></div><div><label>目标覆盖（天）</label><input id="cover-days" type="number" value="30" min="0" /></div><div><label>安全库存（天）</label><input id="safety-days" type="number" value="15" min="0" /></div><div class="formula-note"><span>计算公式</span><b>向上取整［日均 × 总需求天数 − 可用库存 − 在途］</b></div></div>
+        <div class="task-summary purchase-summary"><div><span>涉及耗材</span><b id="purchase-product-count">0</b></div><div><span>公司计划总量</span><b id="purchase-total-qty">0</b></div><div><span>需要关注</span><b class="danger-number" id="purchase-risk-count">0</b></div><div><span>需求来源</span><b id="purchase-source-count">医院 / 科室</b></div></div>
+        <div class="task-scope-bar purchase-filter-bar"><div class="filter-group"><label>计划状态</label><select id="purchase-status"><option value="all">全部状态</option><option value="草案">草案</option><option value="已复核">已复核</option><option value="已导出">已导出</option></select></div><div class="search-field"><span>⌕</span><input id="purchase-search" placeholder="搜索耗材名称或编码" /></div></div>
+        <article class="panel full-panel"><div class="table-wrap"><table id="replenishment-table"><thead><tr><th>耗材</th><th>下游需求范围</th><th>前三月销量</th><th>月均</th><th>可用库存</th><th>有效在途</th><th>计划需求天数</th><th>计算订货量</th><th>复核后订货量</th><th>计划状态</th><th>计算依据</th><th>操作</th></tr></thead><tbody></tbody></table></div></article>
+        <div class="rule-callout warning-callout"><span class="callout-icon">!</span><div><b>采购计划口径</b><p>这里的“复核后订货量”是我公司向上游公司的采购量，不是医院订单量。系统只依据销量、月均用量、库存、在途和需求天数计算；厂家批次与有效期属于后续入库和分配环节。</p></div><button class="text-button" data-jump="trends">查看需求依据 →</button></div>
+      </section>
+
+      <section class="view" id="view-rules">
+        <div class="view-intro"><div><div class="eyebrow">平台治理 / 自动化</div><h2>数据与规则</h2><p>把原系统缺少但业务必须掌握的字段放到平台侧维护，保证每次建议都有来源、有边界、可追溯。</p></div><span class="status-badge success large">自动化已开启</span></div>
+        <div class="content-grid rules-grid"><article class="panel"><div class="panel-head"><div><h2>数据接入</h2><p>当前工作台的三类输入</p></div></div><div class="source-cards"><div class="source-card"><span class="source-badge blue">SQL</span><div><b>千方百剂 MD2025</b><small>商品、批次、销售、订单 · 只读连接</small></div><strong>正常</strong></div><div class="source-card"><span class="source-badge orange">外部</span><div><b>厂家最新效期</b><small>商品 × 厂家公布最新有效期</small></div><button class="small-button" id="add-shelf">补录</button></div><div class="source-card"><span class="source-badge purple">平台</span><div><b>医院业务参数</b><small>效期门槛、上限、配送频次、授权目录</small></div><button class="small-button">维护</button></div></div></article><article class="panel"><div class="panel-head"><div><h2>规则版本</h2><p>当前生效参数与说明</p></div><span class="status-badge neutral">v1.0</span></div><div class="rule-list"><div><span>近效期分配</span><b>FEFO + 医院习惯</b><small>≤30 / 31–60 / 61–90 / 91–180 / &gt;180</small></div><div><span>订货建议</span><b>52 天总需求覆盖</b><small>提前期 7 + 覆盖 30 + 安全库存 15</small></div><div><span>批次销量</span><b>RAW / FIFO 分列</b><small>批次命中率低于 90% 时不混合展示</small></div></div></article></div>
+        <article class="panel full-panel"><div class="panel-head"><div><h2>自动任务与异常通知</h2><p>日常不需要人工盯守，只在输入缺失或校验失败时通知</p></div><label class="switch"><input type="checkbox" checked id="automation-toggle" /><span></span><b>启用自动化</b></label></div><div class="automation-grid"><div class="automation-card"><div class="automation-date">每日 <b>06:30</b></div><strong>同步源数据</strong><span>只读抽取 + 软删除过滤 + 同步日志</span><em class="success-text">运行正常</em></div><div class="automation-card"><div class="automation-date">每月 <b>01 日</b></div><strong>刷新近效期</strong><span>批次分层 + 医院用量画像</span><em class="success-text">运行正常</em></div><div class="automation-card"><div class="automation-date">每月 <b>20 日 08:30</b></div><strong>生成订货建议</strong><span>销量汇总 + 库存覆盖 + 效期压减</span><em class="warning-text">等待厂家效期</em></div><div class="automation-card"><div class="automation-date">按需</div><strong>异常通知</strong><span>完整率失败、效期缺失、库存异常</span><em class="success-text">已配置</em></div></div></article>
+      </section>
+
+      <section class="view" id="view-config">
+        <div class="view-intro"><div><div class="eyebrow">规则配置 / 组织管理</div><h2>医院与科室规则</h2><p>先选医院，再选科室；科室规则覆盖医院默认规则，具体耗材还可以设置特殊要求。生成建议清单时会记录最终采用的规则来源。</p></div><button class="primary-button" id="save-config-top">保存当前规则</button></div>
+        <div class="config-summary"><div><b>3</b><span>家医院</span></div><div><b>5</b><span>个科室</span></div><div><b>12</b><span>条生效规则</span></div><div class="config-note"><span class="callout-icon">i</span><p>效期要求按“预计签收日距离产品到期日”判断；同批次要求按具体耗材统计连续配送周期。</p></div></div>
+        <div class="config-layout">
+          <article class="panel hospital-panel"><div class="panel-head"><div><h2>医院</h2><p>管理医院默认要求</p></div><button class="small-button" id="add-hospital">新增医院</button></div><div id="hospital-list" class="hospital-list"></div></article>
+          <article class="panel department-panel"><div class="panel-head"><div><h2 id="selected-hospital-title">医院科室</h2><p>选择科室查看和覆盖规则</p></div><button class="small-button" id="add-department">新增科室</button></div><div id="department-list" class="department-list"></div><div class="department-help">科室没有单独配置时，自动继承医院默认规则。</div></article>
+          <article class="panel rule-editor-panel"><div class="panel-head"><div><h2>规则编辑</h2><p id="rule-scope-label">医院默认规则</p></div><span class="status-badge success">草稿可保存</span></div><div class="rule-editor"><div class="field-block"><label>产品到期日门槛（月）</label><input id="rule-shelf-months" type="number" min="0" step="1" value="2" /><small>预计签收日距到期日至少保留该月数</small></div><div class="field-block"><label>连续保持同一批次（月）</label><input id="rule-same-lot-months" type="number" min="0" step="1" value="1" /><small>无法找到同批次时生成警告，不自动拆批</small></div><div class="field-block"><label>无法满足时的处理</label><select id="rule-fallback"><option value="warn">生成建议并告警</option><option value="block">阻止生成，等待人工处理</option><option value="allow-mix">允许混批并标记原因</option></select></div><div class="rule-checks"><label><input id="rule-no-mix" type="checkbox" /> 单次送货不允许混批</label><label><input id="rule-substitute" type="checkbox" checked /> 允许使用已授权替代品</label><label><input id="rule-upper-limit" type="checkbox" /> 启用科室最高库存限制</label></div><div class="field-block product-exception"><label>耗材特殊规则（可选）</label><select id="rule-product"><option value="">全部耗材</option><option value="01010001">肌钙蛋白I测试卡</option><option value="01010003">肌红蛋白测试卡</option><option value="01050004">血气质控/定标液</option><option value="01040002">电极测试卡 ABL80</option></select><small>选择具体耗材后，保存为“医院 + 科室 + 耗材”三级规则</small></div><button class="primary-button save-rule-button" id="save-config">保存规则</button></div></article>
+        </div>
+        <article class="panel full-panel rule-preview-panel"><div class="panel-head"><div><h2>当前生效规则预览</h2><p>系统生成建议清单时按优先级取值：耗材特殊规则 &gt; 科室规则 &gt; 医院默认规则</p></div><button class="text-button" id="test-config">模拟生成建议 →</button></div><div class="table-wrap"><table id="rule-preview-table"><thead><tr><th>医院</th><th>科室</th><th>耗材范围</th><th>到期日门槛</th><th>同批次周期</th><th>不满足时</th><th>来源</th></tr></thead><tbody></tbody></table></div></article>
+      </section>
+
+      <section class="view" id="view-system">
+        <div class="view-intro"><div><div class="eyebrow">系统管理 / 运行状态</div><h2>数据接口与任务</h2><p>查看数据源连接、自动任务、最近运行结果和异常记录。系统业务页面只展示业务结果，技术运行状态集中在这里。</p></div><button class="primary-button" id="system-refresh">刷新运行状态</button></div>
+        <div class="system-grid"><article class="panel system-card"><div class="system-card-title"><span class="system-icon blue">SQL</span><div><b>千方百剂 MD2025</b><small>SQL Server 只读数据源</small></div><span class="status-badge success">正常</span></div><div class="system-metrics"><div><span>最近同步</span><b>今日 06:30</b></div><div><span>同步表</span><b>12 张核心表</b></div><div><span>同步方式</span><b>只读抽取</b></div></div></article><article class="panel system-card"><div class="system-card-title"><span class="system-icon green">API</span><div><b>Mock 数据接口</b><small>本地联调地址 127.0.0.1:8710</small></div><span class="status-badge success">UP</span></div><div class="system-metrics"><div><span>接口版本</span><b>mock-2026-11-11</b></div><div><span>健康检查</span><b>通过</b></div><div><span>授权方式</span><b>Bearer Token</b></div></div></article></div>
+        <article class="panel full-panel system-tasks"><div class="panel-head"><div><h2>自动任务</h2><p>任务失败或数据缺失时才需要人工介入</p></div><span class="status-badge success">3 个任务正常</span></div><div class="system-task-row"><div class="task-number">01</div><div><b>每日数据同步</b><small>商品、医院、批次、销售、订单和出入库流水</small></div><span>今日 06:30</span><strong class="success-text">成功</strong></div><div class="system-task-row"><div class="task-number">02</div><div><b>近效期与用量画像</b><small>刷新医院、科室、耗材月均消耗和批次预警</small></div><span>2026-11-01</span><strong class="success-text">成功</strong></div><div class="system-task-row"><div class="task-number">03</div><div><b>月度订货建议</b><small>每月 20 日前生成，输出订货量和效期风险</small></div><span>下次 2026-11-20</span><strong class="warning-text">待执行</strong></div></article>
+      </section>
+
+      <footer class="app-footer">原型数据来自工作空间中的 MD2025 分析结果与平台接口基线 · 建议上线前使用只读账号联调 · 版本 0.3</footer>
+    </main>
+  </div>
+  <div class="modal-shell" id="delivery-editor" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="delivery-editor-title">
+      <div class="modal-head"><div><div class="eyebrow">送货清单 / 数据维护</div><h2 id="delivery-editor-title">新增送货单</h2></div><button class="modal-close" id="delivery-editor-close" aria-label="关闭">×</button></div>
+      <div class="delivery-order-grid">
+        <label><span>医院</span><select id="delivery-form-hospital"><option value="中国人民解放军空军第九八六医院">中国人民解放军空军第九八六医院</option><option value="陕西省森林工业职工医院">陕西省森林工业职工医院</option><option value="陕西景润智疗科技有限公司">陕西景润智疗科技有限公司</option></select></label>
+        <label><span>科室</span><input id="delivery-form-department" value="检验科" /></label>
+        <label><span>计划送货日</span><input id="delivery-form-date" type="date" value="2026-11-07" /></label>
+        <label><span>送货状态</span><select id="delivery-form-status"><option value="待配送">待配送</option><option value="送货中">送货中</option><option value="送货完成">送货完成</option><option value="异常">异常</option></select></label>
+      </div>
+      <div class="delivery-detail-editor">
+        <div class="detail-editor-head"><div><b>本张送货单的产品明细</b><small>一张送货单可以包含多个耗材、多个批号</small></div><div class="detail-editor-tools"><span class="status-badge neutral" id="delivery-detail-count">0 条</span><button class="secondary-button compact-button" id="delivery-detail-add-top">新增产品明细</button></div></div>
+        <div class="table-wrap"><table id="delivery-detail-editor-table"><thead><tr><th>耗材</th><th>批号</th><th>数量</th><th>有效期</th><th>操作</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="modal-foot"><span class="modal-hint">耗材名称、编码和批号必须匹配库内数据；选择批号后自动带出有效期。产品明细可逐条新增、编辑、删除。</span><div><button class="secondary-button" id="delivery-editor-cancel">取消</button><button class="primary-button" id="delivery-editor-save">保存送货单</button></div></div>
+    </div>
+  </div>
+  <div class="modal-shell detail-modal-shell" id="delivery-detail-editor" hidden>
+    <div class="modal-card detail-modal-card" role="dialog" aria-modal="true" aria-labelledby="delivery-detail-form-title">
+      <div class="modal-head"><div><div class="eyebrow">送货单 / 产品明细</div><h2 id="delivery-detail-form-title">新增产品明细</h2></div><button class="modal-close" id="delivery-detail-close" aria-label="关闭">×</button></div>
+      <div class="delivery-form-grid detail-form-grid">
+        <label><span>耗材名称</span><input id="delivery-form-name" value="" list="delivery-product-options" autocomplete="off" placeholder="输入名称关键字自动匹配" /></label>
+        <label><span>耗材编码</span><input id="delivery-form-code" value="" list="delivery-code-options" autocomplete="off" placeholder="输入编码自动匹配" /></label>
+        <label><span>批号</span><input id="delivery-form-lot" value="" list="delivery-lot-options" autocomplete="off" placeholder="输入批号自动匹配库存批次" /><small class="catalog-match-hint" id="delivery-detail-match-hint">可从当前 Mock 库存批次中匹配</small><small class="catalog-recommendation" id="delivery-recommendation">先输入耗材名称或编码，系统将推荐可用批次</small></label>
+        <label><span>数量</span><input id="delivery-form-qty" type="number" min="0" step="0.01" value="1" /></label>
+        <label><span>产品有效期</span><input id="delivery-form-expire" type="date" value="2027-03-31" readonly /></label>
+        <label class="form-wide"><span>备注 / 分配原因</span><textarea id="delivery-form-reason" rows="3">人工维护送货单</textarea></label>
+      </div>
+      <div class="detail-form-actions"><button class="secondary-button" id="delivery-detail-clear">清空明细输入</button><button class="primary-button" id="delivery-detail-save">新增产品明细</button></div>
+    </div>
+  </div>
+  <datalist id="delivery-product-options"></datalist><datalist id="delivery-code-options"></datalist><datalist id="delivery-lot-options"></datalist>
+  <div class="modal-shell" id="delivery-correction-editor" hidden>
+    <div class="modal-card correction-modal-card" role="dialog" aria-modal="true" aria-labelledby="delivery-correction-title">
+      <div class="modal-head"><div><div class="eyebrow">送货清单 / 异常处理</div><h2 id="delivery-correction-title">修正送货单异常</h2></div><button class="modal-close" id="delivery-correction-close" aria-label="关闭">×</button></div>
+      <div class="correction-summary" id="delivery-correction-summary"></div>
+      <div class="table-wrap correction-table-wrap"><table id="delivery-correction-table"><thead><tr><th>异常产品</th><th>当前批号</th><th>建议替代批号</th><th>修正说明</th></tr></thead><tbody></tbody></table></div>
+      <div class="modal-foot"><span class="modal-hint">“修正数据”只处理有效期、批号和规则异常；普通医院、科室、日期和产品明细维护请使用“编辑”。</span><div><button class="secondary-button" id="delivery-correction-cancel">取消</button><button class="primary-button" id="delivery-correction-save">保存修正并恢复正常</button></div></div>
+    </div>
+  </div>
+  <div class="modal-shell" id="flow-record-modal" hidden>
+    <div class="modal-card flow-record-card" role="dialog" aria-modal="true" aria-labelledby="flow-record-title">
+      <div class="modal-head"><div><div class="eyebrow">耗材流转追踪 / 全链路</div><h2 id="flow-record-title">批次流转记录</h2></div><button class="modal-close" id="flow-record-close" aria-label="关闭">×</button></div>
+      <div id="flow-record-summary" class="flow-record-summary"></div>
+      <div id="flow-record-tree" class="flow-record-tree"></div>
+      <div class="modal-foot"><span class="modal-hint">时间从早到晚排列；每个节点记录来源、去向、库位和处理状态。</span><div><button class="primary-button" id="flow-record-cancel">关闭</button></div></div>
+    </div>
+  </div>
+  <div class="modal-shell" id="purchase-editor" hidden>
+    <div class="modal-card purchase-modal-card" role="dialog" aria-modal="true" aria-labelledby="purchase-editor-title">
+      <div class="modal-head"><div><div class="eyebrow">公司采购计划 / 数据维护</div><h2 id="purchase-editor-title">新增采购计划</h2></div><button class="modal-close" id="purchase-editor-close" aria-label="关闭">×</button></div>
+      <div class="delivery-form-grid purchase-form-grid">
+        <label><span>耗材名称</span><input id="purchase-form-name" list="purchase-product-options" autocomplete="off" placeholder="输入名称关键字自动匹配" /></label>
+        <label><span>耗材编码</span><input id="purchase-form-code" list="purchase-code-options" autocomplete="off" placeholder="输入编码自动匹配" /></label>
+        <label><span>计划月份</span><input id="purchase-form-month" type="month" value="2026-11" /></label>
+        <label><span>复核后订货量</span><input id="purchase-form-qty" type="number" min="0" step="1" value="0" /></label>
+        <label><span>计划状态</span><select id="purchase-form-status"><option value="草案">草案</option><option value="已复核">已复核</option><option value="已导出">已导出</option></select></label>
+        <label class="form-wide"><span>备注 / 订货依据</span><textarea id="purchase-form-note" rows="3" placeholder="例如：前三月均量、当前库存和安全库存计算"></textarea></label>
+      </div>
+      <div class="modal-foot"><span class="modal-hint">耗材名称和编码均可从 Mock 库存与商品库中匹配；厂家批次和有效期不在采购计划中维护。</span><div><button class="secondary-button" id="purchase-editor-cancel">取消</button><button class="primary-button" id="purchase-editor-save">保存采购计划</button></div></div>
+    </div>
+  </div>
+  <datalist id="purchase-product-options"></datalist><datalist id="purchase-code-options"></datalist>
+  <div class="modal-shell" id="allocation-editor" hidden>
+    <div class="modal-card allocation-modal-card" role="dialog" aria-modal="true" aria-labelledby="allocation-editor-title">
+      <div class="modal-head"><div><div class="eyebrow">库存分配执行 / 分配明细</div><h2 id="allocation-editor-title">新增分配明细</h2></div><button class="modal-close" id="allocation-editor-close" aria-label="关闭">×</button></div>
+      <div class="delivery-order-grid">
+        <label><span>医院</span><select id="allocation-form-hospital"><option value="中国人民解放军空军第九八六医院">中国人民解放军空军第九八六医院</option><option value="陕西省森林工业职工医院">陕西省森林工业职工医院</option><option value="陕西景润智疗科技有限公司">陕西景润智疗科技有限公司</option><option value="咸阳市第一人民医院">咸阳市第一人民医院</option></select></label>
+        <label><span>科室</span><input id="allocation-form-department" value="检验科" list="allocation-department-options" autocomplete="off" /></label>
+        <label><span>耗材名称</span><input id="allocation-form-name" list="allocation-product-options" autocomplete="off" placeholder="输入关键字自动匹配商品" /></label>
+        <label><span>耗材编码</span><input id="allocation-form-code" list="allocation-code-options" autocomplete="off" placeholder="输入编码自动匹配商品" /></label>
+        <label><span>分配批号</span><input id="allocation-form-lot" list="allocation-lot-options" autocomplete="off" placeholder="输入批号查看推荐批次" /><small class="catalog-match-hint" id="allocation-match-hint">先输入耗材名称或编码，系统将推荐可用批次</small></label>
+        <label><span>分配数量</span><input id="allocation-form-qty" type="number" min="0.01" step="0.01" value="1" /></label>
+        <label><span>产品有效期</span><input id="allocation-form-expire" type="date" value="2027-03-31" readonly /></label>
+        <label class="form-wide"><span>分配原因 / 规则说明</span><textarea id="allocation-form-reason" rows="3">人工新增分配明细</textarea></label>
+      </div>
+      <div class="allocation-recommendation" id="allocation-recommendation"></div>
+      <div class="modal-foot"><span class="modal-hint">产品和批号必须来自库存商品库；系统会优先推荐有效期更近且库存可用的同种批次。</span><div><button class="secondary-button" id="allocation-editor-cancel">取消</button><button class="primary-button" id="allocation-editor-save">保存分配明细</button></div></div>
+    </div>
+  </div>
+  <datalist id="allocation-product-options"></datalist><datalist id="allocation-code-options"></datalist><datalist id="allocation-lot-options"></datalist><datalist id="allocation-department-options"><option value="检验科"></option><option value="急诊科"></option><option value="重症医学科"></option><option value="技术服务部"></option></datalist>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

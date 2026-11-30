@@ -1,0 +1,610 @@
+==============================================================================
+T5-1 智能补货 / 库存下限 相关存储过程定义
+==============================================================================
+
+----------------------------------------------------------------------
+【Y_LowLimitBulidBill】
+  ✅ Y_LowLimitBulidBill 定义长度 30234
+  --- 关键逻辑行（前 60 行）---
+    @Billtype	int,
+    @BillCode     varchar(50),
+    @Ktypeid	varchar(26),
+    @Posid        int,
+    @eTypeId varchar(26),
+    @Pricemode int=0,-- 取得价格方式---仅采购计划,采购合同,采购单有效
+    @NearMonth int=0,--最近X个月   ---仅采购计划,采购合同,采购单有效
+    @Flag int=0, --0表示库存报警生成,1表示智能补货生成,2表示新店铺货生成
+    @officeid	int = 0,
+    @IPAddress   VARCHAR(100)='',
+    @ComputerName  VARCHAR(200)=''	,
+    @LoginUserID  INT =0
+    declare @strComment varchar(600)
+    if @Flag = 0
+    set @strComment='由库存报警生成'
+    else if @Flag = 1
+    set @strComment='由智能补货生成'
+    ELSE IF @Flag = 2
+    SET @strComment='由新店配货生成'
+    declare @OrderFromName varchar(10)
+    if dbo.fn_IsQFBJ() = 1 set @OrderFromName = '订单' else set @OrderFromName = '合同'
+    declare @tmpcomment varchar(2000)
+    declare @Nret	int,@nBillRet	 int
+    declare @szPosid varchar(10)
+    declare @UserName varchar(30)
+    declare @TmpKrec  Int ,
+    @TmpPrec  Int,
+    @TmpAdjNum   numeric(18,4),
+    @szPeriod	varchar(20),
+    @szDate	varchar(10)
+    declare @szSum numeric(18,4)
+    declare @ktypeid_a varchar(25)
+    declare @iRow int
+    declare @Tax numeric(18,4)
+    declare @retailprice numeric(18,4)
+    declare @recPrice numeric(18,4)
+    declare @TaxPrice numeric(18,4)
+    declare @TaxTotal numeric(18,4)
+    declare @Total numeric(18,4)
+    declare @costPrice numeric(18,4)
+    declare @costtype numeric(18,4)
+    declare @jobCode ctMidStr
+    declare @BillindeTotalQty numeric(18,4)
+    declare @BillIndexTotalMoney numeric(18,4)
+    declare @BTypeTempRec varchar(50)
+    declare @TempKtypeid_sb varchar(30)
+    declare @dRetailprice numeric(18,4)
+    declare @TmpKTypeId Varchar(25)
+    declare @Grec Int
+    declare @ERec Int set @ERec=dbo.fn_typeidtorec('E',@eTypeID)
+    set @JobCode =''
+    Set @iRow = 1
+    if @ktypeid=''
+    set @ktypeid_a='A'
+    set @ktypeid_a=@ktypeid
+    declare @IsClass bit
+    if @ktypeid_a='A' or exists(select * from stock where typeid=@ktypeid and sonnum<>0)
+    select @IsClass=1
+    select @ktypeid=''
+    select @IsClass=0
+  --- 完整定义已存: def_Y_LowLimitBulidBill.sql ---
+
+----------------------------------------------------------------------
+【GP_GETZNBH】
+  ✅ GP_GETZNBH 定义长度 13270
+  --- 关键逻辑行（前 60 行）---
+    zhanxinyun@2015-03-18
+    ZhanXinYun@2014-03-28:
+    @Prec ctint ,
+    @Krec ctint ,
+    @PosIDrec ctint ,
+    @buydays ctint ,
+    @SaleDays ctint ,
+    @loginuser ctint ,
+    @Buybilltypelist VARCHAR(1000) ,
+    @Salebilltypelist VARCHAR(1000) ,
+    @ptype VARCHAR(20) = ''
+    --ptypeid,kcqty,canqty,upperlimit,lowlimit,buyqty,saleqty,daysale,recprice,btypeid
+    DECLARE @krecposid INT
+    SELECT  @krecposid = ISNULL(PosId, 0)
+    WHERE   KRec = @Krec
+    DECLARE @poscontype INT
+    SELECT  @poscontype = ISNULL(ConnectType, 0)
+    WHERE   PosId = @PosIDrec
+    DECLARE @ptypeid cttypeid
+    SELECT  @ptypeid = typeId
+    WHERE   rec = @Prec
+    DECLARE @KPower INT
+    SELECT  @KPower = SubValue
+    WHERE   SubName = 'stockright'
+    FROM    dbo.fn_KTypeRight(@loginuser)
+    WHERE   deleted = 0 AND LEFT(typeId,1) NOT IN ('T','D','J','R') AND typeId <> '99999'
+    select * into #Ptype from dbo.fn_PTypeRight(@loginuser) where deleted=0
+    DECLARE @BPower INT
+    SELECT  @KPower = SubValue
+    WHERE   SubName = 'btyperight'
+    FROM    dbo.fn_BTypeRight(@loginuser)
+    WHERE   deleted = 0
+    -- 	if @poscontype=0 and @krecposid>0 begin --门店最近进价
+    -- 		if @ptypeid='00000'
+    -- 			select a.rec prec,a.typeid ptypeid,(select top 1 price from TrackSendPrice ts where ts.prec=a.rec and ts.PosID=@krecposid)
+    -- 			where a.sonnum=0 and a.deleted=0 and a.Status<>1
+    -- 			select a.rec prec,a.typeid ptypeid,(select top 1 price from TrackSendPrice ts where ts.prec=a.rec and ts.PosID=@krecposid)
+    -- 			where a.typeid like @ptypeid+'%' and a.sonnum=0 and a.deleted=0 and a.Status<>1
+    IF @ptypeid = '00000'       ----分开可以减少逻辑读
+    WHERE   a.sonnum = 0
+    AND type LIKE '%' + @ptype + '%'
+    WHERE   a.typeId LIKE @ptypeid + '%'
+    AND type LIKE '%' + @ptype + '%'
+    DECLARE @now DATETIME
+    DECLARE @buybegin DATETIME
+    DECLARE @salebegin DATETIME
+    SET @now =CONVERT(VARCHAR(10),GETDATE(),121)
+    SET @buybegin = DATEADD(DAY, -@buydays, @now)
+    SET @Salebegin = DATEADD(DAY, -@SaleDays, @now)
+    SUM(ISNULL(g.Qty, 0)) kcqty ,
+    SUM(ISNULL(CASE WHEN g.StopUse = 0 THEN g.Qty
+    END, 0)) kxqty
+    WHERE   ( @Krec = 0
+    OR KRec = @Krec
+    AND ( @BPower = 0
+    SUM(ISNULL(Qty, 0)) qty
+    WHERE   ( @KPower = 0
+    AND ( @Krec = 0
+    OR KRec = @Krec
+    AND ( @BPower = 0
+  --- 完整定义已存: def_GP_GETZNBH.sql ---
+
+----------------------------------------------------------------------
+【Pro_CheckStockUpperLowLimit】
+  ✅ Pro_CheckStockUpperLowLimit 定义长度 325
+  --- 关键逻辑行（前 60 行）---
+    create procedure [dbo].[Pro_CheckStockUpperLowLimit]
+    @prec int,
+    @ktypeid varchar(50)
+    if @ktypeid='' set @ktypeid='A'
+    if exists (select Top 1 1 from UpperLowLimit where ktypeid<>@ktypeid and (@ktypeid='A' or Ktypeid like @ktypeid + '%') and Prec=@prec) begin
+  --- 完整定义已存: def_Pro_CheckStockUpperLowLimit.sql ---
+
+----------------------------------------------------------------------
+【Gp_qrStockUpperLow】
+  ✅ Gp_qrStockUpperLow 定义长度 5719
+  --- 关键逻辑行（前 60 行）---
+    @Parid 		varchar(25),
+    @szKtypeId 	varchar(25),
+    @UserCode 	varchar(25),
+    @FullName 	varchar(60),
+    @szpym          varchar(25),
+    @loginuserid  varchar(25),  --增加操作员用于仓库权限控制
+    @szFlag Char(1)
+    --@list char(1)
+    If @szFlag='A' set @Parid='%' --全部列表
+    declare @tmpKtypeId varchar(26)
+    qty numeric(18,4),
+    qty numeric(18,4),
+    declare @ERec int
+    select @ERec=dbo.fn_TypeIDToRec('E',@loginuserid);
+    declare @szKtypeid1 varchar(25)
+    if ((@szKtypeid='') or (@szKtypeid='%'))
+    set @szKtypeid1='A'
+    else set @szKtypeid1=@szKtypeid
+    set @tmpKtypeId=@szKtypeid+'%'
+    insert into #tableKK select Rec,typeid objectId from dbo.fn_KTypeRight(@ERec)
+    where typeid not like '[DTCJR]%' and StockUse<>1
+    if @szKtypeid1<>'A' begin
+    delete from #tablekk where objectId not like @tmpKtypeId
+    SELECT * INTO #ptype  FROM dbo.fn_PTypeRight(@ERec) where deleted=0
+    qty numeric(18,4),
+    If @szKtypeid1='A' begin
+    select SUM(a.Qty) QTY,'A' Ktypeid,c.typeid Ptypeid
+    from goodsstocks a,stock b,#ptype c where a.Krec=b.rec and a.prec=c.rec
+    select SUM(a.Qty) QTY,b.typeId Ktypeid,c.typeid Ptypeid
+    from goodsstocks a,stock b,#ptype c where a.Krec=b.rec and a.prec=c.rec
+    if (@usercode='') and (@fullname='') and (@szpym='')
+    select a.typeid,sum(b.qty) qty,cast(0 as numeric(18,4)) as upperlimit,cast(0 as numeric(18,4)) as lowLimit --into #Temp1
+    where (a.parid=@parid) and (a.deleted=0) and (a.status<>1) --and a.sonnum<>0
+    and b.Ktypeid like @tmpKtypeId
+    insert into #Temp1(typeid,qty,upperlimit,lowLimit)
+    where (a.parid = @parid) and (a.deleted=0) and (a.status<>1) and a.sonnum=0
+    insert into #Temp1(typeid,qty,upperlimit,lowLimit)
+    where (a.parid = @parid) and (a.deleted=0) and (a.status<>1)  and a.sonnum<>0 and c.PRec=tmp.rec
+    and c.ktypeid = @szktypeid1
+    insert into #Temp1(typeid,qty,upperlimit,lowLimit)
+    where (a.parid = @parid) and (a.deleted=0) and (a.status<>1) and a.sonnum<>0
+    insert into #Temp1(typeid,qty,upperlimit,lowLimit)
+    where (a.parid =@parid) and (a.deleted=0) and (a.status<>1)  and a.sonnum=0
+    and c.ktypeid = @szktypeid1
+    select p.typeid ptypeid,isnull(ls.qty,0) qty, isnull(ls.upperlimit,0) upperlimit,isnull(ls.lowLimit,0) lowLimit from
+    (select typeid,isnull(sum(qty),0) qty,isnull(sum(upperlimit),0) upperlimit,isnull(sum(lowLimit),0) lowLimit
+    where p.typeid=ls.typeid and p.parid=@parid and dbo.GetBitValue(p.flags,25)=0
+    order by p.RowOrd
+    select a.typeid,sum(b.qty) qty,cast(0 as numeric(18,4)) as upperlimit,cast(0 as numeric(18,4)) as lowLimit -- into #Temp2
+    where (a.usercode like @usercode+'%') --
+    and a.parid like (@parid+'%')
+    and b.Ktypeid like @tmpKtypeId
+    and (a.fullname like @fullname)
+    and (a.PYZJM like @szpym+'%')
+    insert into #Temp2(typeid,qty,upperlimit,lowLimit)
+    where (a.fullname like @fullname)
+    and (a.usercode like @usercode+'%') --
+    and a.parid like (@parid+'%')
+    and (a.PYZJM like @szpym+'%')
+    insert into #Temp2(typeid,qty,upperlimit,lowLimit)
+  --- 完整定义已存: def_Gp_qrStockUpperLow.sql ---
+
+----------------------------------------------------------------------
+【Gp_qrStockUpperLowQuery】
+  ✅ Gp_qrStockUpperLowQuery 定义长度 8542
+  --- 关键逻辑行（前 60 行）---
+    @szKtypeId VARCHAR(25)  ,
+    @BaseInfo1 VARCHAR(66) = '' ,
+    @BaseInfo2 VARCHAR(30) = '' ,
+    @BaseInfo3 VARCHAR(26) = '' ,
+    @BaseInfo4 VARCHAR(20) = '' ,
+    @BaseInfo5 VARCHAR(66) = '' ,
+    @BaseInfo6 VARCHAR(256) = '' ,
+    @BaseInfo7 VARCHAR(66) = '' ,
+    @BaseInfo8 VARCHAR(256) = '' ,
+    @BaseInfo9 VARCHAR(256) = '' ,
+    @BaseInfo10 VARCHAR(256) = '' ,
+    @BaseInfo11 VARCHAR(256) = '' ,
+    @BaseInfo12 VARCHAR(256) = '' ,
+    @BaseInfo13 VARCHAR(256) = '' ,
+    @BaseInfo14 VARCHAR(256) = '' ,
+    @BaseInfo15 INTEGER = -1 ,
+    @ERec INT = 0
+    DECLARE @Sql1 VARCHAR(8000) ,
+    @SQLWhere VARCHAR(8000)
+    DECLARE @tmpKtypeId VARCHAR(26)
+    qty NUMERIC(18, 4) ,
+    qty NUMERIC(18, 4) ,
+    DECLARE @szKtypeid1 VARCHAR(25)
+    IF ( ( @szKtypeid = '' )
+    OR ( @szKtypeid = '%' )
+    SET @szKtypeid1 = 'A'
+    SET @szKtypeid1 = @szKtypeid
+    SET @tmpKtypeId = @szKtypeid + '%'
+    FROM    dbo.fn_KTypeRight(@ERec)
+    WHERE   typeid NOT LIKE '[DTCR]%'
+    IF @szKtypeid1 <> 'A'
+    WHERE   objectId NOT LIKE @tmpKtypeId
+    qty NUMERIC(18, 4) ,
+    SELECT * INTO #ptype  FROM dbo.fn_PTypeRight(@ERec)
+    SELECT  @SQLWhere = ''
+    IF @BaseInfo1 <> ''
+    SELECT  @SQLWhere = @SQLWhere + ' and p.fullname like ' + CHAR(39)
+    + '%' + @baseinfo1 + '%' + CHAR(39)
+    IF @BaseInfo2 <> ''
+    SELECT  @SQLWhere = @SQLWhere + ' and p.PYZJM like ' + CHAR(39) + '%'
+    + @baseinfo2 + '%' + CHAR(39)
+    IF @BaseInfo3 <> ''
+    SELECT  @SQLWhere = @SQLWhere + ' and p.usercode like ' + CHAR(39)
+    + '%' + @baseinfo3 + '%' + CHAR(39)
+    IF @baseinfo4 <> ''
+    SELECT  @SQLWhere = @SQLWhere + ' and p.Type like ' + CHAR(39) + '%'
+    + @baseinfo4 + '%' + CHAR(39)
+    IF @baseinfo5 <> ''
+    SELECT  @SQLWhere = @SQLWhere + ' and p.standard like ' + CHAR(39)
+    + '%' + @baseinfo5 + '%' + CHAR(39)
+    IF @baseinfo6 <> ''
+    SELECT  @SQLWhere = @SQLWhere + ' and (p.unit1 like ' + CHAR(39) + '%'
+    + @baseinfo6 + '%' + CHAR(39) + ' or p.unit2 like ' + CHAR(39)
+    + '%' + @baseinfo6 + '%' + CHAR(39) + ' or p.unit3 like '
+    + CHAR(39) + '%' + @baseinfo6 + '%' + CHAR(39) + ')'
+    IF @baseinfo7 <> ''
+    SELECT  @SQLWhere = @SQLWhere
+    + ' and p.ARea in (select rec from cstype where fullname = '
+    + CHAR(39) + @baseinfo7 + CHAR(39) + ')'
+    IF @baseinfo8 <> ''
+  --- 完整定义已存: def_Gp_qrStockUpperLowQuery.sql ---
+
+----------------------------------------------------------------------
+【UpDateStockSafeDays】
+  ✅ UpDateStockSafeDays 定义长度 367
+  --- 关键逻辑行（前 60 行）---
+    Create Proc [dbo].[UpDateStockSafeDays]
+    @PTypeID varchar(30),
+    @SafeStockDays int
+    declare @sonnum int
+    set @sonnum = 0
+    declare @ParID varchar(50)
+    set @ParID = '00000'
+    declare @TG int
+    exec Gp_XW_BaseUpdateTag 'P',@TG out
+    Update ptype set SafeStockDays =@SafeStockDays,Updatetag =@TG where  typeId like @PTypeID+'%' and deleted =0
+  --- 完整定义已存: def_UpDateStockSafeDays.sql ---
+
+==============================================================================
+T5-2 近效期 / 效期预警 相关定义
+==============================================================================
+
+----------------------------------------------------------------------
+【L_QueryValidPeriod】
+  ✅ L_QueryValidPeriod 定义长度 7448
+  --- 关键逻辑行（前 50 行）---
+    @szFlag           varchar(10),
+    @AlarmDays        int,
+    @KRec          int,
+    @AlarmDate        varchar(20),
+    @userid					 varchar(25)
+    declare @ValidityPeriod varchar(20)
+    declare @SQL            varchar(2000)
+    declare @SqlTemp        varchar(200)
+    declare @Days           int
+    declare @KTypeID Varchar(50) set @KTypeID=dbo.fn_RecToTypeID('K',@Krec)
+    --@szFlag='near'时为药品近效期查询 add by th3.1
+    --print @szFlag
+    declare @LogRec int set @LogRec = dbo.fn_TypeIDToRec('E',@userid)
+    select * into #tableKK from dbo.fn_KTypeRight(@LogRec)
+    select * into #ptype from dbo.fn_PTypeRight(@LogRec)
+    declare @Strretrun varchar(500)
+    if lower(@szFlag)='dd'
+    select @ValidityPeriod=convert(varchar(10),dateadd(day,@AlarmDays,getdate()),20)
+    set @Days = @AlarmDays
+    set @Strretrun = 'b.typeid ptypeID,a.Qty,a.price,a.total,a.OutFactoryDate,a.JobNumber,a.GermjobNumber,a.CheckReportNo,a.ValidityPeriod,b.UseFulLifeMonth,a.jobCode,k.typeid ktypeid,
+    else if lower(@szFlag)='mm'
+    if dateadd(month,@AlarmDays,getdate()) >='2079-06-06'
+    select @ValidityPeriod = '2079-06-06'
+    select @ValidityPeriod=convert(varchar(10),dateadd(month,@AlarmDays,getdate()),20)
+    set @Days = @AlarmDays * 30
+    set @Strretrun = 'b.typeid ptypeID,a.Qty,a.price,a.total,a.OutFactoryDate,a.JobNumber,a.GermjobNumber,a.CheckReportNo,a.ValidityPeriod,b.UseFulLifeMonth,a.jobCode,k.typeid ktypeid,
+    select @ValidityPeriod = @AlarmDate
+    set @Strretrun = ' b.typeid ptypeID,a.qty,b.Unit1,b.tinyUnit,a.price,a.total,a.OutFactoryDate,a.JobNumber,a.GermjobNumber,a.CheckReportNo,a.ValidityPeriod,a.intime,b.UsefulLifeDay 
+    --print @ValidityPeriod
+    if @KRec = 'IN'
+    select @SQL='select a.*,b.FullName,b.type,b.UserCode,b.Area,b.UsefulLifeMonth,b.Standard,b.Unit1,k.Fullname as KFullName
+    where GetDate() >= (a.LastMaintainTime +' + cast(@Days as varchar(10)) + ') and  b.Deleted<>1
+    if @KRec ='VALID'
+    --按药品有效期生成养护检查记录
+    select @SQL='select a.*,b.type,b.FullName,b.UserCode,b.Area,b.UsefulLifeMonth,b.Standard,b.Unit1,k.Fullname as KFullName
+    where a.ValidityPeriod <= '+char(39)+ @ValidityPeriod +char(39)+'and  b.Deleted<>1
+    if @KRec>0
+    select @SQL='select '+@Strretrun+  --a.*,b.*,k.FullName as KFullName,m.fullname as proname
+    where K.TypeId like '+char(39)+ @KTypeID+'%'+char(39)+' and
+    a.ValidityPeriod <= '+char(39)+@ValidityPeriod+char(39)+' and
+    --     set @SqlTemp = ''
+    --   if @szFlag = 'near'
+    --     select @SqlTemp='and a.ValidityPeriod >='+char(39)+convert(varchar(10),getdate(),20)+char(39) + 'and left(ktypeid,len('+char(39)+@KRec+char(39)+')) = '+char(39)+@KRec+char(3
+    --else select @SqlTemp=''
+    /*select @SQL='select a.*,b.*,k.FullName as KFullName
+    -- 'where a.ValidityPeriod <= '+char(39)+ @ValidityPeriod +char(39)+'and  b.Deleted<>1
+    +'where a.ValidityPeriod < '+char(39)+ @ValidityPeriod +char(39)+@SqlTemp
+    --  print (@SqlTemp)
+    --  select @SQL='select a.*,b.*,k.FullName as KFullName,m.fullname as proname
+    -- 'where a.ValidityPeriod <= '+char(39)+ @ValidityPeriod +char(39)+'and  b.Deleted<>1
+
+----------------------------------------------------------------------
+【t_qrAutoAlert】
+  ✅ t_qrAutoAlert 定义长度 26989
+  --- 关键逻辑行（前 50 行）---
+    ( @szAlertType varchar(20),
+    @szKtypeid varchar(25) = '',  --库存上下限的仓库ID或近效期仓库、失效期仓库
+    @dPtypeNearDate datetime, --近效期的天数
+    @dYsDate        datetime, --应收帐款的天数
+    @dYfDate        datetime,--应付帐款的天数
+    @dDay           int,--滞销管理天数
+    @dyyzz          int,--营业执照
+    @dxkz           int,--许可证
+    @dfrwts         int=0,--法人委托书
+    @dzlbzxys       int=0,--质量保证协议书
+    @nAlertCount integer output,
+    @MEDVerSion int=0,
+    @nofficeid int = 0,
+    @Day int=0,
+    @Day1 int=0,
+    @TranTime INT = 0,
+    @Loginuser int = 0,
+    @nOrderBuy int = 0,
+    @nOrderSale int = 0,
+    @nLoanOverDay int=0
+    declare @szKtypeid_a varchar(25)
+    declare @SZSQL varchar(8000),
+    @Krec int
+    declare @begin datetime   --会员卡报警开始时间
+    declare @end datetime     --会员卡报警结束时间
+    select @begin=getdate()
+    select @end=dateadd(day,@day,@begin)
+    select @Krec = 0
+    select @Krec = isnull(dbo.fn_TypeIDToRec('K',@szKtypeid),0)
+    if @szAlertType = 'STOCKUPPER'  --库存上限
+    if @szKtypeid=''
+    set @szKtypeid_a='A'
+    else set @szKtypeid_a=@szKtypeid
+    select @nAlertCount = count(*)
+    INNER JOIN dbo.fn_PTypeRight(@Loginuser) p ON a.PRec=p.Rec
+    and c.ktypeid like @szktypeid+'%'
+    --and a.ktypeid like @szKtypeId_a+'%'
+    a.ktypeid = @szKtypeId_a
+    if @szAlertType = 'STOCKLOW'    --库存下限
+    if @szKtypeid='' set @szKtypeid_a='A' else set @szKtypeid_a=@szKtypeid
+    select @nAlertCount = count(*)
+    INNER JOIN dbo.fn_PTypeRight(@Loginuser) p ON a.PRec=p.Rec
+    AND c.ktypeid like @szktypeid+'%'
+    --and a.ktypeid like @szKtypeId_a+'%'
+    a.ktypeid = @szKtypeId_a
+    if @szAlertType = 'YS'          --应收帐款
+    --select @nAlertCount=count(*) from
+    /*  select @nAlertCount=count(*)
+    where a.billID=b.billID and a.moneydate < cast(@dYsDate as varchar(30)) and a.JsyeTotal <> 0 and b.status=0
+    where m.bRec=p.typeid and m.posid=c.posid and c.postype=2 and m.billdate < cast(cast(@dYsDate as varchar(30)) as datetime)- p.creditdays and m.JsyeTotal <> 0
+
+----------------------------------------------------------------------
+【AutoStopUse】
+  ✅ AutoStopUse 定义长度 7709
+  --- 关键逻辑行（前 50 行）---
+    @connecttype int
+    declare @GoodsId int ,
+    @number  varchar(30),
+    @OverValidityStop varchar(10),
+    @PRec ctId,
+    @KRec ctId,
+    @GRec ctId,
+    @ptypeid ctTypeId ,
+    @KtypeId ctTypeId,
+    @price ctprice,
+    @providerid ctId,
+    @PtypeSource tinyint,
+    @jobnumber ctShortStr,
+    @GermJobNumber ctShortStr,
+    @CheckReportNo ctShortStr,
+    @jobcode ctMidStr,
+    @GTypeId uniqueidentifier,
+    @StockUniqueid uniqueidentifier,
+    @Registration VARCHAR(200),@LotCustom1 ctshortstr,@LotCustom2 ctshortstr,@LotCustom3 ctqty,@LotCustom4 ctqty,
+    @LotCustom5 ctdate
+    declare @qty ctqty,@orderno int
+    exec gp_getsubvalue 'OverValidityStop',@OverValidityStop output
+    if @OverValidityStop <>'1' return 0
+    where  dateadd(day,-p.beforestopdays,g.ValidityPeriod) < getdate() and g.stopuse = 0 and g.type not in('T','D','J','R') and (@connecttype=1 or isnull(vp.connecttype,0) =0) AND Stoc
+    fetch next from crGoodsId into @GoodsId,@PRec,@KRec,@GRec,@ptypeid,@KtypeId,@price,@providerid,@PtypeSource,
+    @jobnumber,@GermJobNumber,@CheckReportNo,@jobcode,@GTypeID,@StockUniqueid,
+    @Registration,@LotCustom1,@LotCustom2,@LotCustom3,@LotCustom4,@LotCustom5
+    while @@FETCH_STATUS = 0
+    WHERE Prec=@pRec and KRec=@KRec and price=@price and providerid=@providerid and ptypesource=@PtypeSource and jobnumber=@jobnumber
+    and GRec=@GRec and StockUniqueid=@StockUniqueid and  GermJobNumber = @GermJobNumber and CheckReportNo=@CheckReportNo
+    and jobcode=@jobcode  and 	Registration = @Registration  and LotCustom1 = @LotCustom1  and LotCustom2 = @LotCustom2
+    and LotCustom3 = @LotCustom3  and LotCustom4 = @LotCustom4
+    and ((LotCustom5 is null or @LotCustom5 is null ) or (LotCustom5 = @LotCustom5))
+    WHERE Prec=@pRec and KRec=@KRec and price=@price and providerid=@providerid and ptypesource=@PtypeSource and jobnumber=@jobnumber
+    and GRec=@GRec and StockUniqueid=@StockUniqueid and  GermJobNumber = @GermJobNumber and CheckReportNo=@CheckReportNo
+    and jobcode=@jobcode			and 	Registration = @Registration  and LotCustom1 = @LotCustom1  and LotCustom2 = @LotCustom2
+    and LotCustom3 = @LotCustom3  and LotCustom4 = @LotCustom4
+    and ((LotCustom5 is null or @LotCustom5 is null ) or (LotCustom5 = @LotCustom5))
+    select @Number = ''
+    exec GSP_GetNumberValue '6',@Number output
+    select @Number = 'XT' + @Number
+    select @Number,p.typeid,p.Fullname,p.Standard,cs.FullName,p.Unit1,g.Qty,
+    g.Jobnumber,g.GermJobNumber,g.CheckReportNo,g.jobcode,'到效期停售','','',convert(varchar(10),getdate(),121),'',
+    k.typeid,k.Fullname,g.Price,g.GoodsId,6,OutFactoryDate,isnull(convert(varchar(10),ValidityPeriod,121),''),1,g.ProviderId,g.PtypeSource,
+    dbo.fn_IsFood(), @Registration,@LotCustom1,@LotCustom2,@LotCustom3,@LotCustom4,@LotCustom5
+    where  g.GoodsId=@GoodsId AND g.prec=p.rec AND g.krec=@krec AND g.grec=@grec AND
+    g.price=@price and g.providerid=@providerid and g.ptypesource=@PtypeSource and g.jobnumber=@jobnumber
+    and g.StockUniqueid=@StockUniqueid
+    and g.GermJobNumber = @GermJobNumber and g.CheckReportNo = @CheckReportNo and g.jobcode=@jobcode
+    AND k.StockUse=0  and Registration = @Registration  and LotCustom1 = @LotCustom1
+
+----------------------------------------------------------------------
+【GSP_AutoStopUse】
+  ✅ GSP_AutoStopUse 定义长度 7689
+  --- 关键逻辑行（前 50 行）---
+    CREATE  PROCEDURE GSP_AutoStopUse ( @BillID INT )
+    DECLARE @GoodsId INT ,
+    @number VARCHAR(30) ,
+    @Checker VARCHAR(30) ,
+    @PRec ctId ,
+    @Ord INT ,
+    @KRec ctId ,
+    @GRec ctId ,
+    @ptypeid ctTypeId ,
+    @KtypeId ctTypeId ,
+    @price ctprice ,
+    @providerid ctId ,
+    @PtypeSource TINYINT ,
+    @jobnumber ctShortStr ,
+    @GermJobNumber ctShortStr ,
+    @CheckReportNo ctShortStr ,
+    @jobcode ctMidStr ,
+    @GTypeId UNIQUEIDENTIFIER ,
+    @StockUniqueid UNIQUEIDENTIFIER,
+    @Qty  ctQTy,
+    @nret INT,
+    @Registration VARCHAR(200),
+    @LotCustom1 ctshortstr,
+    @LotCustom2 ctshortstr,
+    @LotCustom3 ctqty,
+    @LotCustom4 ctqty,
+    @LotCustom5 ctdate
+    DECLARE  @orderno INT
+    WHERE   g.BillID = @BillID
+    FETCH NEXT FROM crGoodsId INTO  @PRec, @KRec, @GRec, @ptypeid,
+    @KtypeId, @price, @providerid, @PtypeSource, @jobnumber,
+    @GermJobNumber, @CheckReportNo, @jobcode, @GTypeID, @StockUniqueid,@Checker,@qty,@Ord,
+    @Registration,@LotCustom1,@LotCustom2,@LotCustom3,@LotCustom4,@LotCustom5
+    WHILE @@FETCH_STATUS = 0
+    SELECT  @Number = ''
+    EXEC GSP_GetNumberValue '6', @Number OUTPUT
+    SELECT  @Number = 'XT' + @Number
+    SELECT  @Number ,
+    @Qty ,
+    @Checker ,
+    @price ,
+    WHERE   g.BillID = @BillId AND g.Ord = @ord
+    SELECT  @orderno = orderno
+    WHERE   number = @number
+    EXEC @nret = GSP_BJ_CreateStopSaledbd @BillType = 17,
+    @BillNumberIdPool = @orderno, @ptypeid = @ptypeid,
+    @KtypeId = @KtypeId, @bhgKtypeId = '', @Price = @price,
+    @ProviderId = @providerid, @PtypeSource = @PtypeSource,
+    @jobnumber = @jobnumber, @qty = @qty, @zrbhgckbz = 0, --0 不转入不合格药品仓库 1 转入不合格药品仓库
+    @zdr = '00000', @stopuse = 1,   --停售标志
+
+----------------------------------------------------------------------
+【GP_ValidityServiceQuery】
+  ✅ GP_ValidityServiceQuery 定义长度 1479
+  --- 关键逻辑行（前 50 行）---
+    @ID	ctInt = 0,
+    @BillCode  VARCHAR(50)='',
+    @BillDateBegin  VARCHAR(10)='',
+    @BillDateEnd  VARCHAR(10)='',
+    @JobCode   VARCHAR(100)='',
+    @Buyer     VARCHAR(100)='',
+    @BuyDateBegin VARCHAR(10)='',
+    @BuyDateEnd VARCHAR(10)='',
+    @Tel    VARCHAR(50)='',
+    @Service  VARCHAR(256)='',
+    @ETypeID   VARCHAR(50)='',
+    @CsTypeName VARCHAR(100)='',
+    @PtypeID  VARCHAR(50)='',
+    @LoginUserRec ctInt=0
+    IF @Id = 0
+    FROM GSP_ValidityService v INNER JOIN dbo.fn_PTypeRight(@LoginUserRec) p ON v.PRec = p.Rec AND p.deleted = 0
+    WHERE  BillCode  LIKE  '%'+@BillCode+'%'
+    AND  P.typeID  LIKE @PtypeID+'%'
+    AND  c.FullName  LIKE  '%'+@CsTypeName+'%'
+    AND  v.Tel LIKE  '%'+@Tel+'%'
+    AND  v.Buyer LIKE  '%'+@Buyer+'%'
+    AND  v.Service LIKE  '%'+@Service+'%'
+    AND  v.JobCode LIKE  '%'+@JobCode+'%'
+    AND  v.BillDate  BETWEEN @BillDateBegin AND @BillDateEnd
+    AND  v.BuyDate  BETWEEN @BuyDateBegin AND @BuyDateEnd
+    AND  isnull(e.typeID,cast('' as varchar(2)))  LIKE @ETypeID+'%'
+    WHERE ID = @ID
+
+==============================================================================
+T5-3 业务参数表 Xw_BusinessDataParam 内容
+==============================================================================
+  列: _ID,ParamName,ParamComment,BasicType,ParamCaption,MatchControl,Value,IsNumeric,DateType,IsGrid,IsOutputPara,ControlName,GroupID
+    1 | @Btypeid | 往来单位 | 3 | 往来单位 | Btype | 0 | 0 | 0 | 0 | 0 |  | 0
+    1 | @PTypeID | 商品 | 2 | 商品 |  | 0 | 0 | 0 | 1 | 0 |  | 0
+    1 | @NTOTAL | OUTPUT | 0 | OUTPUT |  | 0 | 0 | 0 | 0 | 1 |  | 0
+    2 | @Btypeid | 往来单位 | 3 | 往来单位 | Btype | 0 | 0 | 0 | 0 | 0 |  | 0
+    2 | @PTypeID | 商品 | 2 | 商品 |  | 0 | 0 | 0 | 1 | 0 |  | 0
+    2 | @NTOTAL | OUTPUT | 0 | OUTPUT |  | 0 | 0 | 0 | 0 | 1 |  | 0
+    3 | @Btypeid | 往来单位 | 3 | 往来单位 | Btype | 0 | 0 | 0 | 0 | 0 |  | 0
+    3 | @PTypeID | 商品 | 2 | 商品 |  | 0 | 0 | 0 | 1 | 0 |  | 0
+    3 | @NTOTAL | OUTPUT | 0 | OUTPUT |  | 0 | 0 | 0 | 0 | 1 |  | 0
+    4 | @PTypeID | 商品 | 2 | 商品 |  | 0 | 0 | 0 | 1 | 0 |  | 0
+    4 | @NTOTAL | OUTPUT | 0 | OUTPUT |  | 0 | 0 | 0 | 0 | 1 |  | 0
+    5 | @Btypeid | 往来单位 | 3 | 往来单位 | Btype | 0 | 0 | 0 | 0 | 0 |  | 0
+    5 | @PTypeID | 商品 | 2 | 商品 |  | 0 | 0 | 0 | 1 | 0 |  | 0
+    5 | @NTOTAL | OUTPUT | 0 | OUTPUT |  | 0 | 0 | 0 | 0 | 1 |  | 0
+    6 | @Btypeid | 往来单位 | 3 | 往来单位 | Btype | 0 | 0 | 0 | 0 | 0 |  | 0
+    6 | @PTypeID | 商品 | 2 | 商品 |  | 0 | 0 | 0 | 1 | 0 |  | 0
+    6 | @NTOTAL | OUTPUT | 0 | OUTPUT |  | 0 | 0 | 0 | 0 | 1 |  | 0
+    7 | @Btypeid | 往来单位 | 3 | 往来单位 | Btype | 0 | 0 | 0 | 0 | 0 |  | 0
+    7 | @PTypeID | 商品 | 2 | 商品 |  | 0 | 0 | 0 | 1 | 0 |  | 0
+    7 | @NTOTAL | OUTPUT | 0 | OUTPUT |  | 0 | 0 | 0 | 0 | 1 |  | 0
+    8 | @PTypeID | 商品 | 2 | 商品 |  | 0 | 0 | 0 | 1 | 0 |  | 0
+    8 | @NTOTAL | OUTPUT | 0 | OUTPUT |  | 0 | 0 | 0 | 0 | 1 |  | 0
+    9 | @PTypeID | 商品 | 2 | 商品 |  | 0 | 0 | 0 | 1 | 0 |  | 0
+    9 | @Mtypeid | 门店 | 10 | 门店 | Mtype | 0 | 0 | 0 | 0 | 0 |  | 0
+    9 | @NTOTAL | OUTPUT | 0 | OUTPUT |  | 0 | 0 | 0 | 0 | 1 |  | 0
+    10 | @PTypeID | 商品 | 2 | 商品 |  | 0 | 0 | 0 | 1 | 0 |  | 0
+    10 | @Mtypeid | 门店 | 10 | 门店 | Mtype | 0 | 0 | 0 | 0 | 0 |  | 0
+    10 | @NTOTAL | OUTPUT | 0 | OUTPUT |  | 0 | 0 | 0 | 0 | 1 |  | 0
+    11 | @PTypeID | 商品 | 2 | 商品 |  | 0 | 0 | 0 | 1 | 0 |  | 0
+    11 | @Ktypeid | 仓库 | 5 | 仓库 | Ktype | 0 | 0 | 0 | 0 | 0 |  | 0
+    11 | @NTOTAL | OUTPUT | 0 | OUTPUT |  | 0 | 0 | 0 | 0 | 1 |  | 0
+    12 | @PTypeID | 商品 | 2 | 商品 |  | 0 | 0 | 0 | 1 | 0 |  | 0
+    12 | @Ktypeid | 仓库 | 5 | 仓库 | Ktype | 0 | 0 | 0 | 0 | 0 |  | 0
+    12 | @NTOTAL | OUTPUT | 0 | OUTPUT |  | 0 | 0 | 0 | 0 | 1 |  | 0
+
+==============================================================================
+T5-4 SysInfo 中的业务参数（cgday / zdday 等）
+==============================================================================
+   cgday                        = 90               
+   DBUniqueKey                  = MD2025_322FF19AFAE74B75A973CC2137C9FC84 MD2025
+   LastAutoRunDay               = 2026-11-05       
+   productflag                  = YLQX             内部产品标志
+   zdday                        = 30               
+
+==============================================================================
+T5-5 库存上下限表 UpperLowLimit 现状
+==============================================================================
+   UpperLowLimit      行数 0     列: PRec,Ktypeid,UpperLimit,LowLimit,InputFlag
+
+==============================================================================
+T5-6 效期相关 GSP 配置表
+==============================================================================
+   gspz_pstopsale                     行数 81     列: number,ptypeid,pfullname,standard,produce,unit,qty,jobnumber,checkresult,deal,notifyno,notifydate
+   tPosStockAllPosValid               行数 0      列: PosId,ValidPosId
+   GSP_ValidityService                行数 0      列: ID,BillCode,BillDate,PRec,JobCode,Qty,Buyer,BuyDate,Validity,Tel,SERVICE,BillE

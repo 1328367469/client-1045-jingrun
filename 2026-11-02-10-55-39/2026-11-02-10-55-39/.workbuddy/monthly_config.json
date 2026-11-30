@@ -1,0 +1,18 @@
+{
+  "db": "MD2025",
+  "month": "2026-10",
+  "lead_days": 7,
+  "safe_days": 15,
+  "cover_days": 30,
+  "hosp_min_shelf": 180,
+  "near_exp": [
+    30,
+    60,
+    90,
+    180
+  ],
+  "s1_goods": "01010001",
+  "s1_hosp": "00066",
+  "out_dir": "C:\\Users\\Administrator\\WorkBuddy\\2026-11-02-10-55-39",
+  "out_name": "千方百剂耗材效期与订货分析_MD2025_2026-10.xlsx"
+}

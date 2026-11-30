@@ -1,0 +1,55 @@
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\outbound_report.py:37: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(SQL, conn)
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\outbound_report.py:37: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(SQL, conn)
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\outbound_report.py:37: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(SQL, conn)
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\outbound_report.py:37: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(SQL, conn)
+美渡(MD2025): 298 行明细
+景润汇元(JRHY): 55 行明细
+天泓众合(THZH): 79 行明细
+景润智疗(JRZL): 无医院出库明细
+
+已生成: C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\千方百剂出库分析_2026年9-10月.xlsx
+
+=== 各医院月度汇总 ===
+  账套                          医院    9月含税金额  10月含税金额  9月出库数量  10月出库数量       金额增减
+天泓众合                   咸阳市第一人民医院 385352.28 446242.0   153.0    180.0   60889.72
+景润汇元                  铜川市人民医院-北区  25979.00  35434.5    11.0     12.0    9455.50
+景润汇元                  铜川市人民医院-南区 176230.00  19816.0    33.0      8.0 -156414.00
+景润汇元                  陕西森林工业职工医院 111032.00 104724.0    33.0     30.0   -6308.00
+  美渡   中国人民解放军空军军医大学第一附属医院（西京医院）  56750.00  69775.0 25000.0  33500.0   13025.00
+  美渡 中国人民解放军空军军医大学第三附属医院（西京口腔医院）  41721.00  58980.0   258.0     23.0   17259.00
+  美渡   中国人民解放军空军军医大学第二附属医院（唐都医院）   2160.00    540.0     4.0      1.0   -1620.00
+  美渡             中国人民解放军空军第九八六医院 641745.60 268451.2   286.0    305.0 -373294.40
+  美渡                   咸阳市第一人民医院   1295.00      0.0  2608.0   2572.0   -1295.00
+  美渡                     杨凌示范区医院    595.00      0.0     1.0      0.0    -595.00
+  美渡            西安交通大学第一附属医院榆林医院   4950.00      0.0     1.0      0.0   -4950.00
+  美渡                西安交通大学第二附属医院   9760.00      0.0    25.0      0.0   -9760.00
+  美渡                     西安市第一医院    550.00      0.0     1.0      0.0    -550.00
+  美渡                     西安市红会医院   4770.00   4770.0   157.0    107.0       0.00
+  美渡                   铜川市人民医院-北      0.00      0.0    75.0      5.0       0.00
+  美渡                   铜川市人民医院-南      0.00      0.0    17.0      2.0       0.00
+  美渡                     陕西省中医医院    450.00      0.0     5.0      0.0    -450.00
+  美渡                 陕西省森林工业职工医院      0.00      0.0    31.0     47.0       0.00
+
+=== 耗材增减 TOP（按数量增减）===
+                耗材       规格 单位  9月出库数量  10月出库数量    数量增减   9月含税金额  10月含税金额     金额增减
+         一次性使用心电电极 31050522  片  7000.0  20000.0 13000.0  11900.0  34000.0  22100.0
+               空套管  944-230  支    50.0    200.0   150.0      0.0      0.0      0.0
+               质控液  944-055  支     0.0     15.0    15.0      0.0      0.0      0.0
+心肌标志物液体非定制质控品（水平2）  944-671  支    12.0     24.0    12.0      0.0      0.0      0.0
+心肌标志物液体非定制质控品（水平3）  944-667  支    12.0     24.0    12.0      0.0      0.0      0.0
+           肌红蛋白测试卡  942-909  盒    21.0     32.0    11.0  94883.2 113830.4  18947.2
+           打印纸（国产）    90*90  本     0.0     10.0    10.0      0.0    230.0    230.0
+      肌酸激酶MB同工酶测试卡  942-906  盒    16.0     24.0     8.0  45856.0  53664.0   7808.0
+心肌标志物液体非定值质控品T-水平2  944-673  支     0.0      7.0     7.0      0.0      0.0      0.0
+心肌标志物液体非定值质控品T-水平3  944-674  支     0.0      7.0     7.0      0.0      0.0      0.0
+ 心肌标志物液体非定值质控品-水平1  944-670  支     0.0      6.0     6.0      0.0      0.0      0.0
+    降钙素原非定值质控品-水平2  944-669  支     0.0      6.0     6.0      0.0      0.0      0.0
+    降钙素原非定值质控品-水平1  944-668  支     0.0      6.0     6.0      0.0      0.0      0.0
+  肺炎支原体（MP)核酸检测试剂盒   20测试/盒  盒    10.0     15.0     5.0   4800.0   7200.0   2400.0
+          肌钙蛋白I测试卡  942-903  盒    25.0     29.0     4.0 200782.0 171718.0 -29064.0
+
+明细行数: 132

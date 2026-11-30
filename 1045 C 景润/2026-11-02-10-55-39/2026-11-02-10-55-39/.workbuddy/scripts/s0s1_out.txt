@@ -1,0 +1,17 @@
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\s0_s1_output.py:87: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df_sale = pd.read_sql("""
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\s0_s1_output.py:101: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df_stock = pd.read_sql("""
+已生成: C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\S0_S1_结构探查与试取_2026-11-10.xlsx
+字段映射 56 条 / 关联关系 13 条
+
+状态统计：
+状态
+√系统原生      35
+✗系统无此字段     9
+△部分可用       4
+△名称缺失       2
+※计算值        2
+✗外部录入       2
+△间接推断       1
+✗数据为空       1

@@ -1,0 +1,331 @@
+﻿
+Status   Name               DisplayName                           
+------   ----               -----------                           
+Stopped  31410              QQPCMgr Selfreparing Service          
+Stopped  AarSvc_1b3729      Agent Activation Runtime_1b3729       
+Running  abcEBService       abcEBService                          
+Stopped  AdobeARMservice    Adobe Acrobat Update Service          
+Stopped  AdobeUpdateService AdobeUpdateService                    
+Stopped  AGSService         Adobe Genuine Software Integrity Se...
+Running  AHS Service        AHS Service                           
+Stopped  AJRouter           AllJoyn Router Service                
+Stopped  ALG                Application Layer Gateway Service     
+Stopped  AppIDSvc           Application Identity                  
+Running  Appinfo            Application Information               
+Stopped  AppMgmt            Application Management                
+Stopped  AppReadiness       App Readiness                         
+Stopped  AppVClient         Microsoft App-V Client                
+Stopped  AppXSvc            AppX Deployment Service (AppXSVC)     
+Stopped  AssignedAccessM... AssignedAccessManager 服务              
+Stopped  AsusUpdateCheck    AsusUpdateCheck                       
+Running  AudioEndpointBu... Windows Audio Endpoint Builder        
+Running  Audiosrv           Windows Audio                         
+Stopped  autotimesvc        手机网络时间                                
+Stopped  AxInstSV           ActiveX Installer (AxInstSV)          
+Stopped  BcastDVRUserSer... GameDVR 和广播用户服务_1b3729                
+Stopped  BDESVC             BitLocker Drive Encryption Service    
+Running  BFE                Base Filtering Engine                 
+Stopped  BITS               Background Intelligent Transfer Ser...
+Stopped  BluetoothUserSe... 蓝牙用户支持服务_1b3729                       
+Running  BOCMgmtService     BOC EBanking Assistant Management S...
+Running  BrokerInfrastru... Background Tasks Infrastructure Ser...
+Stopped  BTAGService        蓝牙音频网关服务                              
+Stopped  BthAvctpSvc        AVCTP 服务                              
+Running  bthserv            蓝牙支持服务                                
+Running  camsvc             功能访问管理器服务                             
+Stopped  CaptureService_... CaptureService_1b3729                 
+Running  cbdhsvc_1b3729     剪贴板用户服务_1b3729                        
+Running  CDPSvc             连接设备平台服务                              
+Running  CDPUserSvc_1b3729  连接设备平台用户服务_1b3729                     
+Stopped  CertPropSvc        Certificate Propagation               
+Running  CFCA For UKEY S... CFCA For UKEY Service                 
+Running  CFCA For UKEY S... CFCA For UKEY Service(X64)            
+Stopped  ClipSVC            Client License Service (ClipSVC)      
+Running  CLodopPrintService C-Lodop云打印“免登录”启动服务                   
+Stopped  cloudidsvc         Microsoft 云标识服务                       
+Stopped  COMSysApp          COM+ System Application               
+Stopped  ConsentUxUserSv... ConsentUX_1b3729                      
+Running  CoreMessagingRe... CoreMessaging                         
+Stopped  CredentialEnrol... CredentialEnrollmentManagerUserSvc_...
+Running  CryptSvc           Cryptographic Services                
+Stopped  CscService         Offline Files                         
+Running  DcomLaunch         DCOM Server Process Launcher          
+Stopped  dcsvc              Declared Configuration(DC) service    
+Stopped  defragsvc          Optimize drives                       
+Stopped  DeviceAssociati... DeviceAssociationBroker_1b3729        
+Running  DeviceAssociati... Device Association Service            
+Stopped  DeviceInstall      Device Install Service                
+Stopped  DevicePickerUse... DevicePicker_1b3729                   
+Stopped  DevicesFlowUser... DevicesFlow_1b3729                    
+Stopped  DevQueryBroker     DevQuery Background Discovery Broker  
+Running  Dhcp               DHCP Client                           
+Stopped  diagnosticshub.... Microsoft (R) 诊断中心标准收集器服务             
+Stopped  diagsvc            Diagnostic Execution Service          
+Stopped  DiagTrack          Connected User Experiences and Tele...
+Stopped  DialogBlockingS... DialogBlockingService                 
+Running  DispBrokerDeskt... 显示策略服务                                
+Stopped  DisplayEnhancem... 显示增强服务                                
+Stopped  DmEnrollmentSvc    设备管理注册服务                              
+Stopped  dmwappushservice   设备管理无线应用程序协议 (WAP) 推送消息路由服务           
+Running  Dnscache           DNS Client                            
+Stopped  DoSvc              Delivery Optimization                 
+Stopped  dot3svc            Wired AutoConfig                      
+Running  DPS                Diagnostic Policy Service             
+Stopped  DsmSvc             Device Setup Manager                  
+Running  DsSvc              Data Sharing Service                  
+Running  DusmSvc            数据使用量                                 
+Running  dyfw               dyfw                                  
+Stopped  Eaphost            Extensible Authentication Protocol    
+Stopped  edgeupdate         Microsoft Edge Update Service (edge...
+Stopped  edgeupdatem        Microsoft Edge Update Service (edge...
+Stopped  EFS                Encrypting File System (EFS)          
+Stopped  embeddedmode       嵌入模式                                  
+Stopped  EntAppSvc          Enterprise App Management Service     
+Running  EPSON_PM_RPCV4_06  EPSON V3 Service4(06)                 
+Running  EpsonScanSvc       Epson Scanner Service                 
+Running  EsCCBDrvSrv        EsCCBDrvSrv                           
+Running  ESealCoreSrv       ESealCoreSrv                          
+Running  EventLog           Windows Event Log                     
+Running  EventSystem        COM+ Event System                     
+Stopped  Fax                Fax                                   
+Running  fdPHost            Function Discovery Provider Host      
+Running  FDResPub           Function Discovery Resource Publica...
+Stopped  fhsvc              File History Service                  
+Running  FontCache          Windows Font Cache Service            
+Stopped  FontCache3.0.0.0   Windows Presentation Foundation Fon...
+Stopped  FrameServer        Windows Camera Frame Server           
+Stopped  GameInputSvc       GameInput Service                     
+Running  gpsvc              Group Policy Client                   
+Stopped  GraphicsPerfSvc    GraphicsPerfSvc                       
+Running  HDZB_DeviceServ... HDZB Comm Service For CCB 2G MASS     
+Running  hidserv            Human Interface Device Service        
+Running  HPPrintScanDoct... HP Print Scan Doctor Service          
+Running  HPSIService        HP SI Service                         
+Stopped  HvHost             HV 主机服务                               
+Running  HZ_CommSrv         HDZB Comm Service For V2.0            
+Running  ICBC Daemon Ser... ICBC Daemon Service                   
+Running  ICEsoundService    ICEsound Service                      
+Stopped  icssvc             Windows 移动热点服务                        
+Running  IKEEXT             IKE and AuthIP IPsec Keying Modules   
+Running  InfoServiceBOC     BOC Information Service               
+Running  InstallService     Microsoft Store 安装服务                  
+Stopped  Intel(R) Capabi... Intel(R) Capability Licensing Servi...
+Stopped  Intel(R) TPM Pr... Intel(R) TPM Provisioning Service     
+Running  iphlpsvc           IP Helper                             
+Stopped  IpxlatCfgSvc       IP 转换配置服务                             
+Running  ITSKHDMaintSvc     ITSKHD Maintenance Service            
+Running  jhi_service        Intel(R) Dynamic Application Loader...
+Running  KeyIso             CNG Key Isolation                     
+Stopped  kpjdyprtsvc        kpjdyprtsvc                           
+Stopped  KtmRm              KtmRm for Distributed Transaction C...
+Running  LanmanServer       Server                                
+Running  LanmanWorkstation  Workstation                           
+Running  lfsvc              Geolocation Service                   
+Running  LicenseManager     Windows 许可证管理器服务                      
+Stopped  lltdsvc            Link-Layer Topology Discovery Mapper  
+Running  lmhosts            TCP/IP NetBIOS Helper                 
+Running  LSM                Local Session Manager                 
+Stopped  LxpSvc             语言体验服务                                
+Stopped  MapsBroker         Downloaded Maps Manager               
+Stopped  McpManagementSe... McpManagementService                  
+Stopped  MDCoreSvc          Microsoft Defender Core 服务            
+Stopped  MessagingServic... MessagingService_1b3729               
+Stopped  Microsoft Share... Microsoft SharePoint Workspace Audi...
+Stopped  MicrosoftEdgeEl... Microsoft Edge Elevation Service (M...
+Stopped  MixedRealityOpe... Windows Mixed Reality OpenXR Service  
+Running  mpssvc             Windows Defender Firewall             
+Stopped  MSDTC              Distributed Transaction Coordinator   
+Running  MsDtsServer100     SQL Server Integration Services 10.0  
+Stopped  MSiSCSI            Microsoft iSCSI Initiator Service     
+Stopped  msiserver          Windows Installer                     
+Stopped  MsKeyboardFilter   Microsoft 键盘筛选器                       
+Running  MSOLAP$SQL2008     SQL Server Analysis Services (SQL2008)
+Running  MSSQL$SQL2008      SQL Server (SQL2008)                  
+Running  MSSQLFDLauncher... SQL Full-text Filter Daemon Launche...
+Stopped  MSSQLServerADHe... SQL Active Directory Helper 服务        
+Stopped  NaturalAuthenti... 自然身份验证                                
+Stopped  NcaSvc             Network Connectivity Assistant        
+Running  NcbService         Network Connection Broker             
+Running  NcdAutoSetup       Network Connected Devices Auto-Setup  
+Running  Net Driver HPZ12   Net Driver HPZ12                      
+Stopped  Netlogon           Netlogon                              
+Running  Netman             Network Connections                   
+Running  netprofm           Network List Service                  
+Stopped  NetSetupSvc        Network Setup Service                 
+Stopped  NetTcpPortSharing  Net.Tcp Port Sharing Service          
+Running  NgcCtnrSvc         Microsoft Passport Container          
+Stopped  NgcSvc             Microsoft Passport                    
+Running  NlaSvc             Network Location Awareness            
+Running  nsi                Network Store Interface Service       
+Running  NVDisplay.Conta... NVIDIA Display Container LS           
+Running  OneSyncSvc_1b3729  同步主机_1b3729                           
+Running  OnKey Service _... OnKey Service _CMBC                   
+Running  OnKey Service _... OnKey Service _ICBC                   
+Running  OnKey Service CCB  OnKey Service CCB                     
+Running  OnKey Service o... OnKey Service of DB USB KEY for ABC   
+Stopped  ose                Office  Source Engine                 
+Running  osppsvc            Office Software Protection Platform   
+Stopped  p2pimsvc           Peer Networking Identity Manager      
+Stopped  p2psvc             Peer Networking Grouping              
+Stopped  PcaSvc             Program Compatibility Assistant Ser...
+Running  PCManager Servi... Microsoft PC Manager Service          
+Stopped  PeerDistSvc        BranchCache                           
+Stopped  perceptionsimul... Windows 感知模拟服务                        
+Stopped  PerfHost           Performance Counter DLL Host          
+Stopped  PhoneSvc           Phone Service                         
+Running  PimIndexMainten... Contact Data_1b3729                   
+Stopped  pla                Performance Logs & Alerts             
+Running  PlugPlay           Plug and Play                         
+Running  Pml Driver HPZ12   Pml Driver HPZ12                      
+Stopped  PNRPAutoReg        PNRP Machine Name Publication Service 
+Stopped  PNRPsvc            Peer Name Resolution Protocol         
+Running  PolicyAgent        IPsec Policy Agent                    
+Running  Power              Power                                 
+Stopped  PrintNotify        Printer Extensions and Notifications  
+Stopped  PrintWorkflowUs... PrintWorkflow_1b3729                  
+Running  ProfSvc            User Profile Service                  
+Stopped  PushToInstall      Windows PushToInstall 服务              
+Running  qmbsrv             qmbsrv                                
+Running  QNBankGuardInpu... QNBankGuardInputService               
+Running  QQPCRTP            QQPCMgr RTP Service                   
+Stopped  QWAVE              Quality Windows Audio Video Experience
+Stopped  RasAuto            Remote Access Auto Connection Manager 
+Running  RasMan             Remote Access Connection Manager      
+Running  RemoteAccess       Routing and Remote Access             
+Stopped  RemoteRegistry     Remote Registry                       
+Running  ReportServer$SQ... SQL Server Reporting Services (SQL2...
+Stopped  RetailDemo         零售演示服务                                
+Running  RmSvc              无线电管理服务                               
+Running  RpcEptMapper       RPC Endpoint Mapper                   
+Stopped  RpcLocator         Remote Procedure Call (RPC) Locator   
+Running  RpcSs              Remote Procedure Call (RPC)           
+Running  SamSs              Security Accounts Manager             
+Running  SCardSvr           Smart Card                            
+Stopped  ScDeviceEnum       Smart Card Device Enumeration Service 
+Running  Schedule           Task Scheduler                        
+Stopped  SCPolicySvc        Smart Card Removal Policy             
+Stopped  SDRSVC             Windows 备份                            
+Running  seclogon           Secondary Logon                       
+Running  SecurityHealthS... Windows 安全中心服务                        
+Stopped  SEMgrSvc           付款和 NFC/SE 管理器                        
+Running  SENS               System Event Notification Service     
+Stopped  Sense              Sense                                 
+Stopped  SensorDataService  Sensor Data Service                   
+Stopped  SensorService      Sensor Service                        
+Stopped  SensrSvc           Sensor Monitoring Service             
+Stopped  SessionEnv         Remote Desktop Configuration          
+Stopped  SharedAccess       Internet Connection Sharing (ICS)     
+Stopped  SharedRealitySvc   空间数据服务                                
+Running  ShellHWDetection   Shell Hardware Detection              
+Stopped  shpamsvc           Shared PC Account Manager             
+Running  SKF_CLT_XS_Service SKF_CLT_XS_Service                    
+Stopped  smphost            Microsoft Storage Spaces SMP          
+Stopped  SmsRouter          Microsoft Windows SMS 路由器服务。          
+Stopped  SNMPTRAP           SNMP 陷阱                               
+Stopped  SogouSvc           搜狗输入法基础服务                             
+Stopped  spectrum           Windows 感知服务                          
+Running  Spooler            Print Spooler                         
+Stopped  sppsvc             Software Protection                   
+Stopped  SQLAgent$SQL2008   SQL Server 代理 (SQL2008)               
+Running  SQLBrowser         SQL Server Browser                    
+Running  SQLWriter          SQL Server VSS Writer                 
+Running  SSDPSRV            SSDP Discovery                        
+Stopped  ssh-agent          OpenSSH Authentication Agent          
+Running  SSSyncService      SSSyncService                         
+Running  SstpSvc            Secure Socket Tunneling Protocol Se...
+Running  StateRepository    State Repository Service              
+Running  stisvc             Windows Image Acquisition (WIA)       
+Running  StorSvc            Storage Service                       
+Running  SunloginService    SunloginService                       
+Stopped  svsvc              Spot Verifier                         
+Running  SVUpdateSvc        SSL VPN 客户端升级服务程序                     
+Stopped  swprv              Microsoft Software Shadow Copy Prov...
+Running  SXNXInputGuardS... SXNXInputGuardService                 
+Running  SysMain            SysMain                               
+Running  SystemEventsBroker System Events Broker                  
+Running  TabletInputService Touch Keyboard and Handwriting Pane...
+Running  TapiSrv            Telephony                             
+Stopped  Temp_Monitor_Se... Temp_Monitor_Service                  
+Stopped  TermService        Remote Desktop Services               
+Running  Themes             Themes                                
+Stopped  TieringEngineSe... Storage Tiers Management              
+Running  TimeBrokerSvc      Time Broker                           
+Running  TokenBroker        Web 帐户管理器                             
+Running  TrkWks             Distributed Link Tracking Client      
+Stopped  TroubleshootingSvc 建议疑难解答服务                              
+Stopped  TrustedInstaller   Windows Modules Installer             
+Stopped  tzautoupdate       自动时区更新程序                              
+Stopped  UdkUserSvc_1b3729  Udk 用户服务_1b3729                       
+Stopped  UevAgentService    User Experience Virtualization Service
+Stopped  uhssvc             Microsoft Update Health Service       
+Stopped  UmRdpService       Remote Desktop Services UserMode Po...
+Running  UnistoreSvc_1b3729 User Data Storage_1b3729              
+Stopped  upnphost           UPnP Device Host                      
+Running  UserDataSvc_1b3729 User Data Access_1b3729               
+Running  UserManager        User Manager                          
+Running  UsoSvc             更新 Orchestrator 服务                    
+Stopped  VacSvc             立体音频组合器服务                             
+Running  VaultSvc           Credential Manager                    
+Stopped  vds                Virtual Disk                          
+Stopped  vmicguestinterface Hyper-V Guest Service Interface       
+Stopped  vmicheartbeat      Hyper-V Heartbeat Service             
+Stopped  vmickvpexchange    Hyper-V Data Exchange Service         
+Stopped  vmicrdv            Hyper-V 远程桌面虚拟化服务                     
+Stopped  vmicshutdown       Hyper-V Guest Shutdown Service        
+Stopped  vmictimesync       Hyper-V Time Synchronization Service  
+Stopped  vmicvmsession      Hyper-V PowerShell Direct Service     
+Stopped  vmicvss            Hyper-V 卷影复制请求程序                      
+Running  VOneMgrSvc         SSL VPN Management Service Program    
+Stopped  VSS                Volume Shadow Copy                    
+Running  W32Time            Windows Time                          
+Stopped  WaaSMedicSvc       Windows 更新医生服务                        
+Stopped  WalletService      WalletService                         
+Stopped  WarpJITSvc         WarpJITSvc                            
+Stopped  wbengine           Block Level Backup Engine Service     
+Stopped  WbioSrvc           Windows Biometric Service             
+Running  Wcmsvc             Windows Connection Manager            
+Stopped  wcncsvc            Windows Connect Now - Config Registrar
+Running  WDCmbcMonitor      Watch Key Service for CMBC            
+Running  WdiServiceHost     Diagnostic Service Host               
+Running  WdiSystemHost      Diagnostic System Host                
+Running  WDMonitorCCB       Watchdata ccb V3.2                    
+Stopped  WdNisSvc           Microsoft Defender 防病毒网络检查服务          
+Running  WDTokenServer      WDTokenServer                         
+Stopped  WebClient          WebClient                             
+Stopped  Wecsvc             Windows Event Collector               
+Stopped  WEPHOSTSVC         Windows Encryption Provider Host Se...
+Stopped  wercplsupport      Problem Reports Control Panel Support 
+Stopped  WerSvc             Windows Error Reporting Service       
+Stopped  WFDSConMgrSvc      WLAN Direct 服务连接管理器服务                 
+Stopped  WiaRpc             Still Image Acquisition Events        
+Running  WifiAutoInstallSrv Wifi AutoInstall Service              
+Stopped  WinAuthoritySvc    WinAuthority Helper Service           
+Stopped  WinDefend          Microsoft Defender 防病毒服务              
+Running  WinHttpAutoProx... WinHTTP Web Proxy Auto-Discovery Se...
+Running  Winmgmt            Windows Management Instrumentation    
+Stopped  WinRM              Windows Remote Management (WS-Manag...
+Stopped  wisvc              Windows 预览体验成员服务                      
+Stopped  WlanSvc            WLAN AutoConfig                       
+Running  wlidsvc            Microsoft Account Sign-in Assistant   
+Stopped  wlpasvc            本地配置文件助手服务                            
+Stopped  WManSvc            Windows 管理服务                          
+Stopped  wmiApSrv           WMI Performance Adapter               
+Running  WMIRegistration... Intel(R) Management Engine WMI Prov...
+Stopped  WMPNetworkSvc      Windows Media Player Network Sharin...
+Stopped  workfolderssvc     Work Folders                          
+Stopped  WpcMonSvc          家长控制                                  
+Stopped  WPDBusEnum         Portable Device Enumerator Service    
+Running  WpnService         Windows 推送通知系统服务                      
+Running  WpnUserService_... Windows Push Notifications User Ser...
+Stopped  wpscloudsvr        WPS Office Cloud Service              
+Running  wscsvc             Security Center                       
+Running  WSearch            Windows Search                        
+Stopped  wuauserv           Windows Update                        
+Stopped  WwanSvc            WWAN AutoConfig                       
+Stopped  WXWorkUpgrader     WXWork 企业微信更新服务                       
+Stopped  XblAuthManager     Xbox Live 身份验证管理器                     
+Stopped  XblGameSave        Xbox Live 游戏保存                        
+Stopped  XboxGipSvc         Xbox Accessory Management Service     
+Stopped  XboxNetApiSvc      Xbox Live 网络服务                        
+
+

@@ -1,0 +1,1 @@
+ _ ServerName;PC-20191227QWCG;InstanceName;SQL2008;IsClustered;No;Version;10.50.1600.1;tcp;55180;;  

@@ -1,0 +1,5 @@
+OK [sa + master(密码123)]
+  版本: Microsoft SQL Server 2008 R2 (RTM) - 10.50.1600.1 (Intel X86) 
+  所有数据库: master, tempdb, model, msdb, ReportServer$SQL2008, ReportServer$SQL2008TempDB, QFMASTER, MD2025, JRZL, JRHY, THZH
+FAIL [Windows身份验证 + master] -> ('28000', '[28000] [Microsoft][SQL Server Native Client 10.0][SQL Server]登录失败。该登录名来自不受信任的域，不能与 Windows 身份验证一起使用。 (18452) (SQLDriverConnect); [28000] [Microsoft][SQL Server Native Client 10.0][SQL Server]登录失败。该登录名来自不受信任的域，不能与 Windows 身份验证一起使用。 (18452)
+FAIL [sa + 空密码] -> ('28000', "[28000] [Microsoft][SQL Server Native Client 10.0][SQL Server]用户 'sa' 登录失败。 (18456) (SQLDriverConnect); [28000] [Microsoft][SQL Server Native Client 10.0][SQL Server]用户 'sa' 登录失败。 (18456)")

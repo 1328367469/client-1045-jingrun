@@ -1,0 +1,237 @@
+==============================================================================
+E1 BillType 字典表（官方单据类型中文名）
+==============================================================================
+  --- 本账套实际出现的 14 种类型 ---
+   6     采购退货单                  明细表=BuyBill            parid=-1
+   9     报损单                    明细表=StockBill          parid=-4
+   11    销售单                    明细表=SaleBill           parid=-2
+   14    报溢单                    明细表=StockBill          parid=-4
+   17    同价调拨单                  明细表=MoveBill           parid=-4
+   34    采购入库单                  明细表=BuyBill            parid=-1
+   45    销售退货单                  明细表=SaleBill           parid=-2
+   91    其他入库单                  明细表=StockBill          parid=-4
+   404   批号修改单                  明细表=AdJustJobNumberBill parid=-4
+   406   出库发票单(按单)              明细表=invoiced           parid=-6
+   501   商品借出单                  明细表=CommissionBill     parid=-4
+   502   借出还回单                  明细表=CommissionBill     parid=-4
+   503   借转销售单                  明细表=SaleBill           parid=-4
+   511   商品借入单                  明细表=CommissionBill     parid=-1
+   512   借入还回单                  明细表=CommissionBill     parid=-1
+
+  --- 全部 145 种类型（供核对口径）---
+   -6    财务类                    
+   -5    配送类                    
+   -4    库存类                    
+   -3    零售类                    
+   -2    销售类                    
+   -1    采购类                    
+   4     收款单                    MoneyBill
+   5     待摊费用发生                 MoneyBill
+   6     采购退货单                  BuyBill
+   9     报损单                    StockBill
+   10    待摊费用摊销                 MoneyBill
+   11    销售单                    SaleBill
+   14    报溢单                    StockBill
+   16    商品拆装单                  DisassembleBill
+   17    同价调拨单                  MoveBill
+   21    变价调拨单                  MoveBill
+   34    采购入库单                  BuyBill
+   35    现金费用单                  MoneyBill
+   36    一般费用单                  MoneyBill
+   45    销售退货单                  SaleBill
+   57    成本调价单                  AdPriceBill
+   66    付款单                    MoneyBill
+   71    BORROW_VCHTYPE         
+   72    BORROWBACK_VCHTYPE     
+   77    现金银行转款单                MoneyBill
+   78    固定资产折旧                 MoneyBill
+   84    固定资产购买                 MoneyBill
+   85    固定资产变卖                 MoneyBill
+   87    LEND_VCHTYPE           
+   88    LENDBACK_VCHTYPE       
+   91    其他入库单                  StockBill
+   92    其他出库单                  StockBill
+   93    其他收入单                  MoneyBill
+   115   应收减少                   AdDebtBill
+   116   应收增加                   AdDebtBill
+   117   GET_MONEY_VCHTYPE      
+   118   SEND_MONEY_VCHTYPE     
+   119   SEND_GOODS_VCHTYPE     
+   120   GET_GOODS_VCHTYPE      
+   125   会计凭证                   Kjpzhbill
+   126   GIVEME_VCHTYPE         
+   127   PRODUCE_MOUDLE_VCHTYPE 
+   128   应付增加                   AdDebtBill
+   129   应付减少                   AdDebtBill
+   130   资金减少                   MoneyBill
+   131   资金增加                   MoneyBill
+   132   GET_TO_INIT_VCHTYPE    
+   133   EXPENSE_TO_INIT_VCHTYPE 
+   139   GIVE_VCHTYPE           
+   151   零售出库汇总单                SaleBill
+   152   零售退货汇总单                SaleBill
+   200   采购计划                   
+   201   委托代销发货单                CommissionBill
+   202   委托代销退货单                CommissionBill
+   203   委托代销结算单                SaleBill
+   204   受托代销入库单                CommissionBill
+   205   受托代销退货单                CommissionBill
+   206   受托代销结算单                BuyBill
+   207   销售退补单                  PriceDiffBill
+   208   采购退货退补单                PriceDiffBill
+   209   采购退补单                  PriceDiffBill
+   210   销售退货退补单                PriceDiffBill
+   211   商品拆零单                  MoveBill
+   212   商品合并单                  MergePTypeBill
+   215   委托代销结算退货单              SaleBill
+   216   受托代销结算退货单              BuyBill
+   230   询价单                    RFQBill
+   231   报价单                    RFQBill
+   232   销售模板                   SaleModuleBill
+   241   采购换货单                  ExchangeBill
+   242   销售换货单                  ExchangeBill
+   251   批量导入销售出库               ImportBill
+   252   批量导入采购入库               ImportBill
+   282   直调商品采购订单               ZD_ORDERBILL
+   300   销售订单                   
+   301   采购订单                   
+   310   商品调价单                  
+   313   仓库出库复核单                StockOutCheckMX
+   315   仓库入库复核单                StockOutCheckBillMX
+   402   盘点单                    
+   404   批号修改单                  AdJustJobNumberBill
+   405   入库发票单(按单)              invoiced
+   406   出库发票单(按单)              invoiced
+   407   入库发票单(按行)              invoicebill
+   408   出库发票单(按行)              invoicebill
+   409   出库发票登记                 InvoicePostBill
+   410   入库发票单（红字）              invoicebill
+   411   出库发票单（红字）              invoicebill
+   421   获赠单                    StockBill
+   422   赠送单                    StockBill
+   501   商品借出单                  CommissionBill
+   502   借出还回单                  CommissionBill
+   503   借转销售单                  SaleBill
+   504   器械包打包                  QXPackageMx
+   505   器械包还回                  QXPackageBackMx
+   511   商品借入单                  CommissionBill
+   512   借入还回单                  CommissionBill
+   513   借入结算单                  BuyBill
+   515   借转销售退货单                SaleBill
+   516   借入结算退货单                BuyBill
+   571   动态期初库存录入               IniGSBill
+   701   门店要货计划                 COthermxBill
+   702   新品种需求单                 NewPtypeBill
+   703   特价促销单品特价单              PromotionBill
+   704   配送单                    SendBill
+   705   门店退货申请单                SendBill
+   706   门店收货入库单                SendBill
+   707   配送退回入库单                SendBill
+   708   门店退货出库单                SendBill
+   709   门店调货申请                 COthermxBill
+   710   零售打折促销单                
+   711   零售立减促销单                
+   712   零售搭赠促销单                
+   713   销售商品搭赠促销单              
+   714   销售组合商品搭赠促销单            
+   715   零售组合促销单                
+   716   调拨出库单                  PosMoveBill
+   717   折扣促销件数折扣单              
+   718   折扣促销组合折扣单              
+   719   折扣促销金额折扣单              
+   725   赠品促销金额送单               
+   726   赠品促销组合送单               
+   727   赠品促销买n件免1件单            
+   728   满减促销数量省现单              
+   729   满减促销金额省现单              
+   730   满减促销组合省现单              
+   731   满减促销组合赠券单              
+   732   特价促销倍数特价单              
+   733   特价促销件数特价单              
+   734   赠品促销件数送单               
+   735   折扣促销单品折扣单              
+   777   PRE_GATHERING_VCHTYPE  
+   778   PRE_PAYMENT_VCHTYPE    
+   801   处方单                    
+   933   销售协议价                  TalkPriceBill
+   934   供应商协议价                 TalkPriceBill
+   935   采购协议价                  TalkPriceBill
+   1001  商品调价单                  
+   1002  采购订单                   
+   1003  销售订单                   
+   1004  销后退回通知单                
+   1005  配送退回通知单                
+   1006  直调商品采购订单               ZD_ORDERBILL
+   1511  零售单                    
+   1521  零售退货单                  
+
+==============================================================================
+E2 InOutstocktable（出入库流水）结构与口径
+==============================================================================
+  列: BillID(ctID) | ord(int) | BillDate(ctBillDate) | BillType(smallint) | PRec(ctID) | BRec(ctID) | ERec(ctID) | KRec(ctID) | GRec(ctID) | Qty(ctQty) | Price(ctPrice) | Total(ctTotal) | CostPrice(ctPrice) | CostTotal(ctTotal) | TaxPrice(ctPrice) | TaxTotal(ctTotal) | GoodsNo(ctID) | JobNumber(ctShortStr) | OutFactoryDate(datetime) | ValidityPeriod(datetime) | ProviderId(ctID) | PtypeSource(tinyint) | Audited(ctbit) | Status(tinyint) | StockUniqueid(ctUID) | StopUse(tinyint) | JobCode(ctMidStr) | discount(ctPrice) | BeforeDiscountPrice(ctPrice) | Tax(ctTax) | RetailPrice(ctPrice) | BillE(ctID) | OfficeID(ctID) | GermJobNumber(ctShortStr) | CheckReportNo(ctShortStr) | PriceType(tinyint) | OrderBillOrd(int) | OrderBillBillId(int) | UdiUnique(ctUID) | SNTEXT(text) | Registration(varchar) | LotCustom1(ctShortStr) | LotCustom2(ctShortStr) | LotCustom3(ctQty) | LotCustom4(ctQty) | LotCustom5(ctDate)
+  行数 7085  时间 2025-05-10 00:00:00 ~ 2026-11-09 00:00:00
+  按单据类型分布:
+    BillType=6     行10     数量-164.000000 
+    BillType=9     行65     数量-543.000000 
+    BillType=11    行4432   数量-327601.000000
+    BillType=14    行78     数量730.000000  
+    BillType=17    行44     数量0.000000    
+    BillType=34    行801    数量343339.100000
+    BillType=45    行131    数量489.000000  
+    BillType=91    行1      数量1.000000    
+    BillType=404   行48     数量0.000000    
+    BillType=501   行708    数量0.000000    
+    BillType=502   行596    数量0.000000    
+    BillType=503   行38     数量-53.000000  
+    BillType=511   行88     数量180.000000  
+    BillType=512   行45     数量-106.000000 
+  方向类字段: OutFactoryDate
+
+==============================================================================
+E3 停售批次（StopGoodsStocks / gspz_pstopsale）
+==============================================================================
+  StopGoodsStocks: 54 行
+    列: number,PtypeId,KtypeId,JobNumber,OutFactoryDate,Qty,Price,Total,GoodsOrder,ValidityPeriod,StopUse,intime,GoodsId,lastmaintainTime,ProviderId,PtypeSource,GTypeID,StockUniqueid,OperCostPrice,jobcode
+     16 | 000070000500001 | 00002 | R1278 | 2025-03-17 00:00:00 | 15.0000 | 5330.0000 | 79950.0000 | 1 | 2025-07-15 00:00:00 | 1 | 2025-05-09 13:41:00 | 40 | 2025-05-09 13:59:00 | 0 | 0 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | A473BDE5-B519-490F-91C6-354F0D | 0.0000 |  |  |  | 国械注进20182402112 |  |  | 0.000000 | 0.000000 | None
+     17 | 000070000500001 | 00002 | R1278 | 2025-03-17 00:00:00 | 15.0000 | 5330.0000 | 79950.0000 | 1 | 2025-07-15 00:00:00 | 0 | 2025-05-09 13:41:00 | 40 | 2025-05-09 13:59:00 | 0 | 0 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | A473BDE5-B519-490F-91C6-354F0D | 0.0000 |  |  |  | 国械注进20182402112 |  |  | 0.000000 | 0.000000 | None
+     21 | 000070000100008 | 00002 | 27003 | 2024-12-01 00:00:00 | 4.0000 | 6970.0000 | 27880.0000 | 2 | 2025-07-31 00:00:00 | 1 | 2025-05-09 13:41:00 | 26 | 2025-05-09 13:59:00 | 0 | 0 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | 8346395F-4F79-4340-88A1-578A5C | 0.0000 |  |  |  | 国械注进20162404213 |  |  | 0.000000 | 0.000000 | None
+     22 | 000070000100008 | 00002 | 27003 | 2024-12-01 00:00:00 | 4.0000 | 6970.0000 | 27880.0000 | 2 | 2025-07-31 00:00:00 | 0 | 2025-05-09 13:41:00 | 26 | 2025-05-09 13:59:00 | 0 | 0 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | 8346395F-4F79-4340-88A1-578A5C | 0.0000 |  |  |  | 国械注进20162404213 |  |  | 0.000000 | 0.000000 | None
+     24 | 000070000100008 | 00002 | 27003 | 2024-12-01 00:00:00 | 4.0000 | 6970.0000 | 27880.0000 | 2 | 2025-07-31 00:00:00 | 1 | 2025-05-09 13:41:00 | 26 | 2025-05-09 13:59:00 | 0 | 0 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | 8346395F-4F79-4340-88A1-578A5C | 0.0000 |  |  |  | 国械注进20162404213 |  |  | 0.000000 | 0.000000 | None
+     25 | 000070000100008 | 00002 | 27003 | 2024-12-01 00:00:00 | 4.0000 | 6970.0000 | 27880.0000 | 2 | 2025-07-31 00:00:00 | 0 | 2025-05-09 13:41:00 | 26 | 2025-05-09 13:59:00 | 0 | 0 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | 8346395F-4F79-4340-88A1-578A5C | 0.0000 |  |  |  | 国械注进20162404213 |  |  | 0.000000 | 0.000000 | None
+     26 | 000070000500002 | 00002 | R0302 | 2025-03-26 00:00:00 | 9.0000 | 2152.5000 | 19372.5000 | 1 | 2025-07-24 00:00:00 | 1 | 2025-05-09 13:41:00 | 41 | 2025-05-09 13:59:00 | 0 | 0 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | 723291CB-6351-44DB-AA37-119682 | 0.0000 |  |  |  | 国械注进20182402112 |  |  | 0.000000 | 0.000000 | None
+     27 | 000070000500002 | 00002 | R0303 | 2025-03-28 00:00:00 | 8.0000 | 2152.5000 | 17220.0000 | 2 | 2025-07-26 00:00:00 | 1 | 2025-05-09 13:41:00 | 42 | 2025-05-09 13:59:00 | 0 | 0 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | 7E3EEE6C-0DF8-439F-9B15-59FA6A | 0.0000 |  |  |  | 国械注进20182402112 |  |  | 0.000000 | 0.000000 | None
+  gspz_pstopsale: 81 行
+    列: number,ptypeid,pfullname,standard,produce,unit,qty,jobnumber,checkresult,deal,notifyno,notifydate,dateno,address,departmente,efullname,orderno,date,KTypeId,KFullName
+     XT0000000001 | 000070000600003 | 定标液 | 944-506 | 丹麦雷度米特医疗设备有限公司 | 盒 | 4.0000 | 391653 | 到效期停售 |  |  | 2025-06-10 00:00:00 |  | 常温库房 |  |  | 1 | 2025-06-10 00:00:00 | 00003 | 常温库房 | 461.2500 | 48 | 2025-06-10 00:00:00 | 6 | 2025-06-10 | 2025-01-06 00:00:00 | 69 | False |  | None | 0 | 0 | 1 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | 9D2F95BF-A516-41AA-B432-2071F2 | 0.0000 | 2 |  |  |  | 0 |  | 国械注进20162404664 |  |  | 0.000000 | 0.000000 | None
+     XT0000000002 | 000070000400001 | 电极测试卡 (ABL80全参数+乳酸，50人份/30天) | 945-809 | 丹麦雷度米特医疗设备有限公司 | 盒 | 6.0000 | 393689 | 到效期停售 |  |  | 2025-06-11 00:00:00 |  | 冷链库房 |  |  | 2 | 2025-06-11 00:00:00 | 00002 | 冷链库房 | 1134.0000 | 35 | 2025-06-11 00:00:00 | 6 | 2025-06-11 | 2025-02-11 00:00:00 | 33 | False |  | None | 0 | 0 | 1 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | DC463E16-DF94-4F20-9BFB-2A40DF | 0.0000 | 2 |  |  |  | 0 |  | 国械注进20172220828 |  |  | 0.000000 | 0.000000 | None
+     XT0000000003 | 000070000600002 | 电极测试卡(SC9 全参数，含乳酸 200/30) | 945-852 | 丹麦雷度米特医疗设备有限公司 | 盒 | 2.0000 | 393906 | 到效期停售 |  |  | 2025-06-16 00:00:00 |  | 冷链库房 |  |  | 3 | 2025-06-16 00:00:00 | 00002 | 冷链库房 | 3280.0000 | 47 | 2025-06-16 00:00:00 | 6 | 2025-06-14 | 2025-02-14 00:00:00 | 71 | False |  | None | 0 | 0 | 1 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | AEC11755-423B-4F09-A508-E23934 | 0.0000 | 2 |  |  |  | 0 |  | 国械注进20172220134 |  |  | 0.000000 | 0.000000 | None
+     XT0000000004 | 000070000100003 | 肌红蛋白测试卡 | 942-909 | 丹麦雷度米特医疗设备有限公司 | 盒 | 1.0000 | 26782 | 到效期停售 |  |  | 2025-07-02 00:00:00 |  | 冷链库房 |  |  | 4 | 2025-07-02 00:00:00 | 00002 | 冷链库房 | 3444.0000 | 15 | 2025-07-02 00:00:00 | 6 | 2025-06-30 | 2024-11-01 00:00:00 | 51 | False |  | None | 0 | 0 | 1 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | 61DEF77C-DDAB-4600-ADEE-FC9853 | 0.0000 | 2 |  |  |  | 0 |  | 国械注进20152400760 |  |  | 0.000000 | 0.000000 | None
+     XT0000000005 | 000070000200001 | 降钙素原非定值质控品-水平2 | 944-669 | 上海惠中生物科技有限公司 | 支 | 24.0000 | 31CD8FF | 到效期停售 |  |  | 2025-07-02 00:00:00 |  | 冷链库房 |  |  | 5 | 2025-07-02 00:00:00 | 00002 | 冷链库房 | 2300.0000 | 28 | 2025-07-02 00:00:00 | 6 | 2025-06-27 | 2022-07-13 00:00:00 | 72 | False |  | None | 0 | 0 | 1 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | E5416840-9815-422F-9688-000E74 | 0.0000 | 2 |  |  |  | 0 |  | 沪药监械生产许20120954号 |  |  | 0.000000 | 0.000000 | None
+     XT0000000006 | 000070000200002 | 降钙素原非定值质控品-水平1 | 944-668 | 上海惠中生物科技有限公司 | 支 | 30.0000 | 31CB1EF | 到效期停售 |  |  | 2025-07-02 00:00:00 |  | 冷链库房 |  |  | 6 | 2025-07-02 00:00:00 | 00002 | 冷链库房 | 2300.0000 | 29 | 2025-07-02 00:00:00 | 6 | 2025-06-27 | 2022-07-13 00:00:00 | 73 | False |  | None | 0 | 0 | 1 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | 0B5CAF7D-16BA-4091-ABBF-63B87E | 0.0000 | 2 |  |  |  | 0 |  | 沪药监械生产许20120954号 |  |  | 0.000000 | 0.000000 | None
+     XT0000000007 | 000070000400003 | 电极测试卡 (ABL80全参数+乳酸，200人份/30天) | 945-811 | 丹麦雷度米特医疗设备有限公司 | 盒 | 8.0000 | 395033 | 到效期停售 |  |  | 2025-07-09 00:00:00 |  | 冷链库房 |  |  | 7 | 2025-07-09 00:00:00 | 00002 | 冷链库房 | 3255.0000 | 36 | 2025-07-09 00:00:00 | 6 | 2025-07-06 | 2025-03-07 00:00:00 | 74 | False |  | None | 0 | 0 | 1 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | 3B82DFB0-3145-4996-902B-1CB6BD | 0.0000 | 2 |  |  |  | 0 |  | 国械注进20172220828 |  |  | 0.000000 | 0.000000 | None
+     XT0000000008 | 000070000600001 | 电极测试卡(SC9 全参数，含乳酸 50/30) | 945-850 | 丹麦雷度米特医疗设备有限公司 | 盒 | 2.0000 | 395182 | 到效期停售 |  |  | 2025-07-09 00:00:00 |  | 冷链库房 |  |  | 8 | 2025-07-09 00:00:00 | 00002 | 冷链库房 | 1230.0000 | 46 | 2025-07-09 00:00:00 | 6 | 2025-07-09 | 2025-03-11 00:00:00 | 75 | False |  | None | 0 | 0 | 1 | E1761DA5-D5FD-4054-9A3F-4B7EF8 | 1D807E18-5A12-4548-BACC-C199E0 | 0.0000 | 2 |  |  |  | 0 |  | 国械注进20172220134 |  |  | 0.000000 | 0.000000 | None
+
+==============================================================================
+E4 期初库存 IniGoodsStocks / 库存月表 GoodsStocksMonth
+==============================================================================
+  IniGoodsStocks     54 行  列: PRec,KRec,GRec,JobNumber,OutFactoryDate,ValidityPeriod,StockUniqueId,JobCode,GermJobNumber,CheckReportNo,ProviderId,PtypeSource,Qty,TinyQty,Price,Total,GoodsOrder,StopUse
+      ΣQty = 1366.000000
+  GoodsStocksMonth   54 行  列: Period,KRec,GRec,PRec,JobNumber,OutFactoryDate,ValidityPeriod,ProviderId,PtypeSource,StockUniqueid,JobCode,GermJobNumber,CheckReportNo,StopUse,Qty,TinyQty,Price,Total
+      ΣQty = 1366.000000
+  ReplGoodsStocks    848 行  列: ID,PosID,PRec,JobNumber,OutFactoryDate,ValidityPeriod,Price,ProviderId,PtypeSource,JobCode,BillID,LastModifyDate,GermJobNumber,CheckReportNo,Registration,LotCustom1,LotCustom2,LotCustom3
+
+==============================================================================
+E5 三项勾稽等式 可行性预检（当前时点，仅验证可算性）
+==============================================================================
+  ① Σ GoodsStocks.Qty (Qty<>0) = 17638.10
+     vstock 读取失败: ('42S22', "[42S22] [Microsoft][SQL Server Native Client 10.0
+     ptype 库存类字段: SafeStockDays,POutStockLaw
+  ② Σ IniGoodsStocks.Qty (期初) = 1366.00
+     InOutstocktable 累计: 入库类 343339.100000 / 出库类 -327202.000000
+     → 期初+入−出 = 671907.10，与当前 ΣQty 17638.10 的差 = -654269.00
+  ③ 2026-10 销售明细 ΣQty = 36859.00 ；出入库流水(BillType=11) ΣQty = -36859.00 ；差 73718.00
+
+==============================================================================
+E6 负库存检查（sysdata.AllowNegativeStock=0 但需核实实际）
+==============================================================================
+  负库存批次 0 个，合计 0.00

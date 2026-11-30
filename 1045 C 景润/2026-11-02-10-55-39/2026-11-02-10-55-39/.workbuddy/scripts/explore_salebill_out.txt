@@ -1,0 +1,72 @@
+=== SaleBill 字段 ===
+  BillID                 ctID         len=4
+  PRec                   ctID         len=4
+  KRec                   ctID         len=4
+  GRec                   ctID         len=4
+  Qty                    ctQty        len=9
+  AssQty                 ctQty        len=9
+  costprice              ctPrice      len=9
+  SalePrice              ctPrice      len=9
+  AssSalePrice           ctPrice      len=9
+  discount               ctDiscount   len=4
+  DiscountPrice          ctPrice      len=9
+  AssDiscountPrice       ctPrice      len=9
+  total                  ctTotal      len=8
+  tax                    ctTax        len=4
+  TaxPrice               ctPrice      len=9
+  AssTaxPrice            ctPrice      len=9
+  TaxTotal               ctTotal      len=8
+  jobnumber              ctShortStr   len=50
+  OutFactoryDate         datetime     len=8
+  ValidityPeriod         datetime     len=8
+  comment                ctComment    len=256
+  Eligible               ctShortStr   len=50
+  unit                   tinyint      len=1
+  UnitRate               smallmoney   len=4
+  saleid                 ctID         len=4
+  RetailPrice            ctPrice      len=9
+  ord                    int          len=4
+  ProviderId             ctID         len=4
+  PtypeSource            tinyint      len=1
+  BackQty                ctQty        len=9
+  StockUniqueid          ctUID        len=16
+  PriceDiffQty           ctQty        len=9
+  SaleEtypeid            ctID         len=4
+  JobCode                ctMidStr     len=100
+  GermJobNumber          ctShortStr   len=50
+  CheckReportNo          ctShortStr   len=50
+  PriceType              tinyint      len=1
+  InvoceTotal            ctTotal      len=8
+  InvoceTag              ctInt        len=4
+  PromotionID            ctInt        len=4
+  PromotionBillCode      ctComment    len=256
+  PromotionComment       ctComment    len=256
+  PromotionBillID        ctInt        len=4
+  ChangeID               ctInt        len=4
+  BackReason             varchar      len=256
+  oldbillcode            varchar      len=100
+  SNTEXT                 text         len=16
+  JGMQty                 int          len=4
+  Loanid                 int          len=4
+  OrderBillOrd           int          len=4
+  OrderBillBillId        int          len=4
+  OrderBillCode          varchar      len=100
+  UdiUnique              ctUID        len=16
+  Registration           varchar      len=200
+  LotCustom1             ctShortStr   len=50
+  LotCustom2             ctShortStr   len=50
+  LotCustom3             ctQty        len=9
+  LotCustom4             ctQty        len=9
+  LotCustom5             ctDate       len=4
+
+=== 试探 PRec/KRec/GRec 关联 ===
+  PRec=292 KRec=3 GRec=0 | ptype(PRec)='肌钙蛋白T测试卡' | ptype(GRec)='' | stock='冷链库房' | name=''
+  PRec=288 KRec=3 GRec=0 | ptype(PRec)='肌红蛋白测试卡' | ptype(GRec)='' | stock='冷链库房' | name=''
+  PRec=287 KRec=3 GRec=0 | ptype(PRec)='肌酸激酶MB同工酶测试卡' | ptype(GRec)='' | stock='冷链库房' | name=''
+
+=== 样例明细 ===
+  XS20260916000024 | 2026-09-16 00:00:00 | 国药控股元和华盛（成都）科技股份有限公司 | 肌钙蛋白T测试卡 | 数量8.000000 | 价9535.09734513 | 税额86197.2800
+  XS20260916000024 | 2026-09-16 00:00:00 | 国药控股元和华盛（成都）科技股份有限公司 | 肌红蛋白测试卡 | 数量8.000000 | 价5479.64601770 | 税额49536.0000
+  XS20260916000024 | 2026-09-16 00:00:00 | 国药控股元和华盛（成都）科技股份有限公司 | 肌酸激酶MB同工酶测试卡 | 数量7.000000 | 价4014.15929204 | 税额31752.0000
+  XS20260916000024 | 2026-09-16 00:00:00 | 国药控股元和华盛（成都）科技股份有限公司 | 肌酸激酶MB同工酶测试卡 | 数量1.000000 | 价4014.15929204 | 税额4536.0000
+  XS20260916000025 | 2026-09-16 00:00:00 | 国药控股元和华盛（成都）科技股份有限公司 | 肌钙蛋白T测试卡 | 数量1.000000 | 价9535.09734513 | 税额10774.6600

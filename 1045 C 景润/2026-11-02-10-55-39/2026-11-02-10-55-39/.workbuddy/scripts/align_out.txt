@@ -1,0 +1,40 @@
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\align_check.py:11: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(sql, conn)
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\align_check.py:11: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(sql, conn)
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\align_check.py:11: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(sql, conn)
+============ 景润智疗 (JRZL) ============
+出库商品组合 7 行，合计数量 45.0
+入库商品组合 7 行，合计数量 45.0
+10月采购退货(JT)组合 0 行，数量 0
+  仅出库有入库无: 0 个编码
+  仅入库有出库无: 0 个编码
+  两边都有但数量不一致: 0 个编码
+  编码相同但名称不同: 0
+
+============ 景润汇元 (JRHY) ============
+出库商品组合 12 行，合计数量 51.0
+入库商品组合 13 行，合计数量 52.0
+10月采购退货(JT)组合 2 行，数量 3.0
+  仅出库有入库无: 1 个编码
+    - 01040004 | 定标液 (ABL80全参数+乳酸 试剂包) | 944-383 | 出库8.0
+  仅入库有出库无: 2 个编码
+    - 00095 | ABL80定标液 | 944-383 | 入库8.0
+    - 01050001 | ABL90测试卡 300 血气、电解质、代谢物、血红蛋白 | 946-059 | 入库1.0
+  两边都有但数量不一致: 0 个编码
+  编码相同但名称不同: 0
+
+============ 天泓众合 (THZH) ============
+出库商品组合 17 行，合计数量 169.0
+入库商品组合 18 行，合计数量 164.0
+10月采购退货(JT)组合 0 行，数量 0
+  仅出库有入库无: 0 个编码
+  仅入库有出库无: 1 个编码
+    - 00033 | 电极片 | CPR-D-padz | 入库1.0
+  两边都有但数量不一致: 3 个编码
+    - 00070 | 测试卡 | 出3.0 vs 入1.0
+    - 01050003 | ABL90测试卡 300血气、电解质、代谢物、血氧带QC | 出5.0 vs 入3.0
+    - 01080001 | 一次性使用人体动脉血样采集器 | 出5.0 vs 入3.0
+  编码相同但名称不同: 0
+

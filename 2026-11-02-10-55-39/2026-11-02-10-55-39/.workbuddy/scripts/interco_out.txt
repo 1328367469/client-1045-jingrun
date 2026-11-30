@@ -1,0 +1,37 @@
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\interco_compare.py:13: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(sql, conn)
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\interco_compare.py:13: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(sql, conn)
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\interco_compare.py:13: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(sql, conn)
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\interco_compare.py:13: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(sql, conn)
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\interco_compare.py:13: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(sql, conn)
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\interco_compare.py:13: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(sql, conn)
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\interco_compare.py:13: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(sql, conn)
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\interco_compare.py:13: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(sql, conn)
+C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\.workbuddy\scripts\interco_compare.py:13: UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+  df = pd.read_sql(sql, conn)
+=== 美渡10月收到三方销售退货(XT) ===
+          客户                            商品      规格  qty
+陕西景润汇元科技有限公司 电极测试卡 (ABL80全参数+乳酸，100人份/30天) 945-810  2.0
+
+=== 各账套小结 ===
+  账套  商品数  美渡出库合计  对方入库合计  差异合计 一致性结论
+天泓众合   18   169.0   164.0   5.0  存在差异
+景润智疗    7    45.0    45.0   0.0  全部一致
+景润汇元   13    51.0    52.0  -1.0  存在差异
+
+=== 不一致明细 ===
+  账套                              商品         规格 单位  美渡出库数量  对方入库数量  差异(出库-入库) 是否一致                                                     备注
+景润汇元 ABL90测试卡 300 血气、电解质、代谢物、血红蛋白带QC    946-059  盒     0.0     1.0       -1.0  不一致 美渡10月未出库此商品; 美渡9月曾出库5.0(或为跨月入库); 对方10月已采购退货1.0(净入库0.0)
+天泓众合                             测试卡    946-010  盒     3.0     1.0        2.0  不一致                                                       
+天泓众合    ABL90测试卡 300血气、电解质、代谢物、血氧带QC    946-005  盒     5.0     3.0        2.0  不一致                                                       
+天泓众合                  一次性使用人体动脉血样采集器    956-613  盒     5.0     3.0        2.0  不一致                                                       
+天泓众合                             电极片 CPR-D-padz  盒     0.0     1.0       -1.0  不一致                        美渡10月未出库此商品; 美渡9月曾出库1.0(或为跨月入库)
+
+已生成: C:\Users\Administrator\WorkBuddy\2026-11-02-10-55-39\美渡出库与三家账套入库对比_2026年10月.xlsx

@@ -1,0 +1,204 @@
+==============================================================================
+A1 同实例账套库清单
+==============================================================================
+master       id=1   建库=2003-04-08 09:13:36  状态=ONLINE     表数=6     有数据表=3    
+tempdb       id=2   建库=2026-11-10 08:36:55  状态=ONLINE     表数=0     有数据表=0    
+model        id=3   建库=2003-04-08 09:13:36  状态=ONLINE     表数=0     有数据表=0    
+msdb         id=4   建库=2010-04-02 17:35:08  状态=ONLINE     表数=141   有数据表=40   
+ReportServer$SQL2008 id=5   建库=2025-11-03 13:52:27  状态=ONLINE     表数=34    有数据表=11   
+ReportServer$SQL2008TempDB id=6   建库=2025-11-03 13:52:27  状态=ONLINE     表数=13    有数据表=1    
+QFMASTER     id=7   建库=2025-11-03 14:15:21  状态=ONLINE     表数=6     有数据表=3    
+MD2025       id=8   建库=2025-11-03 14:16:00  状态=ONLINE     表数=773   有数据表=152  
+JRZL         id=9   建库=2026-07-02 14:12:18  状态=ONLINE     表数=773   有数据表=135  
+JRHY         id=10  建库=2026-07-02 14:13:00  状态=ONLINE     表数=773   有数据表=133  
+THZH         id=11  建库=2026-07-02 14:14:49  状态=ONLINE     表数=773   有数据表=133  
+
+==============================================================================
+A2 MD2025 表清单：全部表名与行数（用于分表/归档识别）
+==============================================================================
+表总数: 773  其中有数据(rows>0): 152  空表: 621
+
+==============================================================================
+A3 疑似「按年/按月分表」识别（名称含 4 位年份）
+==============================================================================
+  ⚠ 未发现任何名称含 4 位年份的表
+
+==============================================================================
+A4 疑似「归档/历史/备份/临时」表（名称关键词）
+==============================================================================
+  sysOperationLog                              行数 41806
+  sysOperationMxLog                            行数 3921
+  YLQXClass_New_Temp                           行数 1851
+  Xw_OperLogCheck                              行数 102
+  CreateTempTableSQL                           行数 55
+  ArchivesCodeConfig                           行数 35
+  xw_UpdateLog                                 行数 14
+  loginuser                                    行数 12
+  SMSTemplate                                  行数 8
+  ShortMessageModel                            行数 2
+  billtempSNID                                 行数 1
+  sysOperationLogConfig                        行数 1
+  AtypeTemp                                    行数 0
+  BaseInfoPropertyTemp                         行数 0
+  BaseTypePropertyTemp                         行数 0
+  BasicCerttemp                                行数 0
+  BasicCerttypeTemp                            行数 0
+  BillindexBak                                 行数 0
+  BillIndexhis                                 行数 0
+  billpayinfoTemp                              行数 0
+  BtypeTemp                                    行数 0
+  CertTypeTemp                                 行数 0
+  CertyBTypeGQTemp                             行数 0
+  CheckLocationDTemp                           行数 0
+  conbaseinfosetcustomTemp                     行数 0
+  conQfToXwcustomTemp                          行数 0
+  COtherBillindexBak                           行数 0
+  COtherMxBillBak                              行数 0
+  cstypetemp                                   行数 0
+  CustomFieldsDefineTemp                       行数 0
+  DepartmentTemp                               行数 0
+  EmployeeTEMP                                 行数 0
+  ETCListbak                                   行数 0
+  ETCListUPbak                                 行数 0
+  ETCListUPTranbak                             行数 0
+  ETCSMSTemplate                               行数 0
+  ETCTypeBak                                   行数 0
+  ETCTypeGoodsBAK                              行数 0
+  ETCUsedDetailBak                             行数 0
+  ETCUsedDetailBakYear                         行数 0
+  gpReplicationProjecttemp                     行数 0
+  GSP_N_QualityReportTemp                      行数 0
+  GSP_Y_MeasureHistoryDetail                   行数 0
+  GSP_Y_MeasureHistoryIndex                    行数 0
+  HistoryJobCode                               行数 0
+  IniGoodsStocksBak                            行数 0
+  InOutStockTableTemp                          行数 0
+  IntegralexchangeSetTemp                      行数 0
+  KLocationTemp                                行数 0
+  lbtypeTemp                                   行数 0
+  LoginuserModify                              行数 0
+  LoginUserTemp                                行数 0
+  MedicalHistoryD                              行数 0
+  MedicalHistoryM                              行数 0
+  MergePTypeBillTemp                           行数 0
+  NewPtypeBillBak                              行数 0
+  OrderTemp                                    行数 0
+  pbarcodeTemp                                 行数 0
+  PosinfoTemp                                  行数 0
+  POSMachineLog                                行数 0
+  PosMoveBillBak                               行数 0
+  PosMoveBillIndexBak                          行数 0
+  PosMoveBillIndextemp                         行数 0
+  PosMoveBillTemp                              行数 0
+  PosPaymentTemp                               行数 0
+  PosPriceTemp                                 行数 0
+  PosTCWayTemp                                 行数 0
+  Posviptypetemp                               行数 0
+  PriceDiffBillbak                             行数 0
+  PriceRecordTableTemp                         行数 0
+  promotionbillBak                             行数 0
+  promotionbillSendBak                         行数 0
+  promotionindextemp                           行数 0
+  PromotionPosListtemp                         行数 0
+  PTypePriceTemp                               行数 0
+  ptypereplaceTemp                             行数 0
+  PtypeSaleLimitNumSetTemp                     行数 0
+  PtypeTemp                                    行数 0
+  qfTranLog                                    行数 0
+  QualityBasicTmpRang                          行数 0
+  RetailBillbak                                行数 0
+  RetailBillIndexBak                           行数 0
+  RetailBillTmp                                行数 0
+  RetailPayInfobak                             行数 0
+  RetailPostLog                                行数 0
+  RetailSendShopCardTemp                       行数 0
+  SalesDutyTemplate                            行数 0
+  SendBillBak                                  行数 0
+  SendbillInfoBak                              行数 0
+  SendBillInfoHistory                          行数 0
+  sendbillotherinfoTemp                        行数 0
+  SNListTemp                                   行数 0
+  SNListTemp_SaleReplevy                       行数 0
+  StockTemp                                    行数 0
+  SysDataTemp                                  行数 0
+  t_billptypeDZJGbak                           行数 0
+  t_billPtypeDZJGtemp                          行数 0
+  t_JobCodeReadSettemp                         行数 0
+  t_ModifyPrice_Listtablebak                   行数 0
+  tbcodeinfotemp                               行数 0
+  TcTotalTmp                                   行数 0
+  temp1                                        行数 0
+  TemplateListTable                            行数 0
+  TemplateTable                                行数 0
+  TempRecord                                   行数 0
+  TEtypeLimitPtypeTemp                         行数 0
+  TimerInfoLog                                 行数 0
+  TmpTypeIdList                                行数 0
+  Tmpvipchangeexchange                         行数 0
+  tOperSplitTemp                               行数 0
+  udiTempGoodsstocks                           行数 0
+  UserRightTemp                                行数 0
+  VIPAutoDiscounttemp                          行数 0
+  VipcardImportTmp                             行数 0
+  vipcardtemp                                  行数 0
+  VipChangeDetailBak                           行数 0
+  VipChangeInfoBak                             行数 0
+  VipCzSrvDetailTmp                            行数 0
+  VipDeleted                                   行数 0
+  VipPriceLimitTemp                            行数 0
+  VipPtypeDisTemp                              行数 0
+  viptypetemp                                  行数 0
+  VipXIntegralTemp                             行数 0
+  wms_t_CheckSNListTemp                        行数 0
+  WMS_T_ModiyfJobnuberTmp                      行数 0
+  Xw_CostumEditChangeLog                       行数 0
+
+==============================================================================
+A5 关键表时间跨度（判断历史是否需要分表取数）
+==============================================================================
+  BillIndex      行数 2821     时间跨度 2025-05-10 00:00:00 ~ 2026-11-10 00:00:00
+  OrderIndex     行数 2010     时间跨度 2025-05-09 00:00:00 ~ 2026-11-09 00:00:00
+  SaleBill       行数 4667     （无日期列，需经 BillID 关联）
+  RetailBill     行数 0        （无日期列，需经 BillID 关联）
+  BuyBill        行数 813      （无日期列，需经 BillID 关联）
+  MoveBill       行数 22       （无日期列，需经 BillID 关联）
+  GoodsStocks    行数 204      时间跨度 2025-05-09 13:41:00 ~ 2026-11-10 00:00:00
+
+  --- BillIndex 分年单据量（全部 BillType）---
+    2025 年: 1028 张
+    2026 年: 1793 张
+  --- OrderIndex 分年订单量 ---
+    2025 年: 751 张
+    2026 年: 1259 张
+
+==============================================================================
+A6 核心表 主键 / 时间戳 / 软删除标志
+==============================================================================
+  ptype          列95  主键=Rec            时间列=AddDate,EditDate,ValDateType,Updatetag,TranTimeLimit
+                 状态类列= deleted,TypeStatus,Status,SS_Status,StopSale,Flags,BeforeStopDays
+  btype          列70  主键=无              时间列=AddDate,EditDate,Updatetag
+                 状态类列= deleted,StopSale,BTypeFlags
+  GoodsStocks    列29  主键=无              时间列=OutFactoryDate,intime,lastmaintainTime
+                 状态类列= StopUse
+  BillIndex      列56  主键=无              时间列=BillDate,AuditingDate,MoneyDate,PrintTime,HandoverTime,intime
+                 状态类列= JsFlag,QualityStatus,BillStatus,nSysFlag,CanDelete,Status,Flag
+  SaleBill       列59  主键=saleid         时间列=OutFactoryDate
+                 状态类列= 无
+  BuyBill        列54  主键=buyid          时间列=OutFactoryDate
+                 状态类列= 无
+  OrderIndex     列33  主键=BillID         时间列=BillDate,ReachDate,intime
+                 状态类列= 无
+  OrderBill      列24  主键=BillID,ord     时间列=无
+                 状态类列= 无
+  Stock          列26  主键=无              时间列=Updatetag
+                 状态类列= deleted,flag,isStop
+  IniGoodsStocks 列31  主键=无              时间列=OutFactoryDate,intime,LastMaintainTime
+                 状态类列= StopUse
+  RetailBill     列62  主键=BillID,Ord     时间列=OutFactoryDate
+                 状态类列= PromotionStatus
+  MoveBill       列38  主键=BillID,ord     时间列=OutFactoryDate
+                 状态类列= StopUse
+  SendBill       列51  主键=BillID,ord     时间列=SourceOutFactoryDate,OutFactoryDate,SendDate
+                 状态类列= OrdStatus
+  SNList         列32  主键=无              时间列=OutFactoryDate
+                 状态类列= Status,StopUse,StatusR

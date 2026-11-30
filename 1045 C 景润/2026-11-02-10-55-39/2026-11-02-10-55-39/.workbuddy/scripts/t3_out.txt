@@ -1,0 +1,278 @@
+==============================================================================
+C1 单据类型全枚举（BillIndex.BillType）+ 单号前缀 + 时间跨度
+==============================================================================
+类型     单数       最早           最晚           草稿       已审       红冲       单号样例
+6      8        2025-08-12   2026-09-16   0        8        0        JT20260916000006,JT20260904000005
+9      5        2025-08-05   2025-08-05   0        5        0        BS20250805000008,BS20250805000009
+11     1924     2025-05-13   2026-11-10   44       1881     82       XS20261110001520,XS20261110001521
+14     47       2025-05-10   2026-09-17   0        47       0        BY20260917000008,BY20260731000007
+17     5        2025-08-05   2026-06-12   0        5        0        TD20260612000003,TD20260529000002
+34     229      2025-05-12   2026-11-09   2        227      10       JH20261109000172,JH20261027000171
+45     97       2025-06-06   2026-11-05   1        96       2        XT20261105000127,XT20261104000126
+91     1        2025-05-24   2025-05-24   0        1        0        RK20250626000001
+404    12       2025-07-22   2026-09-28   0        12       0        PX20260928000008,PX20260803000007
+406    7        2025-08-01   2026-10-27   0        0        0        1234625,25612000000089298787
+501    239      2025-05-13   2026-11-06   2        237      8        JC20261106000196,JC20261106000197
+502    175      2025-06-05   2026-10-28   0        175      2        HH20261028000160,HH20261027000159
+503    25       2026-01-27   2026-09-14   0        25       4        JZX20260914000037,JZX20260914000038
+511    32       2025-07-18   2026-11-10   1        31       6        JR20261110000027,JR20261106000026
+512    15       2025-08-07   2026-09-30   0        15       2        RH20260930000016,RH20260930000017
+
+==============================================================================
+C2 单据状态字段枚举
+==============================================================================
+  BillIndex.IFChecked    -> 0:56; 1:2765
+  BillIndex.RedWord      -> False:2705; True:116
+  BillIndex.draft        -> False:2771; True:50
+  OrderIndex.BillOver    -> 0:12; 1:1998
+  OrderIndex.checked     -> 0:8; 1:2002
+
+==============================================================================
+C3 仓库(Stock) 与 货主 枚举
+==============================================================================
+  Stock 列: Rec,typeId,parid,leveal,sonnum,soncount,FullName,Name,UserCode,Comment,deleted,flag,PYZJM,WBZJM,UID,StockUse,Counter,KLManageType,Updatetag,RowIndex,Type,isStop,BStorage,WholeType,posRec,defaultK
+    0 | 00000 | root | 0 | 3 | 3 |  |  |  |  | 0 | 0 |  |  | E83B2F58-864B-4116-ADC0- | 0 | 2 | 1 | 3866 | 00000 |   | 0 | None | 1 | 0 | False
+    2 | 99999 | 00000 | 1 | 0 | 0 | 不合格品仓库 | 不合格品仓库 | 99999 |  | 0 | 0 | BHGPCK | IWSKWY | C7A425BB-A67F-41C5-A51F- | 1 | 0 | 1 | 3866 | None |   | 0 |  | 0 | 0 | False
+    3 | 00002 | 00000 | 1 | 0 | 0 | 冷链库房 |  | 00001 |  | 0 | 0 | LLKF | UQOY | A7649C41-B500-4479-9917- | 0 | 0 | 1 | 3802 | 00001 |   | 0 | None | 0 | 0 | False
+    4 | 00003 | 00000 | 1 | 0 | 0 | 常温库房 |  | 00002 |  | 0 | 0 | CWKF | IIOY | B4B6A58E-2AC5-4DBB-BD9E- | 0 | 0 | 1 | 3807 | 00002 |   | 0 |  | 0 | 0 | False
+    5 | R0000300070 | 00000 | 1 | 0 | 0 | 借入_西安市红会医院 |  | R |  | 0 | 0 |  |  | 17FD05C3-574D-46CC-82AC- | 0 | 0 | 1 | 3866 | None | R | 0 |  | 0 | 0 | False
+    6 | R0000200076 | 00000 | 1 | 0 | 0 | 借入_西安美泽电子科技有限公司 |  | R |  | 0 | 0 |  |  | BAFDE8BC-A445-4C61-BD02- | 0 | 0 | 1 | 3866 | None | R | 0 |  | 0 | 0 | False
+    7 | R0000300137 | 00000 | 1 | 0 | 0 | 借入_陕西博世广通医疗健康管理有限公司 |  | R |  | 0 | 0 |  |  | F36C867A-B30B-46B4-B6E1- | 0 | 0 | 1 | 3866 | None | R | 0 |  | 0 | 0 | False
+    8 | J0000300009 | 00000 | 1 | 0 | 0 | 借出_中国人民解放军空军第九八六医院 |  | J |  | 0 | 0 |  |  | 862E174F-887C-45C4-B8EB- | 0 | 0 | 1 | 3866 | None | J | 0 |  | 0 | 0 | False
+    9 | J0000300070 | 00000 | 1 | 0 | 0 | 借出_西安市红会医院 |  | J |  | 0 | 0 |  |  | 3C59D1BE-2D70-4E64-838D- | 0 | 0 | 0 | 3868 | None | J | 0 |  | 0 | 0 | False
+    10 | J00004 | 00000 | 1 | 0 | 0 | 借出_陕西博轩商贸 |  | J |  | 0 | 0 |  |  | 1C6E3D1C-FDC3-4A9B-A974- | 0 | 0 | 0 | 3869 | None | J | 0 |  | 0 | 0 | False
+    11 | J0000300053 | 00000 | 1 | 0 | 0 | 借出_中国人民解放军空军军医大学第三附属医院（西 |  | J |  | 0 | 0 |  |  | 2E88B1D7-E810-465F-9568- | 0 | 0 | 0 | 3870 | None | J | 0 |  | 0 | 0 | False
+    12 | J00007 | 00000 | 1 | 0 | 0 | 借出_陕西省人民医院 |  | J |  | 0 | 0 |  |  | 3B9BC7D5-B3B8-48E0-B7EE- | 0 | 0 | 0 | 3871 | None | J | 0 |  | 0 | 0 | False
+    13 | J0000300059 | 00000 | 1 | 0 | 0 | 借出_西安交通大学医学院第一附属医院 |  | J |  | 0 | 0 |  |  | 80AD08BE-EF28-4B8C-8631- | 0 | 0 | 0 | 3872 | None | J | 0 |  | 0 | 0 | False
+    14 | J0000300013 | 00000 | 1 | 0 | 0 | 借出_西安市儿童医院 |  | J |  | 0 | 0 |  |  | 6FFDD6C8-EA05-47DC-8C32- | 0 | 0 | 0 | 3873 | None | J | 0 |  | 0 | 0 | False
+    15 | R0000300009 | 00000 | 1 | 0 | 0 | 借入_中国人民解放军空军第九八六医院 |  | R |  | 0 | 0 |  |  | A71B419A-B5E7-4DE8-8CBA- | 0 | 0 | 0 | 3874 | None | R | 0 |  | 0 | 0 | False
+    16 | J0000300006 | 00000 | 1 | 0 | 0 | 借出_陕西省森林工业职工医院 |  | J |  | 0 | 0 |  |  | FFF30A01-EFCF-49DE-B957- | 0 | 0 | 0 | 3875 | None | J | 0 |  | 0 | 0 | False
+    17 | J00014 | 00000 | 1 | 0 | 0 | 借出_陕西惠康程医疗科技有限公司 |  | J |  | 0 | 0 |  |  | 4AF589A3-6D3E-4CC2-A713- | 0 | 0 | 0 | 3876 | None | J | 0 |  | 0 | 0 | False
+    18 | J0000300045 | 00000 | 1 | 0 | 0 | 借出_陕西景年医疗器械有限公司 |  | J |  | 0 | 0 |  |  | 2AF926D6-3F3D-4821-A9FF- | 0 | 0 | 0 | 3877 | None | J | 0 |  | 0 | 0 | False
+    19 | R0000200024 | 00000 | 1 | 0 | 0 | 借入_陕西柏特医疗器械有限公司 |  | R |  | 0 | 0 |  |  | BCCD6DED-BAFA-4BB2-8286- | 0 | 0 | 0 | 3878 | None | R | 0 |  | 0 | 0 | False
+    20 | J0000200024 | 00000 | 1 | 0 | 0 | 借出_陕西柏特医疗器械有限公司 |  | J |  | 0 | 0 |  |  | 496EA40E-E8E0-4AC4-B72D- | 0 | 0 | 0 | 3879 | None | J | 0 |  | 0 | 0 | False
+    21 | J0000300004 | 00000 | 1 | 0 | 0 | 借出_中国人民解放军空军军医大学第一附属医院（西 |  | J |  | 0 | 0 |  |  | A0787E12-C559-4DD8-975B- | 0 | 0 | 0 | 3880 | None | J | 0 |  | 0 | 0 | False
+    22 | J00028 | 00000 | 1 | 0 | 0 | 借出_陕西西雅格商贸有限公司 |  | J |  | 0 | 0 |  |  | 2708545A-4920-43CB-8AF2- | 0 | 0 | 0 | 3881 | None | J | 0 |  | 0 | 0 | False
+    23 | J00030 | 00000 | 1 | 0 | 0 | 借出_北京新友众拓科技有限公司 |  | J |  | 0 | 0 |  |  | 849B8CAD-7049-404C-8B5C- | 0 | 0 | 0 | 3882 | None | J | 0 |  | 0 | 0 | False
+    24 | J00032 | 00000 | 1 | 0 | 0 | 借出_西安泛胜医学医学诊断吗试剂有限公司 |  | J |  | 0 | 0 |  |  | 7E5B2461-4FB4-484C-9CF7- | 0 | 0 | 0 | 3883 | None | J | 0 |  | 0 | 0 | False
+    25 | J0000300056 | 00000 | 1 | 0 | 0 | 借出_中国人民解放军空军军医大学第二附属医院（唐 |  | J |  | 0 | 0 |  |  | 03BB48CD-7001-48E7-A615- | 0 | 0 | 0 | 3884 | None | J | 0 |  | 0 | 0 | False
+    26 | R00033 | 00000 | 1 | 0 | 0 | 借入_西安泛胜医学诊断试剂有限公司 |  | R |  | 0 | 0 |  |  | A0CDA905-B22E-4185-9329- | 0 | 0 | 0 | 3885 | None | R | 0 |  | 0 | 0 | False
+    27 | J00036 | 00000 | 1 | 0 | 0 | 借出_陕西世健医疗器械有限公司 |  | J |  | 0 | 0 |  |  | 279F42E0-F1F5-454B-A08F- | 0 | 0 | 0 | 3886 | None | J | 0 |  | 0 | 0 | False
+    28 | J00037 | 00000 | 1 | 0 | 0 | 借出_四川嘉康鑫医疗器械有限公司 |  | J |  | 0 | 0 |  |  | 8A506D23-163C-4C13-BB23- | 0 | 0 | 0 | 3887 | None | J | 0 |  | 0 | 0 | False
+    29 | R00004 | 00000 | 1 | 0 | 0 | 借入_陕西博轩商贸 |  | R |  | 0 | 0 |  |  | 7F18273B-78BB-464C-9422- | 0 | 0 | 0 | 3888 | None | R | 0 |  | 0 | 0 | False
+    30 | J0000300072 | 00000 | 1 | 0 | 0 | 借出_铜川市人民医院-南 |  | J |  | 0 | 0 |  |  | 6721854B-00BB-4985-A6BA- | 0 | 0 | 0 | 3889 | None | J | 0 |  | 0 | 0 | False
+    31 | J0000300074 | 00000 | 1 | 0 | 0 | 借出_咸阳市第一人民医院 |  | J |  | 0 | 0 |  |  | 8F056DFC-1C57-406A-A481- | 0 | 0 | 0 | 3890 | None | J | 0 |  | 0 | 0 | False
+    32 | J0000300147 | 00000 | 1 | 0 | 0 | 借出_西安交通大学医学院第一附属医院（阎良区） |  | J |  | 0 | 0 |  |  | D77B8476-0227-4607-9D13- | 0 | 0 | 0 | 3891 | None | J | 0 |  | 0 | 0 | False
+    33 | J00041 | 00000 | 1 | 0 | 0 | 借出_王宏春 |  | J |  | 0 | 0 |  |  | 72870603-2DF3-4B39-A68F- | 0 | 0 | 0 | 3892 | None | J | 0 |  | 0 | 0 | False
+    34 | J0000200033 | 00000 | 1 | 0 | 0 | 借出_陕西盛泽九合医疗科技有限公司 |  | J |  | 0 | 0 |  |  | BCF3351E-D755-4360-9AEB- | 0 | 0 | 0 | 3893 | None | J | 0 |  | 0 | 0 | False
+    35 | R00036 | 00000 | 1 | 0 | 0 | 借入_陕西世健医疗器械有限公司 |  | R |  | 0 | 0 |  |  | E57DAE60-28D6-40D1-A8B5- | 0 | 0 | 0 | 3894 | None | R | 0 |  | 0 | 0 | False
+    36 | J00042 | 00000 | 1 | 0 | 0 | 借出_西安皓鼎生物科技有限公司 |  | J |  | 0 | 0 |  |  | C50812B5-A720-4865-B831- | 0 | 0 | 0 | 3895 | None | J | 0 |  | 0 | 0 | False
+    37 | J00043 | 00000 | 1 | 0 | 0 | 借出_刘亮 |  | J |  | 0 | 0 |  |  | ED3C5F42-0756-4270-BEFD- | 0 | 0 | 0 | 3896 | None | J | 0 |  | 0 | 0 | False
+    38 | J0000300067 | 00000 | 1 | 0 | 0 | 借出_陕西省中医医院 |  | J |  | 0 | 0 |  |  | 05516E0B-B96C-4E1B-A554- | 0 | 0 | 0 | 3897 | None | J | 0 |  | 0 | 0 | False
+    39 | R0000200009 | 00000 | 1 | 0 | 0 | 借入_卓尔奥医疗科技（上海）有限公司 |  | R |  | 0 | 0 |  |  | E875E45A-2151-4BE4-9413- | 0 | 0 | 0 | 3898 | None | R | 0 |  | 0 | 0 | False
+    40 | R0000300072 | 00000 | 1 | 0 | 0 | 借入_铜川市人民医院-南 |  | R |  | 0 | 0 |  |  | 362F3483-B936-4A83-841E- | 0 | 0 | 0 | 3899 | None | R | 0 |  | 0 | 0 | False
+    41 | J00049 | 00000 | 1 | 0 | 0 | 借出_兰州亚德信 |  | J |  | 0 | 0 |  |  | A3AF9FC7-9F15-4138-9A5B- | 0 | 0 | 0 | 3900 | None | J | 0 |  | 0 | 0 | False
+    42 | R00050 | 00000 | 1 | 0 | 0 | 借入_安杰 |  | R |  | 0 | 0 |  |  | 60CEAFC8-9EDA-4AA8-8F50- | 0 | 0 | 0 | 3901 | None | R | 0 |  | 0 | 0 | False
+    43 | J00051 | 00000 | 1 | 0 | 0 | 借出_甘肃荣诚医疗器械有限公司 |  | J |  | 0 | 0 |  |  | 07E18AFA-CD84-4E71-A789- | 0 | 0 | 0 | 3902 | None | J | 0 |  | 0 | 0 | False
+    44 | J0000300122 | 00000 | 1 | 0 | 0 | 借出_西安国际医学中心有限公司 |  | J |  | 0 | 0 |  |  | 89955BCD-4FB6-481E-8DCE- | 0 | 0 | 0 | 3903 | None | J | 0 |  | 0 | 0 | False
+    45 | J00039 | 00000 | 1 | 0 | 0 | 借出_王宏春 |  | J |  | 0 | 0 |  |  | 8CDED4E0-BF0F-40E8-8D06- | 0 | 0 | 0 | 3904 | None | J | 0 |  | 0 | 0 | False
+    46 | R00058 | 00000 | 1 | 0 | 0 | 借入_陕西景润智疗科技有限公司 |  | R |  | 0 | 0 |  |  | 6E0D0196-7664-4780-8C67- | 0 | 0 | 0 | 3905 | None | R | 0 |  | 0 | 0 | False
+    47 | R00062 | 00000 | 1 | 0 | 0 | 借入_陕西景润智疗科技有限公司 |  | R |  | 0 | 0 |  |  | CFC59EF8-1DF9-4F28-870D- | 0 | 0 | 0 | 3906 | None | R | 0 |  | 0 | 0 | False
+    48 | J00057 | 00000 | 1 | 0 | 0 | 借出_西安科因 |  | J |  | 0 | 0 |  |  | 4346F3BD-030A-484E-AFC8- | 0 | 0 | 0 | 3907 | None | J | 0 |  | 0 | 0 | False
+    49 | R00059 | 00000 | 1 | 0 | 0 | 借入_南京海唯特科技有限公司 |  | R |  | 0 | 0 |  |  | 95F20D84-DC00-4334-882E- | 0 | 0 | 0 | 3908 | None | R | 0 |  | 0 | 0 | False
+    50 | R00066 | 00000 | 1 | 0 | 0 | 借入_陕西天泓众合医疗科技有限公司 |  | R |  | 0 | 0 |  |  | 34239903-50BD-443D-82BA- | 0 | 0 | 0 | 3909 | None | R | 0 |  | 0 | 0 | False
+    51 | R0000300006 | 00000 | 1 | 0 | 0 | 借入_陕西省森林工业职工医院 |  | R |  | 0 | 0 |  |  | 2953BA53-9887-454F-90AC- | 0 | 0 | 0 | 3910 | None | R | 0 |  | 0 | 0 | False
+
+  --- GoodsStocks 中 KRec 实际分布（有库存的仓库）---
+    KRec=4      批次94    数量16850.100000
+    KRec=3      批次56    数量687.000000
+    KRec=8      批次10    数量15.000000 
+    KRec=11     批次5     数量13.000000 
+    KRec=9      批次12    数量12.000000 
+    KRec=50     批次2     数量9.000000  
+    KRec=46     批次3     数量8.000000  
+    KRec=10     批次1     数量8.000000  
+    KRec=49     批次1     数量8.000000  
+    KRec=48     批次2     数量6.000000  
+    KRec=51     批次4     数量5.000000  
+    KRec=16     批次2     数量4.000000  
+    KRec=5      批次3     数量3.000000  
+    KRec=25     批次2     数量2.000000  
+    KRec=29     批次1     数量2.000000  
+    KRec=45     批次2     数量2.000000  
+    KRec=12     批次1     数量1.000000  
+    KRec=32     批次1     数量1.000000  
+    KRec=40     批次1     数量1.000000  
+    KRec=7      批次1     数量1.000000  
+  GoodsStocks  货主类字段: 无
+  SaleBill     货主类字段: 无
+  BillIndex    货主类字段: 无
+
+==============================================================================
+C4 计量单位枚举
+==============================================================================
+  ptype 单位类列: Unit1,Unit2,UnitRate1,TinyUnit,unit3,unitrate2,UnitUDI
+    Unit1            -> 盒:27; 个:7; 支:6; 袋:3; 块:1; 片:1
+    Unit2            -> :45
+    UnitRate1        -> 1.0000:45
+    TinyUnit         -> :45
+    unit3            -> :45
+    unitrate2        -> 1.0000:45
+    UnitUDI          -> :45
+  --- SaleBill.unit 实际取值（2026-10）---
+    unit=1          行233    数量36894.000000
+
+==============================================================================
+C5 批次状态字段枚举（GoodsStocks）
+==============================================================================
+  GoodsStocks 全部列:
+    KRec,GRec,PRec,JobNumber,OutFactoryDate,ValidityPeriod,ProviderId,PtypeSource,StockUniqueid,JobCode,GermJobNumber,CheckReportNo,StopUse,Qty,TinyQty,Price,Total,GoodsOrder,intime,GoodsId,lastmaintainTime,Type,SNUniqueid,Registration,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    StopUse            -> 0:204
+    Qty                -> 46 个不同值 (示例 1.000000, 3.000000, 2.000000, 5.000000, 4.000000)
+    TinyQty            -> 0.000000:204
+
+==============================================================================
+C6 「销售明细批次」类中间关联表查找
+==============================================================================
+  含批号类字段的表共 123 个:
+    AdjustJobNumberBill            行数 24       批号列: OldJobNumber,NewJobNumber,OldGermJobNumber,NewGermJobNumber,OldLotCustom1,OldLotCustom2,OldLotCustom3,OldLotCustom4,OldLotCustom5,NewLotCustom1,NewLotCustom2,NewLotCustom3,NewLotCustom4,NewLotCustom5
+    AdjustPriceD                   行数 0        批号列: BatchStdPrice
+    AdPriceBill                    行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    AdPriceCommissionBill          行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    AfterSalesServiceRecord        行数 0        批号列: JobNumber
+    BillOutTable                   行数 101      批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    BuyBill                        行数 813      批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    CheckLocationAutoTable         行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    CheckLocationD                 行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    CheckLocationDTemp             行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    CheckLocationStatD             行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    CheckStockD                    行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    CheckStockStatD                行数 46       批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    CheckStockTable                行数 46       批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    CommissionBill                 行数 817      批号列: Jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    DisassembleBill                行数 0        批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    DraftBillTable                 行数 1        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    ExchangeBill                   行数 0        批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GoodsLocationsCheck            行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GoodsStocks                    行数 204      批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GoodsStocksMonth               行数 54       批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_BackBill                   行数 126      批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_CheckOutP                  行数 0        批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_G_AcceptSample             行数 0        批号列: Batchno,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_G_BadFeedbackReport        行数 0        批号列: Batchno
+    GSP_G_PMaintainInspectRec      行数 0        批号列: BatchNo,GermJobNumber
+    GSP_G_PMoveRec                 行数 0        批号列: BatchNo,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_G_SaleReplevy              行数 0        批号列: BatchNo,GermJobNumber
+    GSP_G_ZYMaintain               行数 0        批号列: GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_GJJLTZ                     行数 785      批号列: jobnumber,germjobnumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_InBill                     行数 914      批号列: Jobnumber,Jobnumber1,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_L_AfterSaleQlyTrace        行数 0        批号列: JobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_L_ChinaDrkChk              行数 0        批号列: jobnumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_L_ChinaDrkPartRecord       行数 0        批号列: PartJobNumber,MtJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_L_ImpConserveMed           行数 0        批号列: JobNumber
+    GSP_L_MaintainList             行数 0        批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_Lcb_CuiXiao                行数 0        批号列: BATCHCODE,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_Lcb_InjectionClearlyCheck  行数 0        批号列: BatchCode,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_Lcb_RejectReport           行数 0        批号列: BatchCode,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_LoseDetail                 行数 0        批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_N_NearSampleJobNumber      行数 0        批号列: JobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_N_QualityAccidentDeal      行数 0        批号列: JobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_N_QualityReport            行数 0        批号列: Jobnumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    GSP_N_QualityReportTemp        行数 0        批号列: Jobnumber
+    GSP_OutBill                    行数 4181     批号列: Jobnumber,Jobnumber1,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    gsp_TranGoods                  行数 0        批号列: jobnumber
+    GSP_Y_Acuuse                   行数 0        批号列: BatchCode
+    GSP_Y_QualityAccident          行数 0        批号列: batchcode
+    GSP_Y_Qualitydowith            行数 0        批号列: BatchCode
+    gsp_ypzldamx                   行数 0        批号列: GermJobNumber
+    GSP_Z_QualityCheckNotice       行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    gspz_pmaintain                 行数 0        批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    gspz_pmaintain_sgyhjl          行数 0        批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    gspz_precheck                  行数 26       批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    gspz_pstopsale                 行数 81       批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    HistoryJobCode                 行数 0        批号列: JobNumber
+    ImportBill                     行数 0        批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    IniGoodsStocks                 行数 54       批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    IniGoodsStocksBak              行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    IniGSBill                      行数 0        批号列: jobnumber,GermJobNumber
+    iniudiGoodsstocks              行数 0        批号列: JobNumber
+    InOutstocktable                行数 7085     批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    InOutStockTableTemp            行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    InvoiceBill                    行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    JGMList                        行数 0        批号列: JobNumber
+    LoanBACK                       行数 489      批号列: Jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    MoveBack_ptype                 行数 0        批号列: BatchStdPrice
+    MoveBill                       行数 22       批号列: Jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    MoveBillRule                   行数 0        批号列: Jobnumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    PosDataMx                      行数 0        批号列: JobNumber,JobNumber2,GermJobNumber,GermJobNumber2,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    PosMoveBill                    行数 0        批号列: Sourcejobnumber,jobnumber,GermJobNumber,SourceGermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    PosMoveBillBak                 行数 0        批号列: Sourcejobnumber,jobnumber,GermJobNumber,SourceGermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    PosMoveBillTemp                行数 0        批号列: Sourcejobnumber,jobnumber,GermJobNumber,SourceGermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    PriceDiffBill                  行数 0        批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    PriceDiffBillbak               行数 0        批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    PriceRecordTable               行数 0        批号列: BeForeBatchStdPrice,AfterBatchStdPrice,BeForeD_BatchPrice,AfterD_BatchPrice
+    PriceRecordTableTemp           行数 0        批号列: BeForeBatchStdPrice,AfterBatchStdPrice,BeForeD_BatchPrice,AfterD_BatchPrice
+    ptype                          行数 203      批号列: BatchStdPrice
+    PtypeModify                    行数 0        批号列: BatchStdPrice
+    PtypeTemp                      行数 0        批号列: BatchStdPrice
+    ptypeUDI                       行数 0        批号列: IsContainJobNumber
+    QualityTrack                   行数 0        批号列: JobNumber
+    QualityTrackDetail             行数 0        批号列: JobNumber
+    QXPackageBackMx                行数 0        批号列: Jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    QXPackageCheck                 行数 0        批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    QXPackageLoandMx               行数 0        批号列: jobnumber,GermJobNumber,Loandjobnumber,LoandGermJobNumber
+    QXPackageMx                    行数 0        批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    RealTimeDraft                  行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    ReplGoodsStocks                行数 848      批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    RetailBill                     行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    RetailBillbak                  行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    RetailBillTmp                  行数 0        批号列: JobNumber,GermJobNumber
+    retailDraftBill                行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    ROtherMxBill                   行数 0        批号列: Jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    SaleBill                       行数 4667     批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    SendBill                       行数 0        批号列: Sourcejobnumber,jobnumber,GermJobNumber,SourceGermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    SendBillBak                    行数 0        批号列: Sourcejobnumber,jobnumber,GermJobNumber,SourceGermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    SNChangeList                   行数 0        批号列: OldJobNumber,OldGermJobNumber,NewJobNumber,NewGermJobNumber
+    SNCheckStock                   行数 0        批号列: JobNumber,GermJobNumber
+    SNInout                        行数 0        批号列: JobNumber
+    SNList                         行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    SNListIni                      行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    SNListMonth                    行数 0        批号列: JobNumber,GermJobNumber
+    SNListTemp                     行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    StockBill                      行数 144      批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    StockOutCheckMX                行数 0        批号列: jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    StopGoodsStocks                行数 54       批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    t_ModifyPriceMX                行数 0        批号列: jobnumber,GermJobNumber
+    udiGoodsstocks                 行数 0        批号列: JobNumber
+    UDIPackCode                    行数 0        批号列: JobNumber
+    VipChangeDetail                行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    VipChangeDetailBak             行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    VipChangeDetailConnect         行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    VipChangeDetailRemote          行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    WEB_T_Billmx                   行数 0        批号列: jobnumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    WMS_T_CheckBill                行数 0        批号列: Jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    WMS_T_ModiyfJobnuberTmp        行数 0        批号列: Jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    WMS_T_NeedPickList             行数 0        批号列: Jobnumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    WMS_T_PickBill                 行数 0        批号列: Jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    WMS_T_PickBillChangeQtyInfo    行数 0        批号列: JobNumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    WMS_T_PickingInfo              行数 0        批号列: Jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    WMS_T_PutawayBill              行数 0        批号列: Jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+    WMS_T_putawayInfo              行数 0        批号列: Jobnumber,GermJobNumber,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+
+  --- SaleBill 是否存在子表（按 BillID+行号 关联的批次表）---
+    SaleBillBatch      不存在
+    SaleBillSN         不存在
+    BillBatch          不存在
+    SaleBatch          不存在
+    BillDetailBatch    不存在
+
+==============================================================================
+C7 批号非空率 / 批号命中率（2026-10 销售）
+==============================================================================
+  总行 215，批号非空 210，非空率 97.67%；商品 57 个，医院 19 家
+  2026-10      行215    批号非空率 97.67%
+  2026-07~09   行799    批号非空率 94.37%
+  近12月         行3053   批号非空率 95.48%
+
+  --- 批次级匹配率（2026-10 销售批号 ∩ 当前批次库存）---
+  销售批次组合 82，可匹配当前库存 44，未匹配 38，命中率 53.66%

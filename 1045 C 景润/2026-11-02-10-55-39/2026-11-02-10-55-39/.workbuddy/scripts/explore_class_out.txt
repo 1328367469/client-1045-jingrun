@@ -1,0 +1,146 @@
+=== MD2025 PTYPECLASSINFO (15行) ===
+   (1, '中药材', 1)
+   (2, '中药饮片', 1)
+   (3, '中成药', 2)
+   (4, '化学原料药', 3)
+   (5, '化学药制剂', 3)
+   (6, '抗生素', 3)
+   (7, '生化药品', 3)
+   (8, '放射性药品', 3)
+   (9, '生物制品', 3)
+   (10, '诊断药品', 3)
+   (11, 'Ⅰ类医疗器械', 4)
+   (12, 'Ⅱ类医疗器械', 4)
+   (13, 'Ⅲ类医疗器械', 4)
+   (14, '一类精神药品', 3)
+   (15, '二类精神药品', 3)
+=== JRZL PTYPECLASSINFO (15行) ===
+   (1, '中药材', 1)
+   (2, '中药饮片', 1)
+   (3, '中成药', 2)
+   (4, '化学原料药', 3)
+   (5, '化学药制剂', 3)
+   (6, '抗生素', 3)
+   (7, '生化药品', 3)
+   (8, '放射性药品', 3)
+   (9, '生物制品', 3)
+   (10, '诊断药品', 3)
+   (11, 'Ⅰ类医疗器械', 4)
+   (12, 'Ⅱ类医疗器械', 4)
+   (13, 'Ⅲ类医疗器械', 4)
+   (14, '一类精神药品', 3)
+   (15, '二类精神药品', 3)
+=== JRHY PTYPECLASSINFO (15行) ===
+   (1, '中药材', 1)
+   (2, '中药饮片', 1)
+   (3, '中成药', 2)
+   (4, '化学原料药', 3)
+   (5, '化学药制剂', 3)
+   (6, '抗生素', 3)
+   (7, '生化药品', 3)
+   (8, '放射性药品', 3)
+   (9, '生物制品', 3)
+   (10, '诊断药品', 3)
+   (11, 'Ⅰ类医疗器械', 4)
+   (12, 'Ⅱ类医疗器械', 4)
+   (13, 'Ⅲ类医疗器械', 4)
+   (14, '一类精神药品', 3)
+   (15, '二类精神药品', 3)
+=== THZH PTYPECLASSINFO (15行) ===
+   (1, '中药材', 1)
+   (2, '中药饮片', 1)
+   (3, '中成药', 2)
+   (4, '化学原料药', 3)
+   (5, '化学药制剂', 3)
+   (6, '抗生素', 3)
+   (7, '生化药品', 3)
+   (8, '放射性药品', 3)
+   (9, '生物制品', 3)
+   (10, '诊断药品', 3)
+   (11, 'Ⅰ类医疗器械', 4)
+   (12, 'Ⅱ类医疗器械', 4)
+   (13, 'Ⅲ类医疗器械', 4)
+   (14, '一类精神药品', 3)
+   (15, '二类精神药品', 3)
+
+=== MD2025 ptype 分类字段样例 ===
+  classid=-1 classify='' type=''  
+  classid=0 classify='' type='' 01 丹麦雷度米特医疗设备有限公司耗材
+  classid=0 classify='' type='' 0101 全自动荧光免疫分析仪耗材
+  classid=0 classify='' type='' 01010001 肌钙蛋白I测试卡
+  classid=0 classify='' type='' 01010002 肌酸激酶MB同工酶测试卡
+  classid=0 classify='' type='' 01010003 肌红蛋白测试卡
+  classid=0 classify='' type='' 01010004 D-二聚体测试卡（时间分辨免疫荧光法）
+  classid=0 classify='' type='' 01010005 氨基末端B型脑钠肽前体测试卡（时间分辨免疫荧光法）
+  classid=0 classify='' type='' 01010006 C反应蛋白测试卡
+  classid=0 classify='' type='' 01010007 肌钙蛋白T测试卡
+
+=== MD2025 ptype PtypeClassid 分布 ===
+  classid=-1 -> 1 个商品
+  classid=0 -> 152 个商品
+  classid=3 -> 1 个商品
+
+=== GoodsStocks 字段 ===
+  KRec                   ctID
+  GRec                   ctID
+  PRec                   ctID
+  JobNumber              ctShortStr
+  OutFactoryDate         datetime
+  ValidityPeriod         datetime
+  ProviderId             ctID
+  PtypeSource            tinyint
+  StockUniqueid          ctUID
+  JobCode                ctMidStr
+  GermJobNumber          ctShortStr
+  CheckReportNo          ctShortStr
+  StopUse                tinyint
+  Qty                    ctQty
+  TinyQty                ctQty
+  Price                  ctPrice
+  Total                  ctTotal
+  GoodsOrder             ctInt
+  intime                 ctDate
+  GoodsId                ctID
+  lastmaintainTime       ctDate
+  Type                   char
+  SNUniqueid             ctUID
+  Registration           varchar
+  LotCustom1             ctShortStr
+  LotCustom2             ctShortStr
+  LotCustom3             ctQty
+  LotCustom4             ctQty
+  LotCustom5             ctDate
+
+=== SNList 字段 ===
+  ID                     ctID
+  SN                     ctMidStr
+  Prec                   ctID
+  Status                 ctInt
+  FirstInID              ctID
+  LastOutID              ctID
+  JobNumber              ctShortStr
+  GermJobNumber          ctShortStr
+  OutFactoryDate         datetime
+  ValidityPeriod         datetime
+  KRec                   ctID
+  GRec                   ctID
+  Comment                ctComment
+  BRec                   ctID
+  StockUniqueid          ctUID
+  JobCode                ctMidStr
+  CheckReportNo          ctShortStr
+  PtypeSource            tinyint
+  StopUse                tinyint
+  Price                  ctPrice
+  Registration           varchar
+  LotCustom1             ctShortStr
+  LotCustom2             ctShortStr
+  LotCustom3             ctQty
+  LotCustom4             ctQty
+  LotCustom5             ctDate
+  krec2                  ctID
+  iniimporttag           ctbit
+  SNUniqueid             ctUID
+  krecR                  ctID
+  StatusR                ctInt
+  SNUniqueidR            ctUID

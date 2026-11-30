@@ -1,0 +1,397 @@
+==============================================================================
+D1 单据类型字典表查找（把 BillType 数字映射成中文含义）
+==============================================================================
+  Querybilltype                        行数 885  列: id,billtype,modeid,memo
+  BillType                             行数 145  列: billtype,Version,billName,orderNo,UpdateTag,TableName,parid
+  pzBillType                           行数 58  列: BillType,BillName,IfUse,Version
+  BillTypeGSP                          行数 48  列: billtype,Version,billName,orderNo,UpdateTag,TableName,GSPID
+  YnuVip_Dictionary                    行数 1  列: ID,SubName,SubValue,Comment,DoDate
+
+  [%Module%] SaleModulebill                     行数 0
+  [%Module%] SaleModulebillindex                行数 0
+  [%Menu%] menuinfo                           行数 1023
+  [%Menu%] xw_SelfMenu                        行数 0
+  [%Menu%] xwc_SysMenu                        行数 0
+  [%Menu%] custommenuinfo                     行数 0
+
+==============================================================================
+D2 期初 / 期末库存
+==============================================================================
+  IniGoodsStocks                 行数 54       列: PRec,KRec,GRec,JobNumber,OutFactoryDate,ValidityPeriod,StockUniqueId,JobCode,GermJobNumber,CheckReportNo,ProviderId,PtypeSource,Qty,TinyQty
+  IniGoodsStocksBak              行数 0        列: PRec,KRec,GRec,JobNumber,OutFactoryDate,ValidityPeriod,StockUniqueId,JobCode,GermJobNumber,CheckReportNo,ProviderId,PtypeSource,Qty,TinyQty
+  IniGSBill                      行数 0        列: BillID,ord,PRec,KRec,GRec,Qty,Price,total,jobnumber,OutFactoryDate,ValidityPeriod,JobCode,GermJobNumber,CheckReportNo
+  IniGSIndex                     行数 0        列: BillID,billdate,billcode,billtype,flag,BRec,ERec,KRec,BRec2,BillE,draft,totalqty,totalmoney,AuditingDate
+  iniudiGoodsstocks              行数 0        列: prec,krec,udi,JobNumber,OutFactoryDate,ValidityPeriod,StockUniqueid,createtime,SNUniqueid,ProviderId,price,PtypeSource
+  RetailPosIni                   行数 0        列: BillID,BillDate,ERec,POSID,IniPosTotal,PosTotal,HandID,HandDate,machineID
+  SNListIni                      行数 0        列: ID,SN,Prec,Status,FirstInID,LastOutID,JobNumber,GermJobNumber,OutFactoryDate,ValidityPeriod,KRec,GRec,BRec,StockUniqueid
+  vipCardServiceIni              行数 0        列: id,VipCardid,pRec,Total,oncePrice,gainTimes,buyTimes,consumeTimes,invalidTimes,remainTimes,ValidityPeriod
+  gpPosIniRecord                 行数 0        列: Id,PosId,IniFlag,Deleted
+  GSP_G_PMaintainInspectRec      行数 0        列: NO,pTypeid,pFullName,Area,Standard,BatchNo,PermitNo,Unit,ValidDate,Stock,kTypeid,kFullName,pSeat,StopSell
+  GSP_G_PMaintainInspectRecNdx   行数 0        列: NO,dtDate,CodeNo,Memo,BillDate
+  gspz_pmaintainidx              行数 0        列: orderno,number,memo,maintain_man,ifCheck,BillDate,jcyfbz,planid
+  IniGoodsStocks                 行数 54       列: PRec,KRec,GRec,JobNumber,OutFactoryDate,ValidityPeriod,StockUniqueId,JobCode,GermJobNumber,CheckReportNo,ProviderId,PtypeSource,Qty,TinyQty
+  IniGoodsStocksBak              行数 0        列: PRec,KRec,GRec,JobNumber,OutFactoryDate,ValidityPeriod,StockUniqueId,JobCode,GermJobNumber,CheckReportNo,ProviderId,PtypeSource,Qty,TinyQty
+  IniGSBill                      行数 0        列: BillID,ord,PRec,KRec,GRec,Qty,Price,total,jobnumber,OutFactoryDate,ValidityPeriod,JobCode,GermJobNumber,CheckReportNo
+  IniGSIndex                     行数 0        列: BillID,billdate,billcode,billtype,flag,BRec,ERec,KRec,BRec2,BillE,draft,totalqty,totalmoney,AuditingDate
+  iniudiGoodsstocks              行数 0        列: prec,krec,udi,JobNumber,OutFactoryDate,ValidityPeriod,StockUniqueid,createtime,SNUniqueid,ProviderId,price,PtypeSource
+  RetailPosIni                   行数 0        列: BillID,BillDate,ERec,POSID,IniPosTotal,PosTotal,HandID,HandDate,machineID
+  SNListIni                      行数 0        列: ID,SN,Prec,Status,FirstInID,LastOutID,JobNumber,GermJobNumber,OutFactoryDate,ValidityPeriod,KRec,GRec,BRec,StockUniqueid
+  vipCardServiceIni              行数 0        列: id,VipCardid,pRec,Total,oncePrice,gainTimes,buyTimes,consumeTimes,invalidTimes,remainTimes,ValidityPeriod
+  gpPosIniRecord                 行数 0        列: Id,PosId,IniFlag,Deleted
+  GSP_G_PMaintainInspectRec      行数 0        列: NO,pTypeid,pFullName,Area,Standard,BatchNo,PermitNo,Unit,ValidDate,Stock,kTypeid,kFullName,pSeat,StopSell
+  GSP_G_PMaintainInspectRecNdx   行数 0        列: NO,dtDate,CodeNo,Memo,BillDate
+  gspz_pmaintainidx              行数 0        列: orderno,number,memo,maintain_man,ifCheck,BillDate,jcyfbz,planid
+
+==============================================================================
+D3 现存量快照 / 快照时间戳
+==============================================================================
+  → GoodsStocks 是否有时间戳列（快照日能力）:
+      OutFactoryDate
+      intime
+      lastmaintainTime
+
+==============================================================================
+D4 出入库单据流水表盘点（采购/退货/调拨/报损/盘盈亏/领用）
+==============================================================================
+  --- 模式 %Buy% ---
+    BuyBill                      行数 813      列数 54
+    TrackBuyPrice                行数 138      列数 10
+    GoodsBuyTZPerCheck           行数 0        列数 8
+    GSP_Y_BuyerComplainCard      行数 0        列数 24
+    RetailBuyer                  行数 0        列数 14
+  --- 模式 %Sale% ---
+    SaleBill                     行数 4667     列数 59
+    TrackSalePrice               行数 249      列数 9
+    gspz_pstopsale               行数 81       列数 48
+    RetailSaleTjTime             行数 1        列数 4
+    PtypeSaleLimitNum            行数 0        列数 6
+    PtypeSaleLimitNumSet         行数 0        列数 11
+    PtypeSaleLimitNumSetTemp     行数 0        列数 9
+    AfterSalesServiceRecord      行数 0        列数 15
+  --- 模式 %Retail% ---
+    RetailSaleTjTime             行数 1        列数 4
+    RetailSendShopCard           行数 0        列数 10
+    RetailSendShopCardTemp       行数 0        列数 5
+    RetailTrack                  行数 0        列数 5
+    SaleRetailLink               行数 0        列数 3
+    RetailAtypeSeting            行数 0        列数 6
+    RetailBill                   行数 0        列数 62
+    RetailBillbak                行数 0        列数 58
+  --- 模式 %Send% ---
+    WMS_T_SendLineBType          行数 71       列数 3
+    WMS_T_SendLine               行数 1        列数 11
+    xf_SendSet                   行数 0        列数 4
+    PromotionbillSend            行数 0        列数 8
+    promotionbillSendBak         行数 0        列数 8
+    RetailSendShopCard           行数 0        列数 10
+    RetailSendShopCardTemp       行数 0        列数 5
+    SendBill                     行数 0        列数 51
+  --- 模式 %Move% ---
+    MoveBill                     行数 22       列数 38
+    MovebaseTimeC                行数 4        列数 2
+    MovebaseTimeP                行数 0        列数 2
+    MoveBasicDetail              行数 0        列数 8
+    MoveBasicMaster              行数 0        列数 3
+    Gsp_F_Infomove               行数 0        列数 25
+    GSP_G_PMoveRec               行数 0        列数 37
+    GSP_G_PMoveRecNdx            行数 0        列数 8
+  --- 模式 %Check% ---
+    Xw_OperLogCheck              行数 102      列数 2
+    CheckStockStatD              行数 46       列数 29
+    CheckStockTable              行数 46       列数 33
+    KindOFQlyCheckList           行数 31       列数 12
+    gspz_precheck                行数 26       列数 42
+    GSP_CheckCustomSet           行数 25       列数 9
+    QuanlityCheckPj              行数 16       列数 5
+    CheckDataFields              行数 13       列数 5
+  --- 模式 %Gather% ---
+    gatheringBill                行数 0        列数 4
+  --- 模式 %Other% ---
+    billindexOtherInfo           行数 229      列数 24
+    conFieldSetOther             行数 13       列数 13
+    COtherBillindex              行数 0        列数 18
+    COtherBillindexBak           行数 0        列数 19
+    COtherMxBill                 行数 0        列数 13
+    COtherMxBillBak              行数 0        列数 13
+    ROtherBillIndex              行数 0        列数 35
+    ROtherMxBill                 行数 0        列数 26
+  --- 模式 %Use% ---
+    UseAction                    行数 141      列数 5
+    GoodsUserList                行数 118      列数 2
+    loginuser                    行数 12       列数 12
+    UserGroup                    行数 1        列数 8
+    UserGroupManage              行数 1        列数 2
+    UserRight                    行数 0        列数 5
+    UserRightRec                 行数 0        列数 3
+    UserRightTemp                行数 0        列数 5
+  --- 模式 %Out% ---
+    InOutstocktable              行数 7085     列数 46
+    GSP_OutBill                  行数 4181     列数 64
+    BillOutTable                 行数 101      列数 22
+    GSP_CheckOutP                行数 0        列数 39
+    AutoOutStockTime             行数 0        列数 3
+    InOutStockTableTemp          行数 0        列数 47
+    OutofStock                   行数 0        列数 4
+    SNInout                      行数 0        列数 16
+  --- 模式 %In% ---
+    InOutstocktable              行数 7085     列数 46
+    BillIndex                    行数 2821     列数 56
+    BillPayInfo                  行数 2284     列数 4
+    OrderIndex                   行数 2010     列数 33
+    conBaseInfoSet               行数 1275     列数 23
+    menuinfo                     行数 1023     列数 15
+    GSP_InBill                   行数 914      列数 120
+    conQueryInfoList             行数 633      列数 16
+
+  --- 各单据明细表实际数据时间跨度（经 BillIndex 关联）---
+    SaleBill       明细行4667     关联单据4667     2025-05-13 ~ 2026-11-10
+    BuyBill        明细行813      关联单据813      2025-05-12 ~ 2026-11-09
+    RetailBill     明细行0        关联单据0        None ~ None
+    SendBill       明细行0        关联单据0        None ~ None
+    MoveBill       明细行22       关联单据22       2025-08-05 ~ 2026-06-12
+
+==============================================================================
+D5 过期批次 / 冻结批次
+==============================================================================
+  有库存批次 204，已过期 37，效期为空 59
+  冻结相关列: StopUse
+  仓库档案:
+    Rec=0 UserCode= Name=''
+    Rec=3 UserCode=00001 Name=''
+    Rec=4 UserCode=00002 Name=''
+    Rec=2 UserCode=99999 Name='不合格品仓库'
+    Rec=20 UserCode=J Name=''
+    Rec=34 UserCode=J Name=''
+    Rec=21 UserCode=J Name=''
+    Rec=16 UserCode=J Name=''
+    Rec=8 UserCode=J Name=''
+    Rec=14 UserCode=J Name=''
+    Rec=18 UserCode=J Name=''
+    Rec=11 UserCode=J Name=''
+    Rec=25 UserCode=J Name=''
+    Rec=13 UserCode=J Name=''
+    Rec=38 UserCode=J Name=''
+    Rec=9 UserCode=J Name=''
+    Rec=30 UserCode=J Name=''
+    Rec=31 UserCode=J Name=''
+    Rec=44 UserCode=J Name=''
+    Rec=32 UserCode=J Name=''
+    Rec=10 UserCode=J Name=''
+    Rec=12 UserCode=J Name=''
+    Rec=17 UserCode=J Name=''
+    Rec=22 UserCode=J Name=''
+    Rec=23 UserCode=J Name=''
+    Rec=24 UserCode=J Name=''
+    Rec=27 UserCode=J Name=''
+    Rec=28 UserCode=J Name=''
+    Rec=45 UserCode=J Name=''
+    Rec=33 UserCode=J Name=''
+    Rec=36 UserCode=J Name=''
+    Rec=37 UserCode=J Name=''
+    Rec=41 UserCode=J Name=''
+    Rec=43 UserCode=J Name=''
+    Rec=48 UserCode=J Name=''
+    Rec=39 UserCode=R Name=''
+    Rec=19 UserCode=R Name=''
+    Rec=6 UserCode=R Name=''
+    Rec=51 UserCode=R Name=''
+    Rec=15 UserCode=R Name=''
+    Rec=5 UserCode=R Name=''
+    Rec=40 UserCode=R Name=''
+    Rec=7 UserCode=R Name=''
+    Rec=29 UserCode=R Name=''
+    Rec=26 UserCode=R Name=''
+    Rec=35 UserCode=R Name=''
+    Rec=42 UserCode=R Name=''
+    Rec=46 UserCode=R Name=''
+    Rec=49 UserCode=R Name=''
+    Rec=47 UserCode=R Name=''
+    Rec=50 UserCode=R Name=''
+  GoodsStocks 按仓库分布:
+    KRec=3 批次=56 数量=687.000000
+    KRec=4 批次=94 数量=16850.100000
+    KRec=5 批次=3 数量=3.000000
+    KRec=7 批次=1 数量=1.000000
+    KRec=8 批次=10 数量=15.000000
+    KRec=9 批次=12 数量=12.000000
+    KRec=10 批次=1 数量=8.000000
+    KRec=11 批次=5 数量=13.000000
+    KRec=12 批次=1 数量=1.000000
+    KRec=16 批次=2 数量=4.000000
+    KRec=25 批次=2 数量=2.000000
+    KRec=29 批次=1 数量=2.000000
+    KRec=32 批次=1 数量=1.000000
+    KRec=40 批次=1 数量=1.000000
+    KRec=45 批次=2 数量=2.000000
+    KRec=46 批次=3 数量=8.000000
+    KRec=48 批次=2 数量=6.000000
+    KRec=49 批次=1 数量=8.000000
+    KRec=50 批次=2 数量=9.000000
+    KRec=51 批次=4 数量=5.000000
+
+==============================================================================
+D6 商品—医院供货授权目录
+==============================================================================
+  GSP_N_CsLicense                  行数 0        列: ID,FullName,UserCode,csaddress,cszs,jyfs,fzjg,ValidityPeriod,ProvideDate
+  WsAdmitLicense                   行数 0        列: ID,UnitName,AdmitLicenceNO,AdmitDate,Principal,RegAddress,FacAddress,FacWay,FacProject,FacType,BeginDate,EndDate,Provider
+  GSP_OutBill                      行数 4181     列: BillID,Billtype,BillCode,BillDate,PRec,Jobnumber,Jobnumber1,OutFactoryDate,Qty,OutQty,Price,TotalMoney,BRec,OutDate
+  GSP_InBill                       行数 914      列: BillID,Billtype,BillDate,PRec,Jobnumber,Jobnumber1,OutFactoryDate,ValidityPeriod,BeforeCheckQty,EligibleQty,UnqualifiedQty,Price,TotalMoney,BRec
+  GSP_GJJLTZ                       行数 785      列: BillID,BillCode,Prec,krec,grec,jobnumber,CheckReportno,germjobnumber,jobcode,validityperiod,outfactorydate,BRec,Unit,UnitRate
+  GSP_BackBill                     行数 126      列: BillID,Ord,PRec,jobnumber,ValidityPeriod,OutFactoryDate,qty,price,Total,unitIndex,UnitRate,memo,Costprice,ProviderId
+  GSP_BackBillIndex                行数 91       列: BillID,BRec,ERec,CheckEId,BillE,BillDate,Billcode,billtype,totalmoney,totalqty,comment,gspid,SourceBillCode,QualityStatus
+  gspz_pstopsale                   行数 81       列: number,ptypeid,pfullname,standard,produce,unit,qty,jobnumber,checkresult,deal,notifyno,notifydate,dateno,address
+  BillTypeGSP                      行数 48       列: billtype,Version,billName,orderNo,UpdateTag,TableName,GSPID
+  gspz_precheck                    行数 26       列: number,ptypeid,pfullname,standard,produce,jobnumber,qty,address,factorydate,quality,keeppeople,keepdate,recheckresult,department
+  GSP_CheckCustomSet               行数 25       列: ModuleId,ModuleName,CheckIndex,CheckName,CheckDisplayName,CommentTitle,CommentDisplayTitle,Flag,IsShow
+  GSP_SysNumber                    行数 5        列: No,SubName,SubValue,Memo
+  gsp_YhPlanSet                    行数 3        列: ID,yhpc,yhdate,yhRate,Coment
+  gsp_ypzldaidx                    行数 0        列: bh,ptypeid,fullname,name,type,pinyincode,standard,UsefulLifeMonth,zlbz,PermitNo,StorageCondition,Area,GMPzsh,producexkz
+  gsp_ypzldamx                     行数 0        列: orderid,jhdate,ptypeid,cpph,jhsl,zlzk,yyfx,clcs,bz,GermJobNumber,ValidityPeriod,CheckReportNo
+  gsp_YswdRecord                   行数 0        列: BillID,Code,Times,Temperature,Humidity
+  GSP_Z_QualityCheckNotice         行数 0        列: BillID,BillCode,BillDate,PRec,JobNumber,Qty,CheckQty,NormalQty,ADDRESS,Factorydate,Quality,QualityChecker,QualityDate,Checkresult
+  GSPGMPTabel                      行数 0        列: ID,UserCode,FullName,Aderss,Rzfw,Fzjg,FzDate,ValidityPeriod
+  gspz_bhgypclhz                   行数 0        列: ORDERID,BH,TJSartRQ,TJEndRQ,jyzpc,bhgzpc,BHGBL,BHGBZZLS,BHGBZZLJE,BHGWGZLS,BHGWGZLJE,BHGNZZLS,BHGNZZLJE,NBGLS
+  gspz_pmaintain                   行数 0        列: date,ptypeid,pfullname,standard,qty,produce,jobnumber,factorydate,address,wanguan,chuliyijian,memo,orderno,number
+  gspz_pmaintain_sgyhjl            行数 0        列: GoodsId,ptypeID,jobnumber,outfactoryDate,Qty,ValidityPeriod,intime,lastmaintainTime,FullName,Standard,PFullName,Area,Unit,type
+  gspz_pmaintain_StockList         行数 0        列: YhID,KRec,Comment
+  gspz_pmaintain_zdyhtimeset       行数 0        列: yhsjd,ifyh,xh,isauto,id,yhlogid,posid
+  gspz_pmaintainidx                行数 0        列: orderno,number,memo,maintain_man,ifCheck,BillDate,jcyfbz,planid
+  gspz_yhjhset                     行数 0        列: SetID,yhcs,isauto,plandate,planday,pxzd,yhBeginDate
+  gspz_yhjhset_stock               行数 0        列: SetID,KRec
+  GSP_ReceiptManager               行数 0        列: BillID,STATUS,Checker,CheckDate,StopDate,Relieve,Reliever,RelieveDate,Comment
+  gsp_SaleBackInfo                 行数 0        列: BillID,SaleBackBy1,SaleBackBy2,SaleBackBy3,SaleBackBy4,SaleBackBy5,SaleBackBy6
+  gsp_t_billPtypeDZJG              行数 0        列: billid,prec,DZJGCode,Ord,flag,Unit
+  gsp_TranGoods                    行数 0        列: Rectg,SourceID,Precid,jobnumber,OutFactoryDate,ValidityPeriod,tgqty
+  GSP_TransAgreement               行数 0        列: BillID,AgreementNO,Trans_DW,Trans_DWLinker,SignDate,ValidDate,Signer,Comment,UniqueID
+  GSP_ValidityService              行数 0        列: ID,BillCode,BillDate,PRec,JobCode,Qty,Buyer,BuyDate,Validity,Tel,SERVICE,BillE,ifCheck
+  gsp_w_jkjc                       行数 0        列: orderid,date,number,djno,etypeid,efullname,esex,eAge,xgw,jcnd,jkzq,dlsj,comment,BillDate
+  gsp_w_spjyspb                    行数 0        列: orderid,number,date,usercode,ptypeid,pfullname,stand,tbbm,scqy,sjzg,spqk,pzwh,zlbz,zxgg
+  GSP_WTTransitRecord              行数 0        列: BillID,SendDate,SendAddr,BRec,AcceptAddr,BillCode,PackQty,TransWeway,WtEName,Carrier,CarNo,Driver,UniqueID,flag
+  GSP_Y_Acuuse                     行数 0        列: id,ComeDate,RecNo,ComName,CommonName,Type,Spec,BatchCode,PeriodOfVali,Number,MadeFactory,AName,Aunit,AAdreess
+  GSP_Y_BuyerComplainCard          行数 0        列: RecNo,WhoComplained,WhoComplain,Age,sex,Phone,Address,ComplainContent,WhoSettle,ComeDate,HowSettle,WhoAnswerfor,SettleDate,QaulityDepartment
+  GSP_Y_MeasureHistoryDetail       行数 0        列: BillNo,Flag,Date,RecNumber,CheckCase,Conclusion,Employee,orderid
+  GSP_Y_MeasureHistoryIndex        行数 0        列: BillNo,FullName,Unit,UnitName,UseDept,MadeFactory,MesaureNo,Type,MesureArea,SubValue,NicetyLeavel,Cycle,Date,Employee
+  GSP_Y_QualityAccident            行数 0        列: id,commonname,type,ComName,spec,ComfirmCode,brand,MadeFactory,batchcode,PrivideFactory,Number,PlaceWhere,Placedate,AccidentStatus
+  GSP_Y_Qualitydowith              行数 0        列: id,RecNo,WhoBuy,DateAndNo,CommonName,ComName,Spec,Number,Unit,BatchCode,MadeFactory,QualityStatus,QWho,Qdate
+  GSP_Y_QualityQueryRecord         行数 0        列: id,RecNo,adate,QueryUnit,FileNo,QueryContent,ACheck,Result,Who,Remark,WhoRecord
+  GSP_Y_Receive                    行数 0        列: id,RecNo,ComeDate,AName,Phone,AType,PostalCode,AAdress,AContent,AWho,ADate,Dowith,dWho,dDate
+  GSP_Y_receiveDetail              行数 0        列: id,MainID,ComName,CommonName,type,spec,number,Buydate
+  GSP_Y_SNLIST                     行数 0        列: id,sn
+  GSP_CheckOutP                    行数 0        列: BillNumberID,btypeid,bfullname,dtdate,BillCode,ptypeid,pfullname,standard,unit,qty,Area,jobnumber,EName,memo
+  Gsp_F_Infomove                   行数 0        列: ORDERID,NUMBER,LEVEAL,SENDDATE,SENDDARPARTMENTID,SENDDARPARTMENTNAME,SENDETYPEID,SENDEFULLNAME,SENDINFO,MOVEINDATE,MOVEOUTDATE,MOVEDARPARTMENTID,MOVEDARPARTMENTNAME,MOVEETYPEID
+  GSP_G_AcceptSample               行数 0        列: no,pTypeid,btypeId,bFullName,Batchno,TotalQty,SampleQty,SampleAim,SamplePlace,eType,dtDate,unitIndex,GermJobNumber,ValidityPeriod
+  GSP_G_AcceptSampleNdx            行数 0        列: No,dtDate,CodeNo,Memo,BillId,BuyId,BillDate
+  GSP_G_BadFeedbackReport          行数 0        列: no,pTypeid,pFullName,Kind,unPatentedName,type,Batchno,Year_Sale,Year_Produce
+  GSP_G_BadFeedbackReportNdx       行数 0        列: no,EnterpriseName,Tel,dtDate,Sufferer_Name,Sufferer_Sex,Sufferer_Birthday,Sufferer_Nation,Sufferer_Weight,GY_BadFeedback,MedicalNo,Sufferer_Addr,Sufferer_Tel,JY_BadFeedback
+  GSP_G_Enterprise_Registration    行数 0        列: ID,AType,RegistrationID
+  GSP_G_EnterpriseCheckup          行数 0        列: no,dtDate,CodeNo,dept,BtypeId,BFullName,Addr,Tel,Type,Edelegate,Bdelegate,RegisterMoney,EnterpriseKind,Licence
+  GSP_G_MaintainQlyReport          行数 0        列: No,K_Kind,Quarter,T_High,T_Low,T_Average,H_High,H_Low,H_Average,M_CheckQty,M_RegularQty,M_DisqualificationQty,M_RegularPer,Memo
+  GSP_G_MaintainQlyReportNdx       行数 0        列: no,yy,eType,Principal,Memo,BillDate
+  GSP_G_PMaintainInspectRec        行数 0        列: NO,pTypeid,pFullName,Area,Standard,BatchNo,PermitNo,Unit,ValidDate,Stock,kTypeid,kFullName,pSeat,StopSell
+  GSP_G_PMaintainInspectRecNdx     行数 0        列: NO,dtDate,CodeNo,Memo,BillDate
+  GSP_G_PMoveRec                   行数 0        列: no,pTypeid,BatchNo,ValidDate,OutFactoryCheckBill,QlyChecker,OutBFullName,OutDate,OutQty,InBFullName,Principal,ysAdd,zlzk,ysresult
+  GSP_G_PMoveRecNdx                行数 0        列: No,dtDate,CodeNo,Memo,BillId,BillDate,IsCreateBill,ifcheck
+  GSP_G_QlyInfoRpt                 行数 0        列: no,ptypeid,pFullName,Standard,Type,I_Total,I_Disqualification,I_Percent,R_Total,R_Disqualification,R_Percent,S_Total,S_Disqualification,S_Percent
+  GSP_G_QlyInfoRptNdx              行数 0        列: no,dtDate,yy,quarter,etype,principal,Memo,BillDate
+  GSP_G_QualityAgreement           行数 0        列: no,BtypeId,nbNo,AgreementDate,CancelDate,Content,Etype,Accepter,signatory,CancelSign,BillDate,ifcheck,UniqueID,BFullName
+  GSP_G_SaleReplevy                行数 0        列: no,pTypeid,BatchNo,ValidDate,ReplevyReason,btypeid,bFullName,OutDate,OutQty,ReplevyDate,ReplevyQty,UnReplevyQty,UnReplevyReason,MedicalAccident
+  GSP_G_SaleReplevyNdx             行数 0        列: No,dtDate,CodeNo,Memo,BillId,BillDate,Flag
+  GSP_G_ZYMaintain                 行数 0        列: no,pTypeid,pFullName,Kind,Area,bTypeId,bFullName,InDate,MaintainDate,MaintainWay,Material,WhoMaintain,productdate,ph
+  GSP_G_ZYMaintainNdx              行数 0        列: No,dtDate,CodeNo,Memo,BillId,BillDate
+  GSP_L_AfterSaleQlyTrace          行数 0        列: ID,QlyTraceCode,HappenDate,Ptypeid,pName,pFullName,Type,Standard,Area,JobNumber,btypeid,bFullName,Qty,OutDate
+  GSP_L_CheckServerRec             行数 0        列: ID,CsrCode,RecDate,Ptypeid,FullName,Address,Corporation,ContTel,PosCode,Admit,Business,WorkBound,WorkType,YearOutPut
+  GSP_L_ChinaDrkChk                行数 0        列: ID,ChkCode,SubDate,Ptypeid,FullName,Standard,OutFactoryDate,Area,LdgQty,Handler,QualityStatus,Chker,memo,jobnumber
+  GSP_L_ChinaDrkPartBreed          行数 0        列: ID,BreedCode,Ptypeid,FullName,Quality,Area,FormerStandard,PartStandard,CasingQuality,Principal,memo
+  GSP_L_ChinaDrkPartRecord         行数 0        列: ID,ManageCode,FillDate,FillMan,Ptypeid,FullName,PartDate,PartTime,PartStandard,PartJobNumber,CastWeight,InFnWeight,InFnQty,InFnPercent
+  GSP_L_ChinaMedicaExamp           行数 0        列: ID,Ptypeid,ExampCode,FullName,Foundation,Area,PickSeason,MedicineDep,PickPlace,PickDate,Picker,MakeDate,Maker
+  GSP_L_ChinaMedicaExpAct          行数 0        列: ID,Ptypeid,ActCode,FullName,MainArea,MedicineDep,PickPlace,PickDate,Picker,Maker
+  GSP_L_FireSafeFixTable           行数 0        列: ID,FixCode,FullName,Standard,Area,Price,BuyDate,UseDate,SetPlace,Purpose,Principal,Memo,sbbm
+  GSP_L_ImpConserveMed             行数 0        列: ID,ConfirmCode,Ptypeid,Name,FullName,Type,Standard,Area,JobNumber,ValidityPeriod,ktypeID,Stock,ConfirmCause,ConserveImp
+  GSP_L_ImportMedica               行数 0        列: ID,Ptypeid,UserCode,Name,FullName,Type,Standard,Unit1,UsefulLifeMonth,Country,AreaCop,ImportNO,DomAgent,SupplyCop
+  GSP_L_InnerMeasure               行数 0        列: BillNumberID,BillDate,DateSerial,AMTemperature,AMHumid,AMMaintainU,AMMaintainL,AMResultTem,AMResultHumid,PMTemperature,PMHumid,PMMaintainU,PMMaintainL,PMResultTem
+  GSP_L_InnerMeasureN              行数 0        列: BillNumberID,BillDate,MTime,DateSerial,Temperature,Humid,MaintainU,POSNO,ResultTem,ResultHumid
+  GSP_L_InnerMeasureNDX            行数 0        列: BillNumberID,BillDate,MonthSerial,KTypeID,KTypeName,UFitTemperature,LFitTemperature,UFitHumid,LFitHumid,RecordEID,RecordEName
+  Gsp_L_KwGrade                    行数 0        列: recno,testdate,amhumid,amhumidRate,pmhumid,pmhumidRate,upTemp,lowTemp,memo,BillDate,AMTime,PMTime,BillID
+  Gsp_L_KwGradeIndex               行数 0        列: BillID,MonthNo,BgnDate,KRec,ERec
+  GSP_L_MaintainList               行数 0        列: billnumberid,date,jobnumber,qualityerror,validitydate,clcs,yhry,bz,GermJobNumber,CheckReportNo,jobCode,OutFactoryDate,Registration,LotCustom1
+  Gsp_L_MaintainRecord             行数 0        列: billnumberid,recordDate,number,ptypeid,pname,pstandard,palias,authorize,foreignname,userful,quality,state,store,factoryname
+  GSP_L_MeasureManage              行数 0        列: BillNumberID,EnterpriseNo,OutFactorNo,MeasureName,Type,Produce,Price,MeasureRange,Grade,Pecision,Department,MeasureDate,DscardDate,AreaAndKeeper
+  GSP_L_MeasureManageNDX           行数 0        列: BillNumberID,Number,BillDate,ClassType,KindType,Comment
+  GSP_L_QualityAdvice              行数 0        列: BillNumberID,Number,PtypeAdvice,WorkAdvice,Request,AdviceDate,AdviceBTypeID,AdviceBtype,BillDate
+  GSP_Lcb_ClearlyCheckNDX          行数 0        列: TypeID,VchCode,VchDate,OrderID,BillDate
+  GSP_Lcb_CuiXiao                  行数 0        列: OrderID,UserCode,PTYPEID,FULLNAME,QTY,STOREPLACE,BATCHCODE,AVAILDATE,Area,Memo,TypeID,STOCKSUM,Price,BtypeID
+  GSP_Lcb_CuiXiaoNDX               行数 0        列: TypeID,VCHCode,VCHDate,Principal,Keeper,AuditDate,OrderID,BillDate,CarErec,CareDate
+  GSP_Lcb_InjectionClearlyCheck    行数 0        列: OrderID,UserCode,PTypeID,FullName,BatchCode,CheckQty,WhiteDot,WhiteBlock,Glass,fibre,Other,Disqualification,CheckResult,TransactIdea
+  GSP_Lcb_RejectReport             行数 0        列: VchCode,UserCode,PTypeID,FullName,Qty,Total,Vender,BatchCode,Price,StockCredence,CheckQty,CheckDate,CheckStandard,CheckResult
+  gsp_llsbdab                      行数 0        列: ID,SCode,SName,SType,SArea,SSource,SCcCode,Szrj,Dhrq,Qyrq,Pzdd,UserName,Staute
+  gsp_llsbdab_wxjl                 行数 0        列: ID,JlDate,JlUser,Jlmemo
+  GSP_LoseApprove                  行数 0        列: BillNumberId,BillCode,dtDate,LoseQty,LoseMoney,Ename,memo,LoseReason,Stock_director,Stock_Admi,parlor_Idea,parlor_Date,Quality_Idea,Quality_Date
+  GSP_LoseDestroy                  行数 0        列: BillNumberId,BillCode,dtDate,DestroyQty,DestroyMoney,Reason,Mode,Place,TransportTools,conveyancer,DestroyTime,locale,executor,executor_Idea
+  GSP_LoseDetail                   行数 0        列: BillNumberId,btypeid,bfullname,ptypeid,pfullname,pName,type,standard,unit,qty,area,jobnumber,ValidDate,Reason
+  GSP_LoseIndex                    行数 0        列: BillNumberId,BillCode,Ename,dtDate,Status,Approve_Id,memo
+  GSP_M_CheckEquipment             行数 0        列: id,MainID,DateTime,Course,result,whodo,whocheck,remark,whattodo,checkdate,CheckMemo
+  GSP_M_ConserveInstr              行数 0        列: ID,PRNO,InstrumentID,InstrumentName,IType,AreaFactory,PurchasePrice,PurchaseDate,StartYUseDate,CollocatePlace,Purpose,Principal,BillDate,qty
+  gsp_m_mdadvice                   行数 0        列: no,bh,btsbm,tszname,tszxb,tsznl,tszphone,tszAddress,tszadvice,tsslr,sldate,tsbmyj,tsbmfzr,tsbmdate
+  Gsp_m_perpxjyda                  行数 0        列: typeid,no,ks,skfs,khfs,khcj,bz,px_id
+  gsp_m_perpxKhDetail              行数 0        列: khfs,khxm,khsj,KhResult,pdr,cqcs,bz,no,typeid,px_id
+  GSP_M_PersonalHealthDetail       行数 0        列: CheckID,PrID,CheckDate,CheckItem,CheckDepartment,CheckResult,Cqcs
+  Gsp_M_PxDetail                   行数 0        列: Pxbh,PxzBx,KhResult,bz,no,typeid,px_id,Erec
+  Gsp_M_PxMain                     行数 0        列: Pxbh,PxTitle,PxStartDate,PxEndDate,no,PxAddress,PxMemo,PxMan
+  GSP_M_UseRecord                  行数 0        列: id,MainID,RecordTime,Course,StartTime,EndTime,HowToRun,WhoToDo,Remark
+  gsp_m_ZlPxjh                     行数 0        列: no,bm,Pxlr,pxmd,pxfs,pxAdd,Js,StartTime,EndTime,PxJg,PxDx,xs,cjrs,khfs
+  GSP_N_AdmitLicence               行数 0        列: ID,brec,AdmitLicenceName,AdmitLicenceNO,UnitName,Principal,AdmissionRange,ValidityPeriod,UnitAddress,Provider,ProvideDate,BillDate,FacArea,ImageID
+  GSP_N_BusinessLicence            行数 0        列: ID,brec,UnitName,BusinessLicenceNO,RegisterFund,Artificial,Character,DealMode,UnitAddress,Provider,ProvideDate,BillDate,FacArea,ImageID
+  GSP_N_CertSelfDefine             行数 0        列: ID,CertName,CertNO,MainName,Principal,ProvideDate,ValidityPeriod,FacArea,Provider,comment,comment01,comment02,comment03,comment04
+  GSP_N_CsLicense                  行数 0        列: ID,FullName,UserCode,csaddress,cszs,jyfs,fzjg,ValidityPeriod,ProvideDate
+  GSP_N_CustomerCheckup            行数 0        列: ID,SerialNumber,MarkYear,MarkNumber,btypeid,CustomerFullName,CustomerArchNO,Type,Address,ZipCode,EMail,Fax,ContactPerson,ContactTel
+  GSP_N_NearSampleJobNumber        行数 0        列: ID,CurrencyName,Name,ptypeid,Type,Standard,AreaFactory,JobNumber,SampleNO,SampleDate,SampleResult,ReportNO,BillDate,Registration
+  GSP_N_QualityAccidentDeal        行数 0        列: ID,AccidentContent,AccidentCharacter,AccidentDepartment,AccidentDate,PTypeid,CurrencyName,JobNumber,Qty,Losing,AccidentPerson,DealPerson,AccidentCause,DealIdea
+  GSP_N_QualityReport              行数 0        列: ID,FullName,UserCode,cydate,qfdate,afdw,_Md,Jobnumber,OutFactoryDate,Registration,LotCustom1,LotCustom2,LotCustom3,LotCustom4
+  GSP_N_QualityReportTemp          行数 0        列: ID,FullName,UserCode,cydate,qfdate,afdw,Jobnumber
+  GSP_G_QualityAgreement           行数 0        列: no,BtypeId,nbNo,AgreementDate,CancelDate,Content,Etype,Accepter,signatory,CancelSign,BillDate,ifcheck,UniqueID,BFullName
+  GSP_TransAgreement               行数 0        列: BillID,AgreementNO,Trans_DW,Trans_DWLinker,SignDate,ValidDate,Signer,Comment,UniqueID
+
+  --- btype（往来单位）关键列 ---
+  列数 70；含等级/区域/状态类: Area,deleted,ifUnitType,ProjectType,StopSale,BTypeFlags
+  btype 总行数 306
+
+==============================================================================
+D7 商品分类层级 / 替代关系
+==============================================================================
+  ptype 列数 95
+  层级类列: typeId,ParId,sonnum,PtypeClassid,QXClass,ClassType
+  替代/关联类列: 无
+  表 PtypeReplace                   行数 0        列: ID,SourceID,ReplaceID,_Md
+  表 ptypereplaceTemp               行数 0        列: SourceID,ReplaceID
+  表 QXPackageRelation              行数 0        列: billid,packageid,BackBillID,XsBillID,packagebackBillID
+  表 xw_ControlRelateFunc           行数 0        列: ID,ControlNo,FID,EID
+  表 xwc_ControlRelateFunc          行数 0        列: ID,ControlNo,FID
+  表 BillInvoiceLink                行数 36       列: billid,ord,invoicebillid,invoicecode,invoiceQty,invoiceTotal,BillStatus,invoicedm,PostBillID,BillType
+  表 BillSNLink                     行数 0        列: billid,ord,billtype,SNID
+  表 Crm_LinkManager                行数 0        列: LinkID,name,UserCode,birthday,duty,diploma,ClientID,telPhone,moPhone,Fax
+  表 GTypeDeviceLink                行数 0        列: ID,GRec,KFullName,UserCode,FullName,DeviceID
+  表 JGMSeqNoLinkPrec               行数 0        列: prodSeqNo,Prec
+  表 PKGLink                        行数 0        列: Ord,PRec,PosID,KRec,GRec,Type
+  表 PtypeQXNewLink                 行数 0        列: PRec,QXRec
+  表 RetailHandHkLink               行数 0        列: PosID,ERec,BillID,GUID
+  表 SaleRetailLink                 行数 0        列: RetailBillId,BillIndexId,HandID
+
+==============================================================================
+D8 供应商档案 / 历史到货实绩（实际提前期）
+==============================================================================
+  btype 未删除单位数 301
+  OrderIndex 日期类列: BillDate,ReachDate,plan_id
+  BuyBill 列: BillID,KRec,GRec,PRec,Qty,AssQty,SalePrice,AssSalePrice,discount,DiscountPrice,AssDiscountPrice,total,tax,TaxPrice,AssTaxPrice,TaxTotal,CostPrice,jobnumber,OutFactoryDate,ValidityPeriod,JobCode,GermJobNumber,CheckReportNo,ProviderId,PtypeSource,comment,Eligible,unit,UnitRate,buyid,retailprice,ord,BackQty,StockUniqueid,PriceDiffQty,PriceType,InvoceTotal,InvoceTag,ChangeID,BackReason,CheckResult,SNTEXT,JGMQty,OrderBillOrd,OrderBillBillId,OrderBillCode,UdiUnique,Loanid,Registration,LotCustom1,LotCustom2,LotCustom3,LotCustom4,LotCustom5
+  BillIndex 源单关联类列: OrderId
+
+==============================================================================
+D9 批次成本 / 销售金额
+==============================================================================
+  GoodsStocks 成本类列: Price,Total
+  SaleBill 金额类列: SalePrice,AssSalePrice,DiscountPrice,AssDiscountPrice,TaxPrice,AssTaxPrice,TaxTotal,RetailPrice,PriceDiffQty,PriceType,InvoceTotal
+  样例 (PRec, 单价, 金额): [(275, Decimal('119600.00000000'), Decimal('478400.0000')), (276, Decimal('32500.00000000'), Decimal('32500.0000')), (277, Decimal('45000.00000000'), Decimal('45000.0000'))]
+
+==============================================================================
+D10 时间维（工作日/节假日/月末）
+==============================================================================
+  → 若以上无输出，则系统无节假日/工作日日历表，需外部生成

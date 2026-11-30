@@ -1,0 +1,645 @@
+==============================================================================
+B1 全部视图（MD2025）
+==============================================================================
+视图总数: 80
+    v_CenterStock
+    v_GetDate
+    v_VipIntroducerIntegralSet
+    vAdmitLicence
+    vAdmitLicenceBtype
+    vAttorney
+    vBillCustomFields
+    vBillIndex
+    vBillIndex1
+    vBillIndexBackReplace
+    vBillPayInfo
+    vBType
+    vBtypeAttorney
+    vBtypeChange
+    vBTypeWithZero
+    vBusinessLicence
+    vBuyBill
+    vBuyDetail
+    vBuySumDetail
+    vCommissionBill
+    vCsLicence
+    vDraftBillTable
+    vDraftBillTableWD
+    vDSDJZ
+    vemployee
+    vETCList
+    vGSDJz
+    vGSP_BackBillIndex
+    vGSPGMP
+    vGSPWTS
+    vInOutStockTable
+    vInOutStockTableWithTypeId
+    vInvoicebillInall
+    vInvoicebillOutall
+    vListTable
+    vListTableWithABTypeid
+    vListTableWithAETypeid
+    vListTableWithAllTypeid
+    vListTableWithATypeid
+    vListTableWithTypeid
+    vMoneyBill
+    vMoveBill
+    vMType
+    vOrderBill
+    vOrderCenterM
+    vOrderIndex
+    vposinfo
+    vPriceDiffBillHasKType
+    vProfitIndex
+    vProfitPlanIndex
+    vPType
+    vPTypeArea
+    vPtypeChange
+    vPTypeLbtype
+    vPTypeNoService
+    vPTypeProperty
+    vQualityReport
+    VQueryDraft
+    vQXBeiAnInfo
+    vQXRegistration
+    vRealTimeDraft
+    vRetailBill
+    vRetailBillIndex
+    vRetailPayInfo
+    vSaleBill
+    vSaleDetail
+    vSaleSumDetail
+    vSendBill
+    vSendBillInfo
+    vstock
+    vStockBill
+    vStockOutCheckIDX
+    vTalkPriceIndex
+    vYMDTjDetail
+    vYwTjDetail
+    vZdOrderIndex
+    vZZJGDMZ
+    XW_vBaseInfoCustom
+    XW_vBasicRecordCustom
+    YI_VQueryLink
+
+==============================================================================
+B2 存储过程：名称命中「效期/补货/预警/库存/采购」
+==============================================================================
+存储过程总数: 2467
+名称命中数: 415
+    batchupdatePtypePrice
+    BuyAdvice
+    BuyPtypePrice
+    CodeBatch
+    Comm_StockChangeRep
+    D_BuySingleAnalysis
+    D_BuySort
+    D_BuySortMX
+    D_LoadJoberTracePreStockQty
+    D_StockRetailQuery
+    D_StockRetailQuery1
+    DeleteGSpData
+    dt_validateloginparams
+    dt_validateloginparams_u
+    GetStockInfo
+    gp_AutoGspyhinfo
+    GP_BatchAReaAllPrice
+    GP_BatchUpDatePtypeColAfter
+    GP_BatchUpdatePtypeSel
+    Gp_BillBatchOrder
+    Gp_BtypeInvoiceQuery
+    gp_CallPosMoveOrder
+    gp_CanAutoCheckstock
+    GP_CheckAutoOutStockTime
+    GP_CheckBackGoodsStock
+    gp_CheckCertValidityPeriod
+    gp_CheckExistsStock
+    GP_CheckGoodsStock
+    gp_CheckIniBatch
+    gp_CheckIsSigelStock
+    GP_CheckOrderLinkPRec
+    GP_CheckOutStockCheck
+    gp_CheckQXPackageValidity
+    GP_CheckSNStockGoods
+    GP_CopyGspJGMToBill
+    GP_CopyOrderBill
+    gp_CreateJStock
+    gp_createReplGoodsStocks
+    gp_CreateTDStock
+    gp_CreateUUDFromGoodsStock
+    gp_CreateUUDFromGSPBill
+    Gp_DeleteBatchOrder
+    Gp_DeleteGspByBillType
+    Gp_DeleteGSPInfo
+    Gp_DeleteOrderMx
+    gp_DeleteStockCheckOut
+    gp_DelGSPJGM
+    gp_DiffDataCheckValid
+    GP_ExchangeCreateBuyBill
+    GP_GetBillOtherPayinfo
+    gp_GetBtypeCertValidity
+    GP_GetBuyHistoryPrice
+    gp_GetBuyLay
+    GP_GetBuyPrice
+    GP_GetCheckStockMCheckMode
+    GP_GetGoodsstock
+    Gp_GetGSP_G_Enterprise_Registration
+    Gp_GetGSPID
+    gp_GetInvoiceInfoToPDF
+    gp_GetInvoicePostByBillID
+    gp_GetInvoicePostIndexByBillID
+    gp_GetJobCodeSNnoListFromBatch
+    Gp_GetLastBuyTrack
+    GP_GetMultAduit_Order
+    gp_GetOneRetailAlert
+    gp_GetOrder
+    gp_GetOrderBillChecked
+    Gp_GetOrderBillIsUse
+    GP_GetOrderStock
+    GP_GetOrderStockAll
+    gp_GetRetailAlertByPosID
+    GP_GetStockCheckOutBill
+    GP_GetStockQty
+    GP_GetStockQtyAndTotal
+    GP_GoodsBuyTZQry
+    Gp_GoodsInStockStatusQuery
+    GP_GoodsTSBuyTZ
+    gp_Gsp_ClearLlsbdaWxMx
+    gp_Gsp_DeleteLlsbda
+    gp_Gsp_InsertLlsbda
+    gp_Gsp_Llsbdab
+    gp_Gsp_OpenLlsbdaWxMx
+    gp_gsp_plchecksyypsp
+    gp_Gsp_SaveLlsbdaWxMx
+    gp_gsp_syypspb
+    gp_Gsp_UpdataLlsbda
+    gp_gspBatchMaintain
+    gp_GSPdeletebuy
+    gp_gspFircCheckUpdateFlag
+    gp_gspmaintain
+    gp_gspmaintainLog
+    gp_gspqueryyhdata
+    gp_gspz_pmaintaincs
+    Gp_GtypeStockGoods
+    gp_HaveGetTinyBatch
+    gp_HideBatch
+    GP_IfBillChecked_Order
+    Gp_IniBatchOrder
+    GP_InsBillotherinfo
+    Gp_InsertBatchOrder
+    gp_InsertBuyBill
+    GP_InsertGoodsStocksMonth
+    gp_insertInvoicePostBill
+    Gp_InsertOrderBill
+    Gp_InsertOrderIndex
+    GP_InsertStockBill
+    GP_InsZDOrderbill
+    GP_InsZDOrderIndex
+    gp_InvoiceAudingAfter
+    gp_InvoiceQuery
+    gp_LoadPtypesyspByOrderID
+    GP_MinusStockQuery
+    gp_ModiIniGoodsStocks
+    GP_MyAuditOrder
+    Gp_NewInsertIniBatch
+    gp_OpenInvoiceBillPost
+    gp_OrderQzCenterDComplete
+    Gp_OutStockCreateRuleMoveBill
+    gp_PJBHideGSPFaceAction
+    gp_PosStockPosSel
+    Gp_qrStockAll
+    Gp_qrStockAllToDay
+    Gp_qrStockUpperLow
+    Gp_qrStockUpperLowQuery
+    Gp_QueryBillIndexGSP
+    gp_Querybilltypegsp
+    Gp_QueryInvoicePostIndex
+    Gp_QueryLinkOrderBill
+    Gp_QueryOrderBill
+    Gp_QueryOrderIndex
+    gp_QueryPosStockAll
+    gp_QueryPosStockPtypeMX
+    GP_QueryRetailAlertInfo
+    gp_QueryStockIn
+    gp_QueryStockOut
+    gp_QueryStockOutByBill
+    gp_QueryStockplanSet
+    Gp_QueryWtztGoodsStock
+    gp_queryzdorderindex
+    gp_queryzdordermx
+    GP_RetailBatch
+    gp_RetailPostStock
+    GP_RxRetailBatch
+    gp_SaveBuyTZCheckResult
+    gp_Savegsp_w_spjyspb
+    gp_SaveInvoiceBillIndexInfo
+    gp_SaveInvoiceNeedQty
+    Gp_SaveInvoicePostYes
+    gp_SaveSNbatchUpdate
+    gp_SaveudiTempGoodsstocks
+    Gp_SeachGspBackBill
+    Gp_SeachOrderBill
+    gp_SeachZdOrderBill
+    Gp_SelectBatchOrder
+    GP_SelectorderIndex
+    GP_SelectQdGoodsStocks
+    GP_SetBaseInfoinValid
+    GP_SetInVoce
+    gp_setOrder
+    GP_StockOutCheckBillMX
+    GP_StockOutCheckIDX
+    GP_StockOutCheckMX
+    GP_StockQueryMx
+    Gp_StopPosMoveOrderBill
+    gp_tmSelectBatchOrder
+    GP_UpDate706GSPStatus
+    Gp_UpdateBillAllInvoice
+    Gp_UpdateGSPGMPTabel
+    gp_UpdateGspUDIToBill
+    Gp_UpdateLimQueryValid
+    gp_UpdateOrderBillChecked
+    GP_UpdateOrderIndex_Deposit
+    Gp_UpdateOrderMxQty
+    GP_UpdateOrderReachQty
+    GP_UpdatePosMoveOrderQtyBy708
+    GP_UpdateStockCheckFlag
+    gp_updatezdorderqty
+    GP_ValidityServiceEdit
+    GP_ValidityServiceQuery
+    GSP_AGetGspDefaultEName
+    GSP_AutoStopUse
+    GSP_BackCheckBill
+    Gsp_BillIsChecked
+    GSP_BJ_CreateStopSaledbd
+    gsp_CancelCheckOrder
+    gsp_CancelCheckOrderMultAduit
+    GSP_CheckIsLoseDestroyIndex
+    GSP_CheckToLoanBack
+    GSP_CREATEGJJLTZ
+    GSP_CreateGspBill
+    GSP_CreateGspQualityTrack
+    gsp_CreateJhPlan
+    GSP_CreateOperationBill
+    gsp_CreateQuarterReport
+    GSP_CreateSampleAndCleckClear
+    gsp_CustomerCheckupQuery
+    GSP_CY_CreateStopSaledbd
+    Gsp_cy_ReStopSale
+    GSP_CY_SelectBatchOrder
+    GSP_DeleteGspBill
+    GSP_DELETELOSE
+    GSP_F_DeleteData
+    GSP_F_InfomoveBill
+    GSP_F_QueryData
+    GSP_FinancialBillAutoGspBill
+    GSP_G_CreatePMaintainRec
+    GSP_G_DeleteData
+    GSP_G_DELETEGSPBILL
+    GSP_G_GetRecpriceAndBtype
+    GSP_G_InsAcceptSample
+    GSP_G_InsBadFeedbackReport
+    GSP_G_InsBadFeedbackReportNdx
+    GSP_G_InsMaintainQlyReport
+    GSP_G_InsMaintainQlyReportNdx
+    GSP_G_InsNdx
+    GSP_G_InsPMaintainInspectRec
+    GSP_G_InsPMoveRec
+    GSP_G_InsQlyInfoRpt
+    GSP_G_InsQlyInfoRptNdx
+    GSP_G_InsQualityAgreement
+    GSP_G_InsSaleReplevy
+    GSP_G_InsZYMaintain
+    GSP_G_LoadQueryData
+    GSP_G_SetNumberValue
+    Gsp_GetData
+    GSP_GetNumberValue
+    gsp_in_mdadvice
+    Gsp_in_perpxDa
+    Gsp_in_perpxkh
+    gsp_in_zlpxjh
+    Gsp_inorde_perpxdetail
+    Gsp_inored_perpxmain
+    GSP_InsAfterSalesServiceRecord
+    GSP_InsBackBill
+    GSP_InsBackBillIndex
+    gsp_InsCheckCustomSet
+    gsp_insertypzlmx
+    gsp_insertypzlzb
+    gsp_insgjjltz
+    GSP_InsInBill
+    GSP_InsOutBill
+    GSP_InsWTTransitRecord
+    GSP_L_ImportCheckBill
+    GSP_L_InnerMeasureBill
+    GSP_L_InnerMeasureINDEX
+    GSP_L_InsInnerMeasureN
+    GSP_L_KWwsGrade
+    GSP_L_KWwsGradeIndex
+    GSP_L_LabCheckBill
+    GSP_L_MaintainDetail
+    GSP_L_MaintainIndex
+    GSP_L_MeasureManageBill
+    GSP_L_MeasureManageINDEX
+    GSP_L_QualityAdviceBill
+    GSP_L_QueryData
+    GSP_L_SelectBill
+    GSP_Lcb_DeleteData
+    GSP_Lcb_InsCuiXiao
+    GSP_Lcb_InsCuiXiaoNDX
+    GSP_Lcb_InsInjectionClearlyCheck
+    GSP_Lcb_InsNDX
+    GSP_Lcb_InsRejectReport
+    GSP_Lcb_QueryData
+    GSP_Lcb_UpdateData
+    GSP_LoseDestroyToBillIndex
+    Gsp_M_A_PersonalHealthDetail
+    GSP_M_AConserveInstr
+    GSP_QrBillDetail
+    GSP_QrBillDetail1
+    GSP_QuanlityCheckPj
+    GSP_QuanlityCheckPjQuery
+    GSP_QUERYRETAILBILL
+    GSP_SelectBillMx
+    GSP_SelectCanYesLoseDestroyIndex
+    gsp_SelectCheckCustomSet
+    GSP_SelectDraftBill
+    Gsp_SelectMaintainGoods
+    GSP_SelectSendDraftBill
+    GSP_SetNumberValue
+    GSP_TransAgreementQuery
+    GSP_UpTransAgreement
+    GSP_UpWTTransitRecord
+    GSP_ValidCheck
+    gsp_WriteypQuality
+    GSP_WTTransitRecordQuery
+    Gsp_Y_Delete
+    GSP_Y_InsertAcuuse
+    GSP_Y_InsertBuyerComplainCard
+    GSP_Y_InsertGSP_Y_QualityAccident
+    GSP_Y_InsertMeasureHistoryDetail
+    GSP_Y_InsertMeasureHistoryIndex
+    GSP_Y_InsertPreceiveDetail
+    GSP_Y_InsertPreveive
+    GSP_Y_insertQualitydowith
+    GSP_Y_insertQualityFeedback
+    GSP_Y_InsertQualityQuery
+    GSP_ZWJ_InsertLoseApprove
+    GSP_ZWJ_InsertLoseDestroy
+    GSP_ZWJ_InsertLoseDetail
+    GSP_ZWJ_InsertUpdateLoseIndex
+    gspz_autoDelesgdata
+    gspz_autoupyhtimeset
+    gspz_bhgypclqkhz
+    gspz_delsgjl
+    gspz_desgjl
+    gspz_pmaintaincg
+    gspz_pmaintainsgyh
+    gspz_queryAutoYHData
+    gspz_RefreshYHData
+    gspz_updepmaintaincg
+    gspz_upyhtimeset
+    gspz_xzyhyp
+    gspzgb_checkoutp
+    gspzgb_delete
+    gspzgb_idx
+    gspzgb_pmaintain
+    gspzgb_precheck
+    gspzgb_pstopsale
+    gspzgb_Query
+    hwr_cancelinvoice
+    hwr_insertinvoiceBill
+    hwr_insertinvoiceD
+    hwr_invoiceselect
+    Hwr_qrstockall
+    hwr_qrStockMX
+    InsertBatchPriceRecordTable
+    InsertBillOtherMxBill
+    InvoiceBillQuery
+    InvoiceBillQueryRed
+    L_batchQuoteAllPrice
+    L_buyOrderPlanQuery
+    L_CreateOrderBuy
+    L_InsertOrderCenterD
+    L_InsertOrderCenterM
+    L_OrderSelect
+    L_QueryValidPeriod
+    L_SelectOrderCenterD
+    L_SelectOrderCenterM
+    L_stockdistributing
+    LQ_GenBillByOutOfStock
+    LQ_OrderMX
+    LQ_OrderMX_order
+    LQ_Splitbuybill
+    LQ_Splitstockbill
+    MDI_GetGoodsStock
+    OrderBillOutDate_CX
+    p_BuyBackTotal
+    P_BuyBackTotalMx
+    P_ModifValidityDate
+    Pro_CheckStockUpperLowLimit
+    pro_querybuymx
+    QueryStockAllToDay
+    SNRefreshCheckStock
+    t_qrAutoAlert
+    TL_BatchAuditBill
+    Up_SelStockPurchase
+    UpDateStockSafeDays
+    W_SaleBuyPriceTrace
+    W_SaleBuyPriceTraceMX
+    W_Salesortorder
+    W_SalesortorderA
+    W_SalesortorderB
+    W_SalesortorderD
+    W_SalesortorderE
+    W_SalesortorderG
+    W_SalesortorderH
+    W_SalesortorderK
+    W_SalesortorderO
+    W_SalesortorderP
+    W_SalesortorderS
+    W_SalesortorderS_PtypeMx
+    W_Stockanalyse
+    WEB_P_ImportOrderBill
+    WMS_P_AllotCheckSite
+    wms_P_CheckBillOther
+    WMS_P_CreateGspBill
+    WMS_P_PutawayStock
+    WMS_P_PutawayStockEdit
+    WMS_P_Stock
+    WMS_P_StockEdt
+    XF_ALLBatchList
+    XF_InvoiceKJQuery
+    Xf_SaveStockOutCheck
+    XF_StockOutCheckQuery
+    XF_StockQty
+    XF_StockRetailQuery
+    xw_GetImgOrder
+    XW_YW_GetBuyDisPrice
+    XW_YW_GetBuyInfo
+    XW_YW_GetBuyPrice
+    XW_YW_GetBuyQty
+    YI_BUYPTYPEQUERY
+    YI_BuyStock_Query
+    YI_BuyStock_QueryOne
+    Yi_BuyUnitQuery
+    YI_GetStockString
+    YI_SendStock_Query
+    YI_sendStock_QueryOne
+    z_orderbuybyBtype
+    z_QueryBuyBackNotis
+    z_updateGSPSysNumber
+    ZWJ_CreateBuyPlanAndSendBill
+    zwj_CreateCheckStockStock
+    ZWJ_CreateCheckStockTable
+    zwj_DeleteCheckStockM
+    zwj_InsertCheckStockD
+    zwj_InsertCheckStockM
+    zwj_qrAutoCheckStock
+    zwj_QRCheckStockM
+    zwj_QrCheckStockStat
+    ZWJ_ReCreateCheckStockTable
+    zwj_SelectCheckStockStatM
+    zwj_SelectOnePtypeByStock
+    zwj_SNInsertCheckStockByOut
+    zwj_SNUpdateCheckStock
+
+==============================================================================
+B3 定义体命中「预警/补货/效期/安全库存/采购提前期」的对象
+==============================================================================
+  关键词「近效期」命中 12 个对象
+      GP_RxRetailBatch                         SQL_STORED_PROCEDURE 定义长度3802
+      t_qrAutoAlert                            SQL_STORED_PROCEDURE 定义长度26989
+      zwj_CreateRuleMoveBill                   SQL_STORED_PROCEDURE 定义长度11843
+      Gp_InsertP_Basic                         SQL_STORED_PROCEDURE 定义长度17953
+      Gp_InsertP_Basic_New                     SQL_STORED_PROCEDURE 定义长度41176
+      Gp_OutStockCreateRuleMoveBill            SQL_STORED_PROCEDURE 定义长度13900
+      GP_UpdateYLQX                            SQL_STORED_PROCEDURE 定义长度9458
+      L_QueryValidPeriod                       SQL_STORED_PROCEDURE 定义长度7448
+      Gp_InsertPYLQX_Basic                     SQL_STORED_PROCEDURE 定义长度20285
+      Gsp_SelectMaintainGoods                  SQL_STORED_PROCEDURE 定义长度5077
+      LQ_Split                                 SQL_STORED_PROCEDURE 定义长度31632
+      DeleteGSpData                            SQL_STORED_PROCEDURE 定义长度16743
+  关键词「效期」命中 76 个对象
+      Gp_InsertI_basic_New                     SQL_STORED_PROCEDURE 定义长度12575
+      Gp_InsertJCI_basic                       SQL_STORED_PROCEDURE 定义长度8062
+      Gp_InsertJCI_basic_New                   SQL_STORED_PROCEDURE 定义长度9499
+      gp_DeleteRgRelation                      SQL_STORED_PROCEDURE 定义长度1175
+      gp_RxCreateTinyBill                      SQL_STORED_PROCEDURE 定义长度8503
+      GP_RxRetailBatch                         SQL_STORED_PROCEDURE 定义长度3802
+      z_UpdatePtypeQXRegInfo                   SQL_STORED_PROCEDURE 定义长度1068
+      Gp_InsertL_basic                         SQL_STORED_PROCEDURE 定义长度15292
+      XF_TxTotalQueryMx                        SQL_STORED_PROCEDURE 定义长度5734
+      zp_PLAddspjyspb                          SQL_STORED_PROCEDURE 定义长度20863
+      Gp_Auditing                              SQL_STORED_PROCEDURE 定义长度31200
+      t_qrAutoAlert                            SQL_STORED_PROCEDURE 定义长度26989
+      xw_GetBasicData                          SQL_STORED_PROCEDURE 定义长度37399
+      zwj_CreateRuleMoveBill                   SQL_STORED_PROCEDURE 定义长度11843
+      GSP_G_InsPMaintainInspectRec             SQL_STORED_PROCEDURE 定义长度3025
+      Gp_InsertP_Basic_New                     SQL_STORED_PROCEDURE 定义长度41176
+      gp_EnableShangHai                        SQL_STORED_PROCEDURE 定义长度469
+      gp_PJBSet                                SQL_STORED_PROCEDURE 定义长度6330
+      wms_P_PrintPickBill                      SQL_STORED_PROCEDURE 定义长度3173
+      gp_Savegsp_w_spjyspb                     SQL_STORED_PROCEDURE 定义长度5417
+      wms_P_PrintPutawaykBill                  SQL_STORED_PROCEDURE 定义长度3115
+      GP_QueryRetailGroupDetail                SQL_STORED_PROCEDURE 定义长度5481
+      AutoStopUse                              SQL_STORED_PROCEDURE 定义长度7709
+      gp_GetLocationPDMX                       SQL_STORED_PROCEDURE 定义长度1852
+      gp_QueryRetailPrint                      SQL_STORED_PROCEDURE 定义长度1094
+      ... 另 51 个
+  关键词「预警」命中 1 个对象
+      OrderBillOutDate_CX                      SQL_STORED_PROCEDURE 定义长度1273
+  关键词「补货」命中 2 个对象
+      GP_GETZNBH                               SQL_STORED_PROCEDURE 定义长度13270
+      Y_LowLimitBulidBill                      SQL_STORED_PROCEDURE 定义长度30234
+  关键词「安全库存」命中 0 个对象
+  关键词「提前期」命中 0 个对象
+  关键词「覆盖天数」命中 0 个对象
+  关键词「最小起订」命中 0 个对象
+  关键词「ValidityPeriod」命中 451 个对象
+  关键词「SafetyStock」命中 0 个对象
+  关键词「LeadTime」命中 0 个对象
+  关键词「MinOrder」命中 0 个对象
+  关键词「Expire」命中 0 个对象
+  关键词「Replenish」命中 0 个对象
+
+==============================================================================
+B4 疑似配置/参数表（表名 + 行数 + 列名）
+==============================================================================
+  SysInfo          行数 36     列数 4
+
+  --- 名称含 Param/Option/Config/Setup/Setting 的全部表 ---
+  GridConfig                               行数 5601
+  ArchivesCodeConfig                       行数 35
+  Xw_BusinessDataParam                     行数 34
+  WEB_T_Config                             行数 19
+  ConfigButton                             行数 18
+  QueryFilterCondConfig                    行数 9
+  QueryColorCondConfig                     行数 2
+  sysOperationLogConfig                    行数 1
+  tPosConfig                               行数 0
+  qf_FieldConfig                           行数 0
+  XW_fieldconfig                           行数 0
+  XW_gridfieldconfig                       行数 0
+
+==============================================================================
+B5 配置表内容抽样（寻找效期/补货参数）
+==============================================================================
+  --- SysInfo (36 行) 列: SysName,SysValue,IntValue,SysComment
+       BillIndexJsFlag | Yes | 0 | 升级OFFICEID
+       BillIndexjsyetotal151152 | Yes | 0 | 升级OFFICEID
+       BillIndexStatus | Yes | 0 | 升级到7.1
+       cgday | 90 | 0 | 
+       COMPARETABLEINFO | YES | 0 | 是否比较结构
+       CREATETEMPTABLE | YES | 0 | 是否生成临时表
+       DBUniqueKey | MD2025_322FF19AFAE74B75A973CC2137C9FC84 | 0 | MD2025
+       GSP_CommissionCONTROL | DO | 0 | 
+       HandoverTime | Upgraded | 0 | 表示是否需要进行HandoverTime 字段的升级处理
+       IMPORTPOSNOW | YES | 0 | 是否让配送中心立即接收数据
+       IsRx | DO | 0 | 
+       LastAutoRunDay | 2026-11-05 | 0 | 
+       MonthProcError | DO | 0 | 
+       MoreAtypeError | DO | 0 | 
+       pospayment | DO | 0 | 
+       productflag | YLQX | 0 | 内部产品标志
+       promotionbillretailprice | Yes | 0 | 促销表升级拥有独立的零售价
+       PromotionIDUpdate | Yes | 0 | 升级到7.1
+       PromotionIndexUpDate | Yes | 0 | 升级到7.1
+       PromotionPosListUpDate | Yes | 0 | 升级到7.1
+       PTypeAreaUpgrade | DO | 0 | 
+       salebillstatindex | DO | 0 | 
+       Update706Deal | DO | 0 | 
+       UpdateInout422 | Yes | 0 | 升级422单元的Btype
+       updatetsypflag | YES | 0 | 升级特殊药品的flags
+       UpGradeRetailbakPromotionId | Yes | 0 | 升级到7.1
+       UpGradeRetaiLimitQty | Yes | 0 | LimitQty
+       UpGradeRetaiPromotionId | Yes | 0 | 升级到7.1
+       UpGradeSaleETypeID | Upgraded | 0 | 经手人由主表修改到明细表升级完成
+       vipautodiscountDisType | DO | 0 | 
+       vipcardchangeIsUse | DO | 0 | 
+       vipcardUsedCount | Yes | 0 | 升级到7.0
+       viptypeAutoIntegral | Yes | 0 | 升级到7.0
+       viptypeautomembertotal | Yes | 0 | 升级到7.0
+       viptypeIfVipPrice | yes | 0 | 升级到7.0
+       zdday | 30 | 0 | 
+
+==============================================================================
+B6 ptype 内建效期/库存参数（系统原生口径）
+==============================================================================
+  相关列: BeforeStopDays,CommRetailPriceLimit,POutStockLaw,SafeStockDays,StopSale,TinyRate,TranTimeLimit,UnitRate1,unitrate2,ValidityDays
+  编码 | 名称 | BeforeStopDays | CommRetailPriceLimit | POutStockLaw | SafeStockDays | StopSale | TinyRate | TranTimeLimit | UnitRate1 | unitrate2 | ValidityDays
+  01010001 | 肌钙蛋白I测试卡 | 0 | 0 |   | 30 | 0 | 1 | 0 | 1.0000 | 1.0000 | 75
+  01010002 | 肌酸激酶MB同工酶测试卡 | 0 | 0 |   | 30 | 0 | 1 | 0 | 1.0000 | 1.0000 | 75
+  01010003 | 肌红蛋白测试卡 | 0 | 0 |   | 30 | 0 | 1 | 0 | 1.0000 | 1.0000 | 75
+  01010004 | D-二聚体测试卡（时间分辨免疫荧光法） | 0 | 0 |   | 30 | 0 | 1 | 0 | 1.0000 | 1.0000 | 75
+  01010005 | 氨基末端B型脑钠肽前体测试卡（时间分辨免疫荧光法） | 0 | 0 |   | 30 | 0 | 0 | 0 | 1.0000 | 1.0000 | 75
+    BeforeStopDays           非空非0: 0/45  去重值数 1
+    CommRetailPriceLimit     非空非0: 0/45  去重值数 1
+    POutStockLaw             非空非0: 0/45  去重值数 1
+    SafeStockDays            非空非0: 45/45  去重值数 1
+    StopSale                 非空非0: 0/45  去重值数 1
+    TinyRate                 非空非0: 17/45  去重值数 2
+    TranTimeLimit            非空非0: 0/45  去重值数 1
+    UnitRate1                非空非0: 45/45  去重值数 1
+    unitrate2                非空非0: 45/45  去重值数 1
+    ValidityDays             非空非0: 38/45  去重值数 2
